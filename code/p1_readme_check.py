@@ -435,13 +435,14 @@ CLAIMS = [
     # would also have to be transcribed and could not be shared with the
     # English form.
     {"section": "0 Front page",
-     "texte": "I withdrew **$237,137.87** trading memecoins",
-     "texte_fr": "j'ai retiré **237 137,87 $**",
+     "texte": "gross deposits to my exchange address were **$237,137.87**",
+     "texte_fr": "dépôts bruts sur mon adresse d'échange : **237 137,87 $**",
      "source": "docs/out/expl_ledger.json", "derive": "expl_usd_bons_mois",
      "regle": "exact", "attendu": "237,137.87", "niveau": "MESURE",
-     "note": "the headline occurrence of the same figure as the table row "
-             "below; it gets its own row because a substring check cannot see "
-             "a second occurrence, and the front page is what most people read"},
+     "note": "front-page occurrence of the same figure as the results-table "
+             "row; labeled as gross deposits to the exchange address, not a "
+             "trading PnL. Own row because a substring check cannot see a "
+             "second occurrence"},
     {"section": "2 Exploiting the pattern",
      "texte": '| Withdrawn, Oct–Dec 2024                    | **1,190.6957 SOL** |',
      "texte_fr": "| Retiré, oct.–déc. 2024 | **1 190,6957 SOL** |",

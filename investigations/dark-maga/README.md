@@ -18,6 +18,8 @@ This repository follows the transactions — from the first Solana buys to later
 
 ## 1. Two buys. Forty-eight sales. Nearly $1 million in realized trading profit.
 
+The realized trading PnL in this section belongs to an investigated third-party wallet, not to the author of this repository. Against 211 peer tokens, no measure in the frozen comparison is significant after Holm (minimum p = 0.156). A blind audit of that study was not run ([frozen comparison](etude_final/results.md)).
+
 One of the earliest documented large winners was:
 
 `H3QsBrrivimFJmSpTXuvig2n1Bh7JuYxrriRSEszT6cc`
@@ -34,7 +36,7 @@ Its first recorded $DMAGA purchase was on **July 14 at 16:43:58 UTC** — a full
 
 The result comes from recorded trades and historical prices, not a screenshot of a peak portfolio value. This is **wallet-level realized trading PnL**, not a verified bank withdrawal.
 
-[Full trade ledger and rankings](reports/TOP_TRADERS.md) · [Independent numerical review](docs/README_REVIEW_2026-11-05.md)
+[Full trade ledger and rankings](reports/TOP_TRADERS.md) · [Numerical review record, 5 Nov 2026](docs/README_REVIEW_2026-11-05.md)
 
 ## 2. 189.656 SOL returned. 41.2 million tokens bought. 20 million transferred.
 
