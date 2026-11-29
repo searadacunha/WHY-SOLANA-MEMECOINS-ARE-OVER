@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "authorization": "On 29 November 2026, repository owner Benjamin Da Cunha asked to apply recruiter-facing presentation fixes and authorized merging this README presentation. This specifically authorizes moving the publication baseline from 268c75e9f57d59bd992a4a5a0aa082f07a334825 to f387696cdef036724bafb58ce0fe8c1545bfe913, limited to README presentation. No archive, data file, scientific result, frozen verdict, ledger value, or other protected path is authorized for replacement.",
+  "reason": "Controlled README presentation update. The recruiter section leads with the systems, volumes and confirmed on-chain evidence, then states the limits. The trading-record sentence labels the October-December 2024 deposit total. The co-author line distinguishes agent-generated code from design, orchestration, validation and audit. Among READMEs present at the previous baseline, only README.md differs. The guard still freezes every README present at the new anchor. forensics-v2 and ansem-network baselines are unchanged.",
+  "old_anchor": "268c75e9f57d59bd992a4a5a0aa082f07a334825",
+  "new_anchor": "f387696cdef036724bafb58ce0fe8c1545bfe913",
+  "readme": {
+    "path": "README.md",
+    "old_sha256": "86bc2686d747a7b8fe0aca64074ca8b52cac5e1218aaaccd8836fde759523da1",
+    "new_sha256": "9f6bd4e18e4516ebff6152a96aa705ead75548fe9575a84d213dd1eb3efd048a",
+    "diff_sha256": "37f7e86c3b42ed583d8a0bd3289f845423baa9b938cad3b3b08763221b546728"
+  },
+  "unchanged_branch_baselines": {
+    "forensics-v2": "f5b7f65359ad31ef5cc48e9fd7d8c97b18bd9228",
+    "ansem-network": "f5191235d995d36759963ecdf648da9519b7ab79"
+  }
+}
