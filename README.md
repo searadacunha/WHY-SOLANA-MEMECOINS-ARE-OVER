@@ -4,15 +4,17 @@
 
 ## For recruiters (2-minute read)
 
-This repository is a reproducible investigation of how Solana memecoins were accumulated on chain, and of whether that structure can be measured and traded. The work is transaction tracing, wallet clustering, a live detector's frozen alert journal, pre-registered hypothesis tests, and a CI pipeline that rebuilds declared outputs and checks the figures in this README against them.
-
-The same method is what I would bring to transaction monitoring, fraud investigations, data pipelines and automation. Some commits were co-written with AI coding agents (Claude Code); those commits carry a co-author line.
+This repository is a reproducible investigation of how Solana memecoins were accumulated on chain. The work is transaction tracing, wallet clustering, a live detector's frozen alert journal, pre-registered hypothesis tests, and a CI pipeline that rebuilds declared outputs and checks the figures in this README against them.
 
 **Scale.** The published measurement corpus holds **476,847** exploitable swaps and **90,979** distinct addresses ([`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), [`docs/out/m1_corpus.json`](docs/out/m1_corpus.json)). A live detector's frozen journal covers **1,657** alerts. An exploratory search tested **415** features. A separate Dark MAGA reconstruction covers **76** deBridge orders, **1,018,687.18 USDC** in source-side commitments, and **41** matched orders ([investigation](investigations/dark-maga/README.md)).
 
 **How it is built.** Python, one script per measurement under [`code/`](code/), standard library only for the numbers. The tracing engine keeps lamports and raw token units as exact integers and declares them in DuckDB schemas ([`forensics_v2/store.py`](forensics_v2/store.py)); the measurements are Python, with tests. Funding flows are reconstructed past an RPC page limit, identical-amount funding bursts are tested against a null, and the pre-registered signal tests use logistic regression and decision trees written in this repository and locked before the hold-out was read. [`code/p1_readme_check.py`](code/p1_readme_check.py) checks **43** figures in this README against committed artefacts. On every push, GitHub Actions reruns **22** offline scripts and byte-compares their outputs. [CI run 46008854928](https://github.com/searadacunha/Why-Solana-Memecoins-Are-Over/actions/runs/46008854928) on main (27 Nov 2026), Python 3.12 and 3.13: pytest **215 passed, 6 skipped**; those 22 scripts byte-compared; the 43 figures checked; `mypy --strict` and ruff clean. Separate suites: the tracing engine ([`forensics_v2/tests`](forensics_v2/tests), [regression workflow](.github/workflows/forensics_v2_regression.yml)) **100 passed**; the Dark MAGA offline tests ([workflow](.github/workflows/dark-maga-evidence.yml)) **125 passed**.
 
-**Confirmed.** Recurring launch groups are real on-chain entities. Shared wallets, shared funders and identical ticket configurations co-occur **47 to 212 times** above chance, and **33 teams** have five or more observable launches. Who controls them is not established. In 2024, the same swap service funds wallets before launch on **6 of 13** measured tokens, a selected sample rather than a market-wide rate ([`docs/PATTERN.md`](docs/PATTERN.md)).
+I designed, orchestrated and architected these systems, and I validated and audited their results. Commits co-written with AI coding agents (Claude Code) carry a co-author line. That line marks agent-generated code and keeps it distinct from the design, orchestration, validation and audit.
+
+**Confirmed.** Recurring launch groups are real on-chain entities. Shared wallets, shared funders and identical ticket configurations co-occur **47 to 212 times** above chance, and **33 teams** have five or more observable launches. In 2024, the same swap service funds wallets before launch on **6 of 13** measured tokens, a selected sample rather than a market-wide rate ([`docs/PATTERN.md`](docs/PATTERN.md)).
+
+The same method is what I would bring to transaction monitoring, fraud investigations, data pipelines and automation.
 
 **Not established.** Who controls the wallets. A shared funder or a shared service is a measured link; ownership and intent stay unattributed. The October 2026 search over 415 features is exploratory and is not validated out of sample. The live detector's code is a separate project; only its frozen alert journal is in this repository.
 
@@ -20,7 +22,7 @@ The same method is what I would bring to transaction monitoring, fraud investiga
 
 ## The trail, from a traded pattern to a measured one
 
-I found a pattern in how fresh wallets were funded before launch. I traded that accumulation in 2024. I could no longer trade the same pattern. The pre-registered tests in 2026 did not establish an exploitable edge.
+I found a pattern in how fresh wallets were funded before launch. I traded that accumulation in 2024. This repository follows that trail: the pattern I traded, the launches I reconstructed, the recurring groups I identified, and the tests I ran to find another edge.
 
 **The mechanism appeared to have changed. I followed the money to find out how.**
 
@@ -71,9 +73,9 @@ The central question was simple:
 
 The pattern documented below is one I identified and traded myself, lawfully, under my own name.
 
-I started with **€400**. Between October and December 2024, I withdrew **$237,137.87**.
+I started with **€400**. Between October and December 2024, gross deposits to my exchange address were **$237,137.87**.
 
-The withdrawal figure is reconstructed from the deposit address's positive balance changes by `code/expl_ledger.py`. The committed artefact publishes the totals; rebuilding them from transactions requires the on-chain history and daily prices.
+That deposit total is reconstructed from the deposit address's positive balance changes by `code/expl_ledger.py`. The committed artefact publishes the totals; rebuilding them from transactions requires the on-chain history and daily prices.
 
 My exchange deposit address is public. The aggregate ledger is published. Anyone can reconstruct the incoming transfers.
 
@@ -554,7 +556,7 @@ The repository distinguishes **reproducible measurements**, **analytical interpr
 
 [![ci](https://github.com/searadacunha/Why-Solana-Memecoins-Are-Over/actions/workflows/ci.yml/badge.svg)](https://github.com/searadacunha/Why-Solana-Memecoins-Are-Over/actions/workflows/ci.yml)
 
-I built the Python pipeline that collects and rebuilds the transactions, the checks that try to break the conclusions (`docs/PITFALLS.md`), and a CI that fails when a declared offline output, or one of the 43 README figures it tracks, no longer matches its reference. I work with AI coding agents (Claude Code); the commits they co-wrote carry a co-author line.
+The pipeline collects and rebuilds the transactions. The checks try to break the conclusions (`docs/PITFALLS.md`). CI fails when a declared offline output, or one of the 43 README figures it tracks, no longer matches its reference. I designed, orchestrated and architected these systems, and I validated and audited their results. Commits co-written with AI coding agents (Claude Code) carry a co-author line. That line marks agent-generated code and keeps it distinct from the design, orchestration, validation and audit.
 
 ## At a glance
 
