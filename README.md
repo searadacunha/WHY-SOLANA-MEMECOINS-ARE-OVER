@@ -2,19 +2,31 @@
 
 <p align="center"><img src="assets/readme-hero-photo.jpg" width="100%" alt="WHY-SOLANA-MEMECOINS-ARE-OVER project illustration" /></p>
 
-## €400 to start. $237,137.87 withdrawn.
+## For recruiters (2-minute read)
 
-I started with **€400**.
+This repository is a reproducible investigation of how Solana memecoins were accumulated on chain, and of whether that structure can be measured and traded. The work is transaction tracing, wallet clustering, a live detector's frozen alert journal, pre-registered hypothesis tests, and a CI pipeline that rebuilds declared outputs and checks the figures in this README against them.
 
-Between **October and December 2024**, I withdrew **$237,137.87** trading memecoins on **pump.fun**.
+The same method is what I would bring to transaction monitoring, fraud investigations, data pipelines and automation. Some commits were co-written with AI coding agents (Claude Code); those commits carry a co-author line.
 
-I found a pattern in how fresh wallets were funded before launch. I traded the accumulation that followed.
+**Scale.** The published measurement corpus holds **476,847** exploitable swaps and **90,979** distinct addresses ([`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), [`docs/out/m1_corpus.json`](docs/out/m1_corpus.json)). A live detector's frozen journal covers **1,657** alerts. An exploratory search tested **415** features. A separate Dark MAGA reconstruction covers **76** deBridge orders, **1,018,687.18 USDC** in source-side commitments, and **41** matched orders ([investigation](investigations/dark-maga/README.md)).
 
-Then I could no longer trade the same pattern.
+**How it is built.** Python, one script per measurement under [`code/`](code/), standard library only for the numbers. The tracing engine keeps lamports and raw token units as exact integers and declares them in DuckDB schemas ([`forensics_v2/store.py`](forensics_v2/store.py)); the measurements are Python, with tests. Funding flows are reconstructed past an RPC page limit, identical-amount funding bursts are tested against a null, and the pre-registered signal tests use logistic regression and decision trees written in this repository and locked before the hold-out was read. [`code/p1_readme_check.py`](code/p1_readme_check.py) checks **43** figures in this README against committed artefacts. On every push, GitHub Actions reruns **22** offline scripts and byte-compares their outputs. [CI run 46008854928](https://github.com/searadacunha/Why-Solana-Memecoins-Are-Over/actions/runs/46008854928) on main (27 Nov 2026), Python 3.12 and 3.13: pytest **215 passed, 6 skipped**; those 22 scripts byte-compared; the 43 figures checked; `mypy --strict` and ruff clean. Separate suites: the tracing engine ([`forensics_v2/tests`](forensics_v2/tests), [regression workflow](.github/workflows/forensics_v2_regression.yml)) **100 passed**; the Dark MAGA offline tests ([workflow](.github/workflows/dark-maga-evidence.yml)) **125 passed**.
+
+**Confirmed.** Recurring launch groups are real on-chain entities. Shared wallets, shared funders and identical ticket configurations co-occur **47 to 212 times** above chance, and **33 teams** have five or more observable launches. Who controls them is not established. In 2024, the same swap service funds wallets before launch on **6 of 13** measured tokens, a selected sample rather than a market-wide rate ([`docs/PATTERN.md`](docs/PATTERN.md)).
+
+**Not established.** Who controls the wallets. A shared funder or a shared service is a measured link; ownership and intent stay unattributed. The October 2026 search over 415 features is exploratory and is not validated out of sample. The live detector's code is a separate project; only its frozen alert journal is in this repository.
+
+**Frozen negative results.** No exploitable or tradable edge was established. Across nine pre-registered studies, one signal locked before the test moved the chance of doubling within 15 minutes from **31.0 %** to **45.7 %**, and the simulated strategy still lost money after costs ([`post_detection_edge/`](post_detection_edge/), [`docs/ACT_IV.md`](docs/ACT_IV.md)). $DMAGA is not distinguishable from **211** peer tokens; no measure is significant after Holm (minimum p = **0.156**). A blind audit of that study was not run ([`investigations/dark-maga/etude_final/results.md`](investigations/dark-maga/etude_final/results.md)).
+
+## The trail, from a traded pattern to a measured one
+
+I found a pattern in how fresh wallets were funded before launch. I traded that accumulation in 2024. I could no longer trade the same pattern. The pre-registered tests in 2026 did not establish an exploitable edge.
 
 **The mechanism appeared to have changed. I followed the money to find out how.**
 
 This repository follows that trail: the pattern I traded, the launches I reconstructed, the recurring groups I identified, and the tests I ran to find another edge.
+
+**Trading record (gross deposits, not a PnL).** I started with **€400**. That starting capital is my firsthand account. Between October and December 2024, gross deposits to my exchange address were **$237,137.87**. [`code/expl_ledger.py`](code/expl_ledger.py) reconstructs that total from the address's positive balance changes. The ledger does not reconstruct every purchase, loss, fee or possible return of capital. The full account is in [My Trading Record](#my-trading-record).
 
 ---
 
@@ -548,10 +560,10 @@ I built the Python pipeline that collects and rebuilds the transactions, the che
 
 | | |
 |---|---|
-| **Trading record** | I started with **€400** and withdrew **$237,137.87** in October–December 2024. The withdrawals are reconstructed from my public exchange deposit address. |
+| **Trading record** | Self-reported start: I started with **€400**. October–December 2024 gross deposits to the exchange address: **$237,137.87**, reconstructed by `code/expl_ledger.py`. Deposit total, not a trading PnL. |
 | **Question** | Can coordinated buying around token launches be measured from public chain data alone, and does it tell you which launches will succeed? |
 | **What I built** | A Python pipeline, one script per measurement, that reads Solana blocks and transactions over RPC and rebuilds funding flows, launch-time purchases and exits. Every script under `code/` that computes a number uses the standard library only. |
-| **How it is checked** | On every push, GitHub Actions reruns the 22 offline scripts and checks their declared outputs against the committed references, checks 43 README figures against their sources, and runs 93 tests, type checks, a linter and a publication gate. |
+| **How it is checked** | On every push, GitHub Actions reruns the 22 offline scripts and checks their declared outputs against the committed references, checks 43 README figures against their sources, and runs the unit tests (215 passed, 6 skipped on Python 3.12 and 3.13 in [CI run 46008854928](https://github.com/searadacunha/Why-Solana-Memecoins-Are-Over/actions/runs/46008854928), 27 Nov 2026), `mypy --strict`, a linter and a publication gate. |
 | **Research design** | Nine studies on the 1,657 alerts of a live detector, each with a written plan, a frozen input table (SHA-256) and a verdict, then one exploratory search over 415 features. |
 | **Measured** | 2024: fresh wallets funded through the same swap service before launch, on 6 of 13 measured tokens. 2026: the token's sale curve bought in the very block (slot) that creates the token, on all 42 launches of recurring buyer groups rebuilt transaction by transaction, a selected sample rather than a market-wide rate. The groups behind the 2026 alerts recur from launch to launch. |
 | **Negative results** | No tradable edge. One of 12 signals locked before the test survived it (the chance of doubling within 15 minutes rose from 31.0 % to 45.7 %) and still lost money after costs. The search over 415 features found nothing exploitable. The 2024 funding signature stops separating the tokens I traded once a criterion that also fires on random wallets is removed (`docs/SPLIT_PHASE1.md` §6). |
@@ -585,7 +597,7 @@ python3 code/run_all.py --strict
 python3 code/p1_readme_check.py
 ```
 
-The first command ends with `22 ran, 20 skipped, 0 failed` and `all compared artefacts unchanged byte for byte (skipped scripts not revalidated)`, in about 30 seconds. The second prints the claim ledger, every sourced row `OK`, then the figures outside its linked source checks. The rest of the CI needs `pip install pytest mypy ruff`, then `python3 -m pytest -q` (93 passed) and `ruff check .`. Python 3.9 to 3.11 also run the measurement scripts, but two floating-point aggregates can differ in their last digits; the strict CI comparison targets 3.12 and 3.13. The current mypy configuration targets 3.10 or later.
+The first command ends with `22 ran, 20 skipped, 0 failed` and `all compared artefacts unchanged byte for byte (skipped scripts not revalidated)`, in about 30 seconds. The second prints the claim ledger, every sourced row `OK`, then the figures outside its linked source checks. The rest of the CI needs `pip install pytest mypy ruff`, then the unit-test command in [`.github/workflows/ci.yml`](.github/workflows/ci.yml): `python3 -m pytest -q --ignore=investigations/dark-maga --ignore=investigations/dark-maga-archives --ignore=investigations/dark-maga-history/objects` (215 passed, 6 skipped on Python 3.12 and 3.13 in [CI run 46008854928](https://github.com/searadacunha/Why-Solana-Memecoins-Are-Over/actions/runs/46008854928), 27 Nov 2026; that job does not install DuckDB) and `ruff check .`. Python 3.9 to 3.11 also run the measurement scripts, but two floating-point aggregates can differ in their last digits; the strict CI comparison targets 3.12 and 3.13. The current mypy configuration targets 3.10 or later. The previous **93** was the suite total recorded on 20 October 2026, not a separate subset; later tests were added without updating the sentence. A bare `python3 -m pytest -q` now also collects the Dark MAGA trees, which this CI job ignores.
 
 What a clone does not rerun:
 
@@ -627,7 +639,7 @@ I published this investigation under my real name deliberately.
 
 The trading screenshots retain the `teamdacunha` referral handle.
 
-The **$237,137.87** withdrawal figure is reconstructed from my own exchange deposit address.
+The **$237,137.87** figure is the October–December 2024 gross deposits to my exchange address, reconstructed by `code/expl_ledger.py`. It is a deposit total, not a trading PnL.
 
 The chain, the code, the artefacts and the person behind the investigation are therefore connected.
 
