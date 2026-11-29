@@ -26,8 +26,6 @@ I found a pattern in how fresh wallets were funded before launch. I traded that 
 
 **The mechanism appeared to have changed. I followed the money to find out how.**
 
-This repository follows that trail: the pattern I traded, the launches I reconstructed, the recurring groups I identified, and the tests I ran to find another edge.
-
 **Trading record (gross deposits, not a PnL).** I started with **€400**. That starting capital is my firsthand account. Between October and December 2024, gross deposits to my exchange address were **$237,137.87**. [`code/expl_ledger.py`](code/expl_ledger.py) reconstructs that total from the address's positive balance changes. The ledger does not reconstruct every purchase, loss, fee or possible return of capital. The full account is in [My Trading Record](#my-trading-record).
 
 ---

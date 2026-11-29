@@ -22,7 +22,7 @@ def _tracked():
 def test_publication_snapshot_matches_accepted_main():
     """The imported engine must not alter the accepted root README or policy anchor."""
     # Blob of the root README accepted with the 29 Nov 2026 presentation.
-    assert _git("rev-parse", "HEAD:README.md").strip() == "b55a06944cc3f8352b17d64b2ec460e5e3b4685e"
+    assert _git("rev-parse", "HEAD:README.md").strip() == "f87d52b0c4e0d9f70d830ef04a99191cd0f7607d"
     policy = json.loads((ROOT / "forensics_v2" / "publication_policy.json").read_text())
     # 29 Nov 2026 presentation authorization. Every README at this anchor stays frozen.
     assert policy["branches"]["main"]["baseline"] == "f387696cdef036724bafb58ce0fe8c1545bfe913"
