@@ -16,6 +16,8 @@ Then I could no longer trade the same pattern.
 
 This repository follows that trail: the pattern I traded, the launches I reconstructed, the recurring groups I identified, and the tests I ran to find another edge.
 
+I began examining raw on-chain transactions manually in 2023, investigated Dark MAGA in 2024, and gradually used AI to automate my research and develop my own methodology.
+
 ---
 
 ## DARK-MAGA — On-chain event investigation
