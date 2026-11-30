@@ -1,25 +1,15 @@
 {
   "version": 1,
-  "authorization": "On 30 November 2026 the owner explicitly requested exact restoration of his existing READMEs before the recruiter rewrite, authorizing a baseline migration from ad7694908ea98adebc0d2a7d41f8b7561dc4f080 to 21aefd13c552e6cc8067d4c5e28e08385fc05b2a. Only spelling corrections to existing READMEs are permitted going forward unless specifically authorized.",
-  "reason": "Restore root and Dark MAGA README blobs to the pre-PR-23 versions; retain all investigations and evidence. Restore the literal front-page claim checker and its generated output to match the original text. Preserve all README protections at the new anchor.",
-  "old_anchor": "ad7694908ea98adebc0d2a7d41f8b7561dc4f080",
-  "new_anchor": "21aefd13c552e6cc8067d4c5e28e08385fc05b2a",
+  "authorization": "On 30 November 2026 the owner explicitly requested one short sentence about his research history, manual raw transaction examination, Dark MAGA and AI-assisted automation; authorization is limited to that sentence. Move the baseline from 21aefd13c552e6cc8067d4c5e28e08385fc05b2a to 33ab436edf1fd8fc4e17f2d89c6a6699acb42419. All other README wording and structure remain frozen.",
+  "reason": "Owner-requested one-sentence research chronology added to the restored root README. No other README, research evidence, results or code changed; update only the publication lock and matching test.",
+  "old_anchor": "21aefd13c552e6cc8067d4c5e28e08385fc05b2a",
+  "new_anchor": "33ab436edf1fd8fc4e17f2d89c6a6699acb42419",
   "readme": {
     "path": "README.md",
-    "old_sha256": "7d27ffc3326a4f561338b493c6ac0b89d027819ad105ccfa4d6620d5b8e5fbe1",
-    "new_sha256": "86bc2686d747a7b8fe0aca64074ca8b52cac5e1218aaaccd8836fde759523da1",
-    "diff_sha256": "91ca772157049d0776e01df5902d313cfa9c2c7f4862589ca32f77ff8ea4b956"
+    "old_sha256": "86bc2686d747a7b8fe0aca64074ca8b52cac5e1218aaaccd8836fde759523da1",
+    "new_sha256": "7882039f027e6b530c73126ead0e3e21a15200a332eb196cf5eed83493ff0d41",
+    "diff_sha256": "e85c167330cc65f0f4bebc39146da418654b52b41b2a04cb6128c680c574eed4"
   },
-  "restored_readmes": [
-    {
-      "path": "README.md",
-      "blob": "6321504157f4b894d6c6004c9e365cedea42d8a6"
-    },
-    {
-      "path": "investigations/dark-maga/README.md",
-      "blob": "da5f60fb37f4cee6df7f0d759bd2dec54ded1bcc"
-    }
-  ],
   "unchanged_branch_baselines": {
     "forensics-v2": "f5b7f65359ad31ef5cc48e9fd7d8c97b18bd9228",
     "ansem-network": "f5191235d995d36759963ecdf648da9519b7ab79"
