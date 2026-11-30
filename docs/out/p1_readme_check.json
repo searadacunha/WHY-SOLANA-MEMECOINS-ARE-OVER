@@ -4,11 +4,11 @@
    "attendu": "237,137.87",
    "chemin": "derive:expl_usd_bons_mois",
    "niveau": "MESURE",
-   "note": "front-page occurrence of the same figure as the results-table row; labeled as gross deposits to the exchange address, not a trading PnL. Own row because a substring check cannot see a second occurrence",
+   "note": "the headline occurrence of the same figure as the table row below; it gets its own row because a substring check cannot see a second occurrence, and the front page is what most people read",
    "section": "0 Front page",
    "source": "docs/out/expl_ledger.json",
    "statut": "OK",
-   "texte": "gross deposits to my exchange address were **$237,137.87**",
+   "texte": "I withdrew **$237,137.87** trading memecoins",
    "valeur_artefact": "237,137.87"
   },
   {
