@@ -45,6 +45,7 @@
   "prospective_status": "BLOCKED_DATA_AND_ADAPTER",
   "candidate_A": "candidate_A.json",
   "candidate_A_sha256": "a7a3b16a2aa143a37f21219d14e7c671ce85b4a1d17b0c70dfa669b08d9c27b8",
-  "collector_request_status": "NOT_SUBMITTED_NO_SUPPORTED_VERIFIED_QUEUE",
+  "collector_request_status": "PARTIAL_SUBMISSION_17_HISTORY_REQUESTS_WAITING_CACHE",
+  "collector_receipt": "collector_receipt.json",
   "next_action": "Use the sole collector to archive complete future launches/trades, confirmed arrival times, dated groups and exact-amount entry/exit quotes; implement and audit the adapter and terminal analysis in a new version, then seal activation before test trades."
 }

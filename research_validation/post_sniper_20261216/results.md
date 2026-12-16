@@ -183,10 +183,15 @@ space or explicit authorization; two successful reproductions are not claimed.
 - The referenced separate “audit of 16 December” could not yet be located in the
   accessible repository or handoff paths; PR #27 and session 3's current files
   were read directly. No supposed finding from the unavailable audit is invented.
-- The collector was being implemented in its separate session. Its available
-  draft queue accepted transaction signatures and a WSOL/USDC quote probe, not
-  the launch census and arbitrary-mint round-trip coverage this protocol needs.
-  No competing collector, RPC counter or paid service was created.
+- Initial inspection found only an unfinished observatory draft. Final PR review
+  located the delivered cache-only collector in PR #30. Its original snapshot
+  and raw source hashes were verified. Seventeen bounded history requests for A
+  were submitted to that shared queue; a bounded cache-only cycle returned all
+  17 as `WAITING_CACHE` and exit 2 (`PARTIAL`), with no new observations. The
+  [receipt](collector_receipt.json) preserves code, source hashes and coverage.
+  The snapshot retains 37 older transactions, no executable quote panel and
+  unknown original collection times. The live shared-budget migration remains
+  incomplete. No competing collector, RPC counter or paid service was created.
 - Historical original collection time is 29 September; today's import/replay is
   not historical observation. Membership available today is only usable forward.
 - The first `gel.py ajouter` attempt named amendments under the study directory,

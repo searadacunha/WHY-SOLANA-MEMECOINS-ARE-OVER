@@ -43,8 +43,15 @@ separate registry-refresh artifact. The refusal is preserved verbatim in
 or path was used to perform it. The frozen A nomination still references its
 original source snapshot. Supported read-only freeze and witness checks passed.
 
-No live collector snapshot or accepted request queue was available at the last
-check. No real paper manifest, real pool reconstruction, measured landing delay,
+The initial observatory-path check missed the delivered PR #30 collector. Final
+inspection verified its cache snapshot and sources, submitted 17 bounded A-history
+requests and ran `python -B -m forensics_v2.collector run --max-jobs 17
+--max-seconds 30` from its clean worktree at
+`a579ce0b7069950fb414690c18d531fa236ce318`. Exit 2 correctly reports `PARTIAL`:
+17 cache attempts, 17 `WAITING_CACHE`, zero new observations. The new snapshot
+and raw sources were rehashed successfully; the old observations and source
+manifest hashes are unchanged. `../collector_receipt.json` provides provenance.
+No live data, real paper manifest, real pool reconstruction, measured landing delay,
 matching/inference pipeline or persistent service was demonstrated. The separate
 audit named by the task could not be located. These are open limits, not skipped
 tests counted as successes. Collection cost for this session: zero RPC attempts,

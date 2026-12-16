@@ -23,7 +23,9 @@
     "requested": "complete nominated-group launch census, including dead/failed launches and zero-signal intervals",
     "available": "partial historical archives only"
   },
-  "status": "NOT_SUBMITTED",
+  "status": "PARTIAL_SUBMISSION_HISTORY_ONLY",
+  "receipt": "collector_receipt.json",
+  "remaining_request_status": "UNSUPPORTED_LAUNCH_CENSUS_AND_EXECUTABLE_QUOTES",
   "requirements": [
     "One globally budgeted collector including legacy workers; no new per-worktree quota",
     "Dated group membership and connected funding components from session 3",

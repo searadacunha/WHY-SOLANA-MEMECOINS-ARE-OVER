@@ -51,12 +51,16 @@ copies after completion. No external installer is needed.
 
 Status: `NO_EDGE_VALIDATED`, `BLOCKED_DATA_AND_ADAPTER`. Zero observed prospective
 trades, zero RPC attempts/credits, no signing, no new paid service. No persistent
-process was started. `collector_request.json` is a reviewable specification,
-not an accepted queue request. The shared path
-`~/.local/state/solana-observatory` was still absent at 14:42 UTC on 16 December.
+process was started. `collector_request.json` is the full coverage specification.
+Final review found PR #30's delivered collector at `~/.local/state/solana-collector`,
+distinct from the unfinished observatory path inspected earlier. Seventeen
+bounded history requests were accepted in its shared queue and each returned
+`WAITING_CACHE` after one cache-only attempt. See `collector_receipt.json` for
+the verified snapshot, exact period, code SHA and hashes. No new observations
+were obtained. The launch census and quote requirements remain unsupported.
 
-Use the sole collector being built in session 1; never create a second quota or
-collector. Have it supply the requested future launch census, receipt times,
+Use the sole collector delivered in PR #30; never create a second quota or
+collector. Its live-budget migration is still blocked. Have it supply the requested future launch census, receipt times,
 coverage and exact-amount entry/exit quotes. Complete the raw adapter, matching,
 causal nominee selector and terminal inference in a new version, with synthetic
 null/medium/strong power tests and independent audits. Only then seal a separate
