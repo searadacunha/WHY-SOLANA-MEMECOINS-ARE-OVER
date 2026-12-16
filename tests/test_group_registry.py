@@ -2,13 +2,10 @@
 import copy
 from datetime import timedelta
 import json
-from pathlib import Path
-import sys
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
-import group_registry as G
+from forensics_v2.investigations import group_registry as G
 from forensics_v2.tests.test_decode import A, B, SYS, mk, sys_transfer
 
 
@@ -105,7 +102,7 @@ def test_zero_net_and_pre_owner_mentions_are_not_lost():
 
 
 def test_shipped_outputs_have_consistent_manifests_and_stop_points():
-    out = G.ROOT / G.STUDY / "out_v2"
+    out = G.ROOT / G.STUDY / "results"
     if not out.exists():
         pytest.skip("generated replay not present; run after evidence generation")
     hashes = json.loads((out / "SHA256SUMS.json").read_text())

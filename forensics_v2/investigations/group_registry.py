@@ -9,12 +9,12 @@ import io
 import json
 from pathlib import Path
 import subprocess
-import sys
 from datetime import datetime, timedelta, timezone
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from forensics_v2.decode import b58decode, decode  # noqa: E402
+from forensics_v2.decode import b58decode, decode
+
+ROOT = Path(__file__).resolve().parents[2]
+CODE_PATH = "forensics_v2/investigations/group_registry.py"
 
 STUDY = "investigations/group_registry_20261216"
 ANSEM = "investigations/ansem_network/"
@@ -364,7 +364,7 @@ def build(config):
                                "alternatives": ["service customer", "payment recipient", "same controller"],
                                "missing": ["recent history", "independent control evidence", "matched controls"]})
     common = {k: config[k] for k in ["schema_version", "run_id", "reference_utc", "available_at"]}
-    code_sha = git("log", "-1", "--format=%H", "--", "code/group_registry.py", "forensics_v2/decode.py",
+    code_sha = git("log", "-1", "--format=%H", "--", CODE_PATH, "forensics_v2/decode.py",
                    STUDY + "/config.json", STUDY + "/PLAN.md").decode().strip()
     common.update({"code_sha": code_sha,
                    "period": {"start": iso(min(tx[0]["blockTime"] for tx in unique.values())),
@@ -395,7 +395,7 @@ def build(config):
                  "ansem_deployer_network", "claimed_wallet_and_flow_recipients", "fleet_20241213", "infrastructure"}]
     manifest += [{"path": p, "sha256": digest((ROOT / p).read_bytes()), "revision": common["code_sha"],
                   "bytes": (ROOT / p).stat().st_size} for p in
-                 ["code/group_registry.py", "forensics_v2/decode.py", STUDY + "/config.json", STUDY + "/PLAN.md"]]
+                 [CODE_PATH, "forensics_v2/decode.py", STUDY + "/config.json", STUDY + "/PLAN.md"]]
     for item in manifest:
         if item.get("revision") == common["code_sha"]:
             if digest(git("show", common["code_sha"] + ":" + item["path"])) != item["sha256"]:
@@ -404,7 +404,7 @@ def build(config):
         "manifest.json": {**common, "configuration": config, "sources": manifest, "archive_counts": source_counts,
                           "raw_unique_transactions": len(unique), "raw_failed_transactions": sum(not r["ok"]
                                                                                                  for r in tx_rows),
-                          "reproduce": "python code/group_registry.py --out NEW_EMPTY_DIRECTORY"},
+                          "reproduce": "python -m forensics_v2.investigations.group_registry --out NEW_EMPTY_DIRECTORY"},
         "registry.json": {**common, "aliases": aliases, "entities": list(registry.values()), "groups": groups},
         "watchlist.json": {**common, "wallets": watch, "successor_candidates": successors},
         "clustering_limits.json": {**common, "service_crossings": service_crossings,
