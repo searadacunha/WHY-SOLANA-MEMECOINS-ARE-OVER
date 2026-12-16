@@ -68,3 +68,21 @@ Within each block, keep the numbers of selections and hits fixed. Under exchange
 The conditional analysis has less support and asks a narrower question. Serial dependence can still violate exchangeability. The result is consistent with differences in the mix of groups or days contributing to the pooled lift. It cannot establish the cause or exclude smaller within-group effects.
 
 A separate descriptive check removes TEST alerts sharing an observed creator or sniper address with either role in development. Of 602 retained alerts, 571 have an observed spot window. The model selects 75/164 hits versus 95/407 elsewhere, with a simulated net mean of −23.27% across 163 trades. Address turnover, missing development keys and shared infrastructure preclude a claim of independent operators. The ANSEM launch predates this panel, which cannot establish its execution or attribution.
+
+## Can execution assumptions or missing trades reverse the loss?
+
+The same replay prints the entire `execution_15m_ridge` grid. Cross the original five entry delays, three position sizes ($100, $500, $1,000), three multipliers on the constant-product K (0.5, 1, 2) and two exit rules. All 90 simulated net means are negative. The 72 cells with positive latency range from −41.18% to −7.67%. The least negative one uses the next quote after a target hit, $100, five seconds and twice the baseline K. Its pointwise 95% cluster interval is [−24.67%, +5.83%]. This is a retrospective extreme, with no simultaneous confidence guarantee. No new rule was fitted.
+
+These rows use the original $500 and K. The first two numeric columns allow eligibility to vary with entry time. “Touch” caps an observed target exit at 2×. “Next” sells at the following recorded price and can receive more or less. Neither models an actual order book.
+
+| Minimum delay | Touch net | Next net | Touch net on the same 164 mints | Paired change vs 0 s, pp (95% interval) |
+|---|---:|---:|---:|---:|
+| 0 s | −21.32% | −12.57% | −20.85% | Reference |
+| 5 s | −21.83% | −17.50% | −21.83% | −0.98 [−5.66, +6.11] |
+| 10 s | −23.74% | −18.65% | −23.74% | −2.89 [−7.64, +4.30] |
+| 15 s | −25.38% | −21.27% | −24.93% | −4.08 [−8.48, +2.19] |
+| 20 s | −27.38% | −25.34% | −26.95% | −6.10 [−10.12, +0.13] |
+
+Paired differences resample clusters of mints with a complete simulated touch exit at every delay. Eligibility is determined retrospectively. The intervals include zero. The apparent decline does not establish a causal delay effect. Zero latency assumes access to the alert price itself and serves only as a diagnostic.
+
+**Optimistic bound for capped exits.** Keep each observed net return and assign every omitted alert the maximum gross profit (+100%), with no costs. The primary mean across 179 alerts is then at most (164 × −23.73884% + 15 × 100%) / 179 = **−13.37%**. The highest such bound among the 45 touch cells is −3.41%. This is arithmetic on this panel under an exit cap, not a population confidence limit. It does not apply to the unbounded next-quote rule, a different execution path for observed trades or another cohort.

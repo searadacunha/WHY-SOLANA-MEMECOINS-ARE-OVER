@@ -75,3 +75,32 @@ def test_frozen_panel_replay():
     assert ridge["blocked"]["holm_p"] == 1
     novel = result["no_observed_dev_wallet_overlap_15m_ridge"]
     assert (novel["hits"], novel["n"], novel["rest_hits"], novel["rest_n"]) == (75, 164, 95, 407)
+    grid = result["execution_15m_ridge"]
+    assert (grid["selected"], grid["common"]) == (179, 164)
+    cells = grid["grid"]
+    assert len(cells) == 90
+    assert {(c["mode"], c["latency_s"], c["size_usd"], c["k_scale"]) for c in cells} == set(
+        product(("touch", "next"), (0, 5, 10, 15, 20), (100, 500, 1000), (0.5, 1, 2)))
+    assert all(c["net_mean"] < 0 and c["n_ok"] + c["n_no_entry"] + c["n_censored"] == 179 for c in cells)
+    assert all(("all_alerts_upper" in c) == (c["mode"] == "touch") for c in cells)
+    assert max(c["all_alerts_upper"] for c in cells if c["mode"] == "touch") < 0
+    primary = next(c for c in cells if c["mode"] == "touch" and c["latency_s"] == 10
+                   and c["size_usd"] == 500 and c["k_scale"] == 1)
+    assert primary["net_mean"] == pytest.approx(ridge["net"])
+    assert primary["all_alerts_upper"] == pytest.approx(-0.1336966, abs=1e-5)
+    assert [r["latency_s"] for r in grid["paired"]] == [0, 5, 10, 15, 20]
+    assert grid["paired"][0]["change_from_zero"] == 0
+    assert grid["paired"][-1]["change_from_zero"] == pytest.approx(-0.0609808, abs=1e-6)
+
+
+def test_capped_upper_assigns_only_missing_rows_the_full_profit():
+    assert audit.capped_best_case(4, 3, -0.5, 2) == -0.125
+    assert audit.capped_best_case(4, 4, -0.5, 2) == -0.5
+    assert audit.capped_best_case(4, 2, 0, 1.5) == 0.25
+
+
+@pytest.mark.parametrize("bad", [(4, 0, 0, 2), (4, 5, 0, 2), (4, 3, float("nan"), 2),
+                                  (4, 2, 1.1, 2), (4, 2, 0, 1), (4, 2, 0, float("inf"))])
+def test_capped_upper_rejects_bad_inputs(bad):
+    with pytest.raises(ValueError):
+        audit.capped_best_case(*bad)

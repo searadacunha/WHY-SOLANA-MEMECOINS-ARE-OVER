@@ -168,6 +168,60 @@ def validate_baseline(results):
             raise ValueError(f"Published baseline did not reproduce: {name}")
 
 
+def capped_best_case(n, observed, mean, tp):
+    """Assign every omitted alert the full target profit with zero costs."""
+    if not (0 < observed <= n and tp > 1 and math.isfinite(mean) and math.isfinite(tp) and mean <= tp - 1):
+        raise ValueError("Invalid count, target or return for a capped exit")
+    return (observed * mean + (n - observed) * (tp - 1)) / n
+
+
+def execution_grid(lock, rows, member, series):
+    """Cross the published cost inputs. Never fit a new rule to these TEST results."""
+    cost = lock["cost_model"]
+    strat = lock["strategies"]["HOLD_15m"]
+    base = cost["primary"]
+    selected = [r for r in rows if member(r)]
+    modes = (base["exit_mode"], cost["exit_mode_sensitivity"])
+    if modes != ("touch", "next") or not selected:
+        raise ValueError("Unexpected exit modes or empty selection")
+    outcomes = {}
+    grid = []
+    for mode in modes:
+        for delay in cost["latencies_s"]:
+            for size in cost["sizes_usd"]:
+                for scale in [1.0, *cost["k_sensitivity"]]:
+                    tr = final.trades(selected, lambda _: True, series, strat, delay, size, cost, scale, mode)
+                    if tr["n_ok"] + tr["n_censored"] + tr["n_no_entry"] != len(selected) or not tr["n_ok"]:
+                        raise ValueError("Unreconciled or empty simulation")
+                    row = {"mode": mode, "latency_s": delay, "size_usd": size, "k_scale": scale, **tr}
+                    if mode == "touch":
+                        row["all_alerts_upper"] = capped_best_case(
+                            tr["n"], tr["n_ok"], tr["net_mean"], strat["tp"])
+                    grid.append(row)
+                    if mode == "touch" and size == base["size_usd"] and scale == 1:
+                        outcomes[delay] = {}
+                        for r in selected:
+                            s = trade.simulate(series.get(r["mint"]) or [], r["fine"], delay, strat["tp"],
+                                               strat["sl"], strat["timeout_s"], mode)
+                            if s["status"] == "ok":
+                                net = trade.net_return(s["gross"], s["entry_mult"], r["p0"], r["f"]["p0_source"],
+                                                       r["t"], size, cost)
+                                outcomes[delay][r["mint"]] = (r["cluster"], net)
+                        values = [v for _, v in outcomes[delay].values()]
+                        if len(values) != tr["n_ok"] or not math.isclose(sum(values) / len(values), tr["net_mean"]):
+                            raise ValueError("Per-mint and aggregate returns disagree")
+    common = sorted(set.intersection(*(set(data) for data in outcomes.values())))
+    if not common:
+        raise ValueError("No alerts observed at every latency")
+    paired = []
+    for delay, data in outcomes.items():
+        differences = [(data[k][0], data[k][1] - outcomes[0][k][1]) for k in common]
+        paired.append({"latency_s": delay, "net": sum(data[k][1] for k in common) / len(common),
+                       "change_from_zero": sum(v for _, v in differences) / len(common),
+                       "change_ci": pde.cluster_boot_mean(differences)})
+    return {"selected": len(selected), "common": len(common), "paired": paired, "grid": grid}
+
+
 def run():
     lock, dev, test = read_inputs()
     # Demand that a refit on the unmodified panel first reproduces the
@@ -193,6 +247,7 @@ def run():
         raise ValueError("Replayed signal family changed")
     with patch.object(trade, "sol_usd", lambda t: closed_quote(t, trade.SOLUSD)):
         corrected = evaluate(updated_lock, updated_test, series)
+        execution = execution_grid(updated_lock, updated_test, fitted[FOCUS], series)
         # Retrospective subgroup only. A shared key is not proof of control.
         novel = without_dev_wallets(updated_dev, updated_test)
         sub = final.split_stats(novel, fitted[FOCUS], 2.0, 900)
@@ -208,6 +263,7 @@ def run():
         "headline_rules": [next(s["text"] for s in model["signals"] if s["id"] == lock["headline_signal"])
                            for model in (lock, updated_lock)],
         "published": baseline, "closed_hour": corrected,
+        "execution_15m_ridge": execution,
         "no_observed_dev_wallet_overlap_15m_ridge": {
             "alerts": len(novel), "hits": sub["k"], "n": sub["n"],
             "rest_hits": sub["rest_k"], "rest_n": sub["rest_n"],
