@@ -172,6 +172,8 @@ def test_parallel_charges_cannot_exceed_the_run_limit(tmp_path, monkeypatch):
 @pytest.mark.parametrize("failed_operation", ["write", "flush"])
 def test_failed_counter_update_does_not_charge_the_run(tmp_path, monkeypatch, failed_operation):
     budget = R.Budget(tmp_path / "credits", ceiling=100, run_limit=1)
+    previous = R.Budget(budget.path, ceiling=100)
+    previous.charge(99)
     real_open = open
 
     def fail(*args, **kwargs):
@@ -190,6 +192,7 @@ def test_failed_counter_update_does_not_charge_the_run(tmp_path, monkeypatch, fa
     with pytest.raises(OSError, match="counter unavailable"):
         budget.charge()
     assert budget.run_spent == 0
+    assert previous.used() == 99
 
 
 def test_null_transaction_is_not_found_and_never_cached(tmp_path):
@@ -209,9 +212,10 @@ def test_transaction_cached_once(tmp_path):
 def test_read_cache_is_used_and_not_written(tmp_path):
     ro = tmp_path / "ro"
     ro.mkdir()
-    (ro / "sig.json").write_text(json.dumps({"result": {"slot": 7}}))
+    tx = {"slot": 7, "transaction": {"signatures": ["sig"]}}
+    (ro / "sig.json").write_text(json.dumps({"result": tx}))
     c = R.RpcClient(K.KeyPool([KEY]), tmp_path, R.Budget(tmp_path / "c", 0), [ro], opener=opener([]))
-    assert c.tx("sig") == {"slot": 7} and c.net_calls == 0
+    assert c.tx("sig") == tx and c.net_calls == 0
     assert [p.name for p in ro.iterdir()] == ["sig.json"]
 
 
@@ -220,19 +224,20 @@ def test_cache_over_quota_moves_to_the_external_volume_without_stopping(tmp_path
     hot.mkdir()
     cold.mkdir()
     (cold / R.storage.MARKER).write_text("")
-    tx = {"slot": 1, "meta": {}, "transaction": {"signatures": ["s"]}}
+    first, second = _gtfa_item("a"), _gtfa_item("b")
     pool = K.KeyPool([KEY], rps_per_key=1e6, rps_total=1e6)
-    c = R.RpcClient(pool, hot, R.Budget(hot / "credits", 100), opener=opener([ok(tx), ok(tx)]), legacy_root=cold, max_db_bytes=1)
+    c = R.RpcClient(pool, hot, R.Budget(hot / "credits", 100), opener=opener([ok(first), ok(second)]),
+                    legacy_root=cold, max_db_bytes=1)
     c.tx("a")  # first row creates the hot file, already over a 1-byte quota
     c.tx("b")
     assert (cold / "rpc_raw" / "tx.sqlite").exists()
-    assert c._tx_cached("a") == tx and c._tx_cached("b") == tx
+    assert c._tx_cached("a") == first and c._tx_cached("b") == second
 
 
 def test_cache_over_quota_with_the_volume_gone_refuses_rather_than_filling_the_disk(tmp_path):
     hot, cold = tmp_path / "hot", tmp_path / "unmounted"
     hot.mkdir()
-    tx = {"slot": 1, "meta": {}, "transaction": {"signatures": ["s"]}}
+    tx = _gtfa_item("a")
     pool = K.KeyPool([KEY], rps_per_key=1e6, rps_total=1e6)
     c = R.RpcClient(pool, hot, R.Budget(hot / "credits", 100), opener=opener([ok(tx)]), legacy_root=cold, max_db_bytes=1)
     with pytest.raises(R.BudgetExhausted):
@@ -241,7 +246,7 @@ def test_cache_over_quota_with_the_volume_gone_refuses_rather_than_filling_the_d
 
 
 def test_older_cache_file_moves_into_the_database_on_first_read(tmp_path):
-    tx = {"slot": 9}
+    tx = {"slot": 9, "transaction": {"signatures": ["old"]}}
     c = client(tmp_path, [])
     p = c._tx_path("old")
     p.parent.mkdir(parents=True)
@@ -269,7 +274,7 @@ def test_history_pages_resume_from_token_and_charge_ten(tmp_path):
     c = client(tmp_path, [ok({"data": [_gtfa_item("a")], "paginationToken": "5:3"})])
     raw, w = c.history_txs(W, max_pages=1)
     assert not w.complete and len(raw) == 1 and c.budget.used() == 10
-    c2 = client(tmp_path, [ok({"data": [_gtfa_item("b")], "paginationToken": None})])
+    c2 = client(tmp_path, [ok({"data": [dict(_gtfa_item("b"), transactionIndex=4)], "paginationToken": None})])
     raw2, w2 = c2.history_txs(W, max_pages=5)
     assert [t["transaction"]["signatures"][0] for t in raw2] == ["a", "b"] and w2.complete and w2.stop == "genesis"
     assert c2._open.calls[0]["params"][1]["paginationToken"] == "5:3"
@@ -311,3 +316,147 @@ def test_keys_are_read_only_from_helius_lines(tmp_path):
     cfg = tmp_path / "c.json"
     cfg.write_text(json.dumps({"sources": [{"path": str(f)}], "pool_fingerprints": [K.fingerprint(KEY)]}))
     assert [s["fp"] for s in K.KeyPool.from_config(cfg).status()] == [K.fingerprint(KEY)]
+
+
+def _full(*items, token=None):
+    return ok({"data": list(items), "paginationToken": token})
+
+
+@pytest.mark.parametrize("full", [True, False])
+@pytest.mark.parametrize("resume", [True, False])
+def test_overlapping_pages_fail_before_checkpoint_and_can_resume(tmp_path, full, resume):
+    first = _full(_gtfa_item("a"), token="5:3") if full else ok(sigs("a"))
+    again = _full(_gtfa_item("a")) if full else ok(sigs("a"))
+
+    def read(c, cap):
+        return c.history_txs(W, max_pages=cap)[1] if full else c.walk(W, max_pages=cap)
+
+    if resume:
+        assert not read(client(tmp_path, [first]), 1).complete
+    c = client(tmp_path, [again] if resume else [first, again])
+    with pytest.raises(R.RpcError, match="duplicate signature"):
+        read(c, 2)
+    assert c.net_calls == (1 if resume else 2)
+    valid = [_full(dict(_gtfa_item("b"), transactionIndex=4))] if full else [ok(sigs("b"))]
+    walk = read(client(tmp_path, valid), 2)
+    assert sorted(s["signature"] for s in walk.signatures) == ["a", "b"]
+
+
+@pytest.mark.parametrize("full", [True, False])
+def test_duplicate_in_existing_checkpoint_rejected_offline(tmp_path, full):
+    c = client(tmp_path, [_full(_gtfa_item("a"), token="5:3") if full else ok(sigs("a"))])
+    read = c.history_txs if full else c.walk
+    read(W, max_pages=1)
+    ck = next((tmp_path / "checkpoints").rglob("*.jsonl"))
+    invalid = ck.read_text() * 2
+    ck.write_text(invalid)
+    c = client(tmp_path, [])
+    with pytest.raises(R.RpcError, match="duplicate signature"):
+        (c.history_txs if full else c.walk)(W, max_pages=2)
+    assert c.net_calls == 0 and ck.read_text() == invalid
+
+
+@pytest.mark.parametrize("last", [
+    {"transactionIndex": 2}, {"transactionIndex": 3}, {"slot": 4}, {"slot": True}, {"transactionIndex": None}
+])
+def test_history_rejects_bad_chain_order_before_storing_any_body(tmp_path, last):
+    c = client(tmp_path, [_full(_gtfa_item("a"), dict(_gtfa_item("b"), **last))])
+    with pytest.raises(R.RpcError):
+        c.history_txs(W)
+    assert c._tx_cached("a") is None
+    assert not list((tmp_path / "checkpoints").rglob("*.jsonl"))
+
+
+def test_history_repeated_cursor_rejected_even_when_rows_advance(tmp_path):
+    c = client(tmp_path, [_full(_gtfa_item("a"), token="one"),
+                          _full(dict(_gtfa_item("b"), slot=6), token="two")])
+    c.history_txs(W, max_pages=2)
+    c = client(tmp_path, [_full(dict(_gtfa_item("c"), slot=7), token="one")])
+    with pytest.raises(R.RpcError, match="pagination token"):
+        c.history_txs(W, max_pages=3)
+    assert c.net_calls == 1 and c._tx_cached("c") is None
+
+
+def test_walk_forbids_newer_slots_and_the_exclusive_before_cursor(tmp_path):
+    c = client(tmp_path, [ok([sigs("a")[0], dict(sigs("b")[0], slot=2)]), ok(sigs("a"))])
+    with pytest.raises(R.RpcError, match="slot"):
+        c.walk(W, max_pages=1)
+    with pytest.raises(R.RpcError, match="duplicate signature"):
+        c.walk(W, before="a", max_pages=1)
+
+
+def test_epoch_boundary_does_not_reuse_unbounded_checkpoint(tmp_path):
+    c = client(tmp_path, [_full(_gtfa_item("a")), _full(_gtfa_item("b"))])
+    assert c.history_txs(W)[1].stop == "genesis"
+    raw, walk = c.history_txs(W, t_from=0)
+    assert walk.stop == "window" and raw[0]["transaction"]["signatures"] == ["b"]
+    assert c.net_calls == 2
+
+
+@pytest.mark.parametrize("parsed", [False, True])
+def test_mismatched_response_signature_never_cached(tmp_path, parsed):
+    c = client(tmp_path, [ok(_gtfa_item("wrong")), ok(_gtfa_item("right"))])
+    read = c.tx_parsed if parsed else c.tx
+    with pytest.raises(R.RpcError, match="signature"):
+        read("right")
+    assert read("right") == _gtfa_item("right") and c.net_calls == 2
+
+
+def test_cached_body_must_match_history_slot(tmp_path):
+    c = client(tmp_path, [_full(_gtfa_item("a"))])
+    c.history_txs(W)
+    ck = next((tmp_path / "checkpoints").rglob("*.jsonl"))
+    row = json.loads(ck.read_text())
+    row["sigs"][0]["slot"] += 1
+    ck.write_text(json.dumps(row) + "\n")
+    with pytest.raises(R.RpcError, match="slot"):
+        client(tmp_path, []).history_txs(W)
+
+
+@pytest.mark.parametrize("full", [True, False])
+def test_history_rejects_records_after_completion(tmp_path, full):
+    c = client(tmp_path, [_full(_gtfa_item("a"))] if full else [ok(sigs("a")), ok([]), ok([]), ok([])])
+    (c.history_txs if full else c.walk)(W)
+    ck = next((tmp_path / "checkpoints").rglob("*.jsonl"))
+    ck.write_text(ck.read_text() * 2)
+    with pytest.raises(R.RpcError, match="completion"):
+        (c.history_txs if full else c.walk)(W)
+
+
+@pytest.mark.parametrize("bad", [0, -1, 0.1, True])
+def test_bad_charges_cannot_reduce_or_corrupt_the_shared_counter(tmp_path, bad):
+    c = client(tmp_path, [ok([])])
+    c.budget.charge(10)
+    with pytest.raises(ValueError):
+        c.call("getSignaturesForAddress", [W], credits=bad)
+    assert c.budget.run_spent == c.budget.used() == 10 and c.net_calls == 0
+
+
+@pytest.mark.parametrize("bad", ["", "-1", "3.5", "junk"])
+def test_corrupt_existing_counter_never_resets_the_allowance(tmp_path, bad):
+    c = client(tmp_path, [ok([])])
+    c.budget.path.write_text(bad)
+    with pytest.raises(R.BudgetExhausted, match="counter"):
+        c.page(W)
+    assert c.net_calls == 0 and c.budget.run_spent == 0
+    assert c.budget.path.read_text() == bad
+
+
+@pytest.mark.parametrize("full", [True, False])
+def test_concurrent_writer_cannot_append_the_same_page_twice(tmp_path, full):
+    response = _full(_gtfa_item("a")) if full else ok(sigs("a"))
+    first, second = client(tmp_path, [response]), client(tmp_path, [response])
+
+    def read(c):
+        return c.history_txs(W, max_pages=1)[1] if full else c.walk(W, max_pages=1)
+
+    original = first._open
+
+    def during_request(*args, **kwargs):
+        read(second)
+        return original(*args, **kwargs)
+
+    first._open = during_request
+    with pytest.raises(R.RpcError, match="checkpoint changed"):
+        read(first)
+    assert len(read(client(tmp_path, [])).signatures) == 1
