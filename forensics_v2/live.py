@@ -14,6 +14,7 @@ import math
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -110,14 +111,14 @@ def billed_estimate(body, result):
     return 1
 
 
-def bounded_http(url, data, headers, deadline):
+def bounded_http(url, data, headers, deadline, lock_fd=None):
     """The parent kills the entire HTTP attempt at the monotonic deadline, including DNS/read stalls."""
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         raise TimeoutError("end-to-end network deadline")
     command = [sys.executable, "-B", "-m", "forensics_v2.live", "--http-child"]
     child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                             cwd=Path(__file__).resolve().parent.parent)
+                             cwd=Path(__file__).resolve().parent.parent, pass_fds=() if lock_fd is None else (lock_fd,))
     request = C.encoded({"url": url, "data": None if data is None else base64.b64encode(data).decode(),
                          "headers": headers, "timeout": remaining})
     try:
@@ -143,6 +144,8 @@ def http_child():
         def redirect_request(self, *args, **kwargs):
             return None
     doc = json.load(sys.stdin)
+    # Keep a hard deadline even if the controlling worker is killed.
+    signal.setitimer(signal.ITIMER_REAL, max(0.001, doc["timeout"]))
     data = None if doc["data"] is None else base64.b64decode(doc["data"], validate=True)
     req = urllib.request.Request(doc["url"], data=data, headers=doc["headers"])
     try:
@@ -164,7 +167,7 @@ class LiveCollector(C.Collector):
     def __init__(self, config, budget_path=None, transport=bounded_http):
         super().__init__(config)
         self.budget_path = Path(budget_path or rpc.SHARED_BUDGET_CONFIG)
-        self.transport = transport
+        self.transport = self._http if transport is bounded_http else transport
         self.deadline = 0.0
         self.cycle_attempts = 0
         self.attempt_limit = 0
@@ -179,6 +182,10 @@ class LiveCollector(C.Collector):
         """)
 
     validate = staticmethod(validate)
+
+    def _http(self, url, data, headers, deadline):
+        # An orphaned HTTP child retains the same flock until it exits or its alarm fires.
+        return bounded_http(url, data, headers, deadline, getattr(self, "_writer_fd", None))
 
     def options(self, job_id):
         row = self.db.execute("SELECT options FROM job_options WHERE id=?", (job_id,)).fetchone()

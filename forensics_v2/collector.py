@@ -173,10 +173,12 @@ class Collector:
             except BlockingIOError:
                 raise RuntimeError("another collector owns the writer lock") from None
             self._owns_writer = True
+            self._writer_fd = lock.fileno()
             try:
                 yield
             finally:
                 self._owns_writer = False
+                self._writer_fd = None
 
     def validate(self, body):
         validate_request(body)

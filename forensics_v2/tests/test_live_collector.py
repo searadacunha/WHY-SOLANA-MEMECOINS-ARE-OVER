@@ -217,6 +217,50 @@ def test_effective_deadline_kills_a_stalled_http_child():
         server.server_close()
 
 
+def http_worker(config, url):
+    obj = L.LiveCollector(config)
+    with obj.writer():
+        obj.transport(url, None, {}, time.monotonic() + 1)
+
+
+def test_parent_death_keeps_worker_lock_until_http_child_exits(tmp_path):
+    entered = threading.Event()
+
+    class Slow(BaseHTTPRequestHandler):
+        def do_GET(self):
+            entered.set()
+            time.sleep(2)
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Slow)
+    server.daemon_threads = True
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    obj = make(tmp_path)
+    child = multiprocessing.get_context("spawn").Process(
+        target=http_worker, args=(obj.config, "http://127.0.0.1:" + str(server.server_port)))
+    try:
+        child.start()
+        assert entered.wait(5)
+        child.kill()
+        child.join(3)
+        with pytest.raises(RuntimeError, match="another collector"):
+            with obj.writer():
+                pass
+        time.sleep(1.1)
+        with obj.writer():
+            pass
+    finally:
+        if child.is_alive():
+            child.kill()
+            child.join()
+        obj.close()
+        server.shutdown()
+        server.server_close()
+
+
 def test_page_and_child_queue_are_one_transaction(tmp_path, monkeypatch):
     signature = request()["params"][0]
     reply = [{"signature": signature, "slot": 10, "blockTime": 100, "err": None}]
