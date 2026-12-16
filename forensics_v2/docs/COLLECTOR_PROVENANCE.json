@@ -1,0 +1,80 @@
+{
+  "collected_at": "2026-12-16T14:15:03.222205+00:00",
+  "files": [
+    {
+      "repository": "tox-dev/filelock",
+      "commit": "4c4abac519b50d008119a103f010562b308be53a",
+      "path": "LICENSE",
+      "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48",
+      "url": "https://github.com/tox-dev/filelock/blob/4c4abac519b50d008119a103f010562b308be53a/LICENSE"
+    },
+    {
+      "repository": "tox-dev/filelock",
+      "commit": "4c4abac519b50d008119a103f010562b308be53a",
+      "path": "pyproject.toml",
+      "sha256": "2fef66d4bcc6ef90c06d67cc76208ae43e6f2baa9b66d6013070e9447372ee69",
+      "url": "https://github.com/tox-dev/filelock/blob/4c4abac519b50d008119a103f010562b308be53a/pyproject.toml"
+    },
+    {
+      "repository": "michaelhly/solana-py",
+      "commit": "ed845e0ccb7cf870d97b258b9b7ae39c9819ab26",
+      "path": "LICENSE",
+      "sha256": "a039b2f787d747cb41f9e9d3165cfa8ca28769f4025dc219221e316f63281346",
+      "url": "https://github.com/michaelhly/solana-py/blob/ed845e0ccb7cf870d97b258b9b7ae39c9819ab26/LICENSE"
+    },
+    {
+      "repository": "michaelhly/solana-py",
+      "commit": "ed845e0ccb7cf870d97b258b9b7ae39c9819ab26",
+      "path": "pyproject.toml",
+      "sha256": "82828ac5ea08b2ef00e138927da7441eecf05b07f02ce7313fbc8ee9e0c8030c",
+      "url": "https://github.com/michaelhly/solana-py/blob/ed845e0ccb7cf870d97b258b9b7ae39c9819ab26/pyproject.toml"
+    },
+    {
+      "repository": "tox-dev/filelock",
+      "commit": "4c4abac519b50d008119a103f010562b308be53a",
+      "path": "src/filelock/_native/_unix.py",
+      "sha256": "ee9096bc9366bc0d22035e8c6e75d155196d85687f124cf2fec17f007a7fecfb",
+      "url": "https://github.com/tox-dev/filelock/blob/4c4abac519b50d008119a103f010562b308be53a/src/filelock/_native/_unix.py"
+    },
+    {
+      "repository": "tox-dev/filelock",
+      "commit": "4c4abac519b50d008119a103f010562b308be53a",
+      "path": "src/filelock/_native/_descriptor.py",
+      "sha256": "19b13c4fdafc7c4e165b9c92ef07554c06a9e7f3034e31feccd51372875e9524",
+      "url": "https://github.com/tox-dev/filelock/blob/4c4abac519b50d008119a103f010562b308be53a/src/filelock/_native/_descriptor.py"
+    },
+    {
+      "repository": "tox-dev/filelock",
+      "commit": "4c4abac519b50d008119a103f010562b308be53a",
+      "path": "tests/native/test_file_identity.py",
+      "sha256": "9def335e403889ca32db0e9a1a6b2c9fa6d24e26f7bbd3a7eb017f89a968a3fd",
+      "url": "https://github.com/tox-dev/filelock/blob/4c4abac519b50d008119a103f010562b308be53a/tests/native/test_file_identity.py"
+    },
+    {
+      "repository": "tox-dev/filelock",
+      "commit": "4c4abac519b50d008119a103f010562b308be53a",
+      "path": "tests/core/test_fork_coordination.py",
+      "sha256": "ad02ceebc0b28387b58ff3e35963f106442ac490dafca8b2a080d74a78c3ab37",
+      "url": "https://github.com/tox-dev/filelock/blob/4c4abac519b50d008119a103f010562b308be53a/tests/core/test_fork_coordination.py"
+    },
+    {
+      "repository": "michaelhly/solana-py",
+      "commit": "ed845e0ccb7cf870d97b258b9b7ae39c9819ab26",
+      "path": "src/solana/rpc/async_http_provider.py",
+      "sha256": "2272e9f6839c581a07025e5ac23499e5a07318aca8766e03d9189be20cbf12a4",
+      "url": "https://github.com/michaelhly/solana-py/blob/ed845e0ccb7cf870d97b258b9b7ae39c9819ab26/src/solana/rpc/async_http_provider.py"
+    },
+    {
+      "repository": "michaelhly/solana-py",
+      "commit": "ed845e0ccb7cf870d97b258b9b7ae39c9819ab26",
+      "path": "tests/unit/test_async_client.py",
+      "sha256": "a17ffe518876626531dc7fa03c6113fb4b60e9d3047a601e2294748161a00d0d",
+      "url": "https://github.com/michaelhly/solana-py/blob/ed845e0ccb7cf870d97b258b9b7ae39c9819ab26/tests/unit/test_async_client.py"
+    }
+  ],
+  "decision": "Comparison only; no upstream code copied, installed or executed; no new dependency.",
+  "licences": {
+    "tox-dev/filelock": "MIT",
+    "michaelhly/solana-py": "MIT"
+  }
+}

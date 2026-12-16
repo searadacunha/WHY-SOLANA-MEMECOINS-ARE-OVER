@@ -32,6 +32,7 @@ PAGE = 1000
 EMPTY_CONFIRMATIONS = 2
 NULL_TX_RETRIES = 2
 _TRANSIENT_HTTP = (408, 500, 502, 503, 504)
+SHARED_BUDGET_CONFIG = Path.home() / ".config/forensics_v2/rpc-budget.json"
 
 
 class RpcError(RuntimeError):
@@ -130,18 +131,52 @@ class Budget:
     def __init__(self, path: Path, ceiling: int, run_limit: Optional[int] = None):
         self.path, self.ceiling, self.run_limit = path, ceiling, run_limit
         self.run_spent = 0
+        self.authorization: Optional[dict[str, Any]] = None
         path.parent.mkdir(parents=True, exist_ok=True)
+
+    @classmethod
+    def shared(cls, run_limit: int) -> "Budget":
+        """Use only the host's reconciled counter; never initialize quota in a worktree."""
+        try:
+            cfg = json.loads(SHARED_BUDGET_CONFIG.read_text())
+        except (OSError, ValueError):
+            raise BudgetExhausted("shared RPC budget unavailable; use caches until migration is verified") from None
+        if (cfg.get("schema_version") != 1 or cfg.get("lock_protocol") != "sibling-v1"
+                or cfg.get("enabled") is not True or cfg.get("legacy_workers_drained") is not True
+                or cfg.get("runtime_migrated") is not True
+                or cfg.get("utc_day") != time.strftime("%Y-%m-%d", time.gmtime())):
+            raise BudgetExhausted("shared RPC rollout incomplete or expired; use the collector queue")
+        path = Path(cfg.get("counter_path", ""))
+        if not path.is_absolute() or path.is_symlink() or not path.is_file():
+            raise BudgetExhausted("shared counter must already exist at an absolute path")
+        for field in ("ceiling", "reconciled_total"):
+            if type(cfg.get(field)) is not int or cfg[field] < 0:
+                raise BudgetExhausted("invalid shared credit limits")
+        if type(run_limit) is not int or run_limit < 0:
+            raise ValueError("run credit limit must be a nonnegative integer")
+        budget = cls(path.resolve(), cfg["ceiling"], run_limit)
+        budget.authorization = cfg
+        return budget
 
     def charge(self, credits: int = 1) -> None:
         if type(credits) is not int or credits <= 0:
             raise ValueError("RPC credits must be a positive integer")
         with open(self.path.with_name(self.path.name + ".lock"), "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
+            if self.authorization is not None:
+                try:
+                    current = json.loads(SHARED_BUDGET_CONFIG.read_text())
+                except (OSError, ValueError):
+                    raise BudgetExhausted("shared RPC authorization lost") from None
+                if current != self.authorization or current["utc_day"] != time.strftime("%Y-%m-%d", time.gmtime()):
+                    raise BudgetExhausted("shared RPC authorization changed or expired")
             # Each call opens its own descriptor: this lock also serializes the
             # run allowance for threads that share this Budget instance.
             if self.run_limit is not None and self.run_spent + credits > self.run_limit:
                 raise BudgetExhausted("this run's limit reached: %d of %d" % (self.run_spent, self.run_limit))
             used = self.used()
+            if self.authorization is not None and used < self.authorization["reconciled_total"]:
+                raise BudgetExhausted("shared counter rolled back; reconcile before resuming")
             if used + credits > self.ceiling:
                 raise BudgetExhausted("credit ceiling reached: %d of %d" % (used, self.ceiling))
             # Never truncate the previous total. A failed write must not give
@@ -158,9 +193,13 @@ class Budget:
             self.run_spent += credits
 
     def used(self) -> int:
+        if self.authorization is not None and self.path.is_symlink():
+            raise BudgetExhausted("shared credit counter changed to a symbolic link")
         try:
             raw = self.path.read_bytes().strip()
         except FileNotFoundError:
+            if self.authorization is not None:
+                raise BudgetExhausted("shared credit counter disappeared") from None
             return 0
         if not raw.isdigit():
             raise BudgetExhausted("invalid credit counter; reconcile usage before resuming")
@@ -192,6 +231,8 @@ class RpcClient:
             f.write(line)
 
     def call(self, method: str, params: list[Any], subject: str = "", tries: int = 8, credits: int = 1) -> Any:
+        if self._open is urllib.request.urlopen and self.budget.authorization is None:
+            raise BudgetExhausted("live RPC requires the host's migrated shared budget; use caches or the collector queue")
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
         last = "no attempt"
         for attempt in range(tries):
