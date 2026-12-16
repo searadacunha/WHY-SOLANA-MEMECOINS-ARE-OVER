@@ -50,3 +50,7 @@ select = ["F", "E9", "E402", "E501", "E731", "E741", "BLE", "RUF100"]
 # so they are kept byte for byte. Nothing in CI executes them (they need the unpublished feature
 # matrix); the line-length and style rules below would mean rewriting a frozen record.
 "alpha_patterns/code/**" = ["E501", "E741", "BLE001", "RUF100", "F401", "F811"]
+
+# Unchanged frozen registry utility. Optional witness errors are inherited;
+# this study requires code/verify_witness.py after every append to fail closed.
+"research_validation/post_sniper_20261216/code/registre.py" = ["BLE001"]

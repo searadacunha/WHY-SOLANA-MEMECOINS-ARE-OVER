@@ -1,0 +1,96 @@
+{
+  "run_id": "post-sniper-20261216T135959Z",
+  "schema_version": "wsmo-post-sniper-candidate/1",
+  "selected_at": "2026-12-16T14:16:41.871917+00:00",
+  "status": "NOMINATED_NOT_ACTIVATED",
+  "scope": "A",
+  "group_id": "ansem_deployer_network",
+  "members": [
+    "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+    "FkCcgvCoR6p6BRucCnU1t1DXP97Y3rJeMYBiU1o31nuv",
+    "F5XqYtdUWUT7bbuuKEjckDs8Hwk7j7mhdwGe3YKn5Xf7",
+    "AvYukzeAFzFo66i1GJHShcdBbb4jeSkZiEJnNMds54mo",
+    "4qcD8iSFLC5VDZphBtM7pSeevtHtD8Chi7Zmhcm9TvHm",
+    "DxnxpqcUsErqRFRbfVrKr988F9AxayryC5eKWPKgvjmR",
+    "E94dd6pnFhE7LNbC7oSbyWmCCQ9kNoEhSa6cKN6brSAm",
+    "9bxyzm6MFn3TWEedvYuMzSaZkkGWKSyTgWpRXCzMP3dm",
+    "6xMLLrtZAh8ToWjeZ9Nm4RKtEC3uY2Qqscihz4yHp1jK",
+    "AQd3h5tkbdhTiWv7WmiCbm8uwjYi8vTBbMzEtAGtf1T5",
+    "3CdoiTcGfGJPzMJLEFkiCSK3xqjb2u7q7dUHwAsxtrjr",
+    "CUHzepW8KDN9DPvVCfMx6U7QePzwS2ybvG9VRfNUyZRg",
+    "78cYfp9LY7GVvWbDxNL5hd4KrZV7ymnGbsiQHoNyqUqf",
+    "D1iQkE4kQamiQToRUyf5byVdx8tQs6wEQxtsujX6qVZX",
+    "6RKXDtfLnBeqDg2AWNoL2bHoU1vTQyjMMaJZM93AGWwq",
+    "9o6dSoZjui8BCDH7NFAryq6QyVSffgGtGuEkH1tNPNQY",
+    "FZEFKLaBSjQ4XaxuLnGWdzxpkujt4MxVjdi7z34NyLbA"
+  ],
+  "available_at": "2026-12-16T14:10:56Z",
+  "common_control": "NOT_ESTABLISHED",
+  "selection_reason": "Documented source-defined deployer family; chosen before future test operations, not ranked on this mission returns.",
+  "late_buyer_nominees": [],
+  "late_buyer_status": "NO_ELIGIBLE_CAUSAL_DEVELOPMENT_DATA",
+  "source_handoff": {
+    "available_at": "2026-12-16T14:10:56Z",
+    "code_sha": "b50fbf45495899d5409f1f8f69437327e40a9687",
+    "collection": {
+      "initial_registry_available_at": "2026-12-16T14:10:56Z",
+      "network_collection": false,
+      "rpc_attempts": 0,
+      "rpc_credits": 0,
+      "timing_note": "First registry knowledge; fixed on replay; not RPC collection time"
+    },
+    "coverage": "PARTIAL_ARCHIVE_ONLY",
+    "period": {
+      "end": "2026-11-01T06:57:28Z",
+      "start": "2026-04-19T23:11:31Z"
+    },
+    "reference_utc": "2026-12-16T13:55:23Z",
+    "run_id": "groups-20261216T135523Z",
+    "schema_version": "wsmo-groups/1",
+    "session_4": {
+      "candidates": "watchlist.json#successor_candidates",
+      "paths": "graph_retrospective.json",
+      "registry": "registry.json",
+      "rule": "Amounts on successive edges do not identify fungible proceeds"
+    },
+    "session_5": {
+      "features": [
+        {
+          "available_at": "2026-12-16T14:10:56Z",
+          "name": "explicit_source_group_membership",
+          "status": "OBSERVATION_SET_NOT_OWNER"
+        },
+        {
+          "available_at": "2026-12-16T14:10:56Z",
+          "name": "infrastructure_stop_flag",
+          "status": "HISTORICAL_ROLE"
+        },
+        {
+          "available_at": "2026-12-16T14:10:56Z",
+          "name": "sampled_7_30_90_day_counts",
+          "status": "INCOMPLETE_HISTORY"
+        },
+        {
+          "available_at": "2026-12-16T14:10:56Z",
+          "name": "successor_common_control",
+          "status": "NOT_ESTABLISHED"
+        }
+      ],
+      "graph_at_reference": "graph_causal.json",
+      "rule": "Require available_at <= decision; no retroactive labels"
+    },
+    "slots": {
+      "max": 463999295,
+      "min": 414353510
+    },
+    "source_manifest": "manifest.json",
+    "status": "RECENT_HISTORY_INCOMPLETE"
+  },
+  "source_hashes": {
+    "registry.json": "9d6506cb9b5faca489d5407b6ae59471929a9876cf55c5177ebe5d47fc26f9ca",
+    "handoff.json": "fbaa5ebfdcf8065427e813a043ed1d7397152847dafa2d63a0dec57a1f643593",
+    "manifest.json": "6f5eb932fadca659653ae6b7a26bbec6066b44db24476f0cdfb6489f08dcab65"
+  },
+  "test_start": null,
+  "test_end": null
+}

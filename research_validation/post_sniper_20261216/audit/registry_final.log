@@ -1,0 +1,7 @@
+lignes sur données réelles : 3 (contrôles synthétiques à part : 3)
+par phase : apres_gel 3
+comparaisons réelles au total (balayages compris) : 28341749
+par agent : Codex 3
+non déclarées dans le plan (exploratoires) : 3, dont venues de code non gelé : 2
+p non résolus (ne pas citer) : 0
+seuil officiel, Bonferroni sur toutes les comparaisons réelles : 0.05/28341749 = 1.76e-09

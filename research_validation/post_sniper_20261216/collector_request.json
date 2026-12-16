@@ -1,0 +1,38 @@
+{
+  "run_id": "post-sniper-20261216T135959Z",
+  "schema_version": "wsmo-post-sniper-request/1",
+  "code_sha": "00bd578b967661a3367a556302de4ca33625dac3",
+  "period": {
+    "start": "after sealed activation T0",
+    "end": "T0 plus 90 days for A"
+  },
+  "collection": {
+    "requested_at": "2026-12-16T14:33:30.727549+00:00",
+    "rpc_budget": 0,
+    "new_budget_authorized": false
+  },
+  "source_manifest": {
+    "candidate_A_sha256": "a7a3b16a2aa143a37f21219d14e7c671ce85b4a1d17b0c70dfa669b08d9c27b8",
+    "registry": {
+      "registry.json": "9d6506cb9b5faca489d5407b6ae59471929a9876cf55c5177ebe5d47fc26f9ca",
+      "handoff.json": "fbaa5ebfdcf8065427e813a043ed1d7397152847dafa2d63a0dec57a1f643593",
+      "manifest.json": "6f5eb932fadca659653ae6b7a26bbec6066b44db24476f0cdfb6489f08dcab65"
+    }
+  },
+  "coverage": {
+    "requested": "complete nominated-group launch census, including dead/failed launches and zero-signal intervals",
+    "available": "partial historical archives only"
+  },
+  "status": "PARTIAL_SUBMISSION_HISTORY_ONLY",
+  "receipt": "collector_receipt.json",
+  "remaining_request_status": "UNSUPPORTED_LAUNCH_CENSUS_AND_EXECUTABLE_QUOTES",
+  "requirements": [
+    "One globally budgeted collector including legacy workers; no new per-worktree quota",
+    "Dated group membership and connected funding components from session 3",
+    "Confirmed buy/sell event times, observer receipt times, holes and all failed attempts",
+    "Exact-in 0.1 SOL quotes and full-quantity reverse quotes with context slots, state/receipt times and all fee inclusion fields",
+    "First minute external demand, inventory reconciliation, migration reserves, flow concentration",
+    "Complete earlier funding/activity coverage for fresh/dormant claims",
+    "No signing, sendTransaction, order execution or added paid service"
+  ]
+}

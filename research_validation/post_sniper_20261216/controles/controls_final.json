@@ -1,0 +1,69 @@
+{
+  "functional_tests": 34,
+  "controls": [
+    {
+      "seed": 17,
+      "effect": 0,
+      "net": -0.0117790495,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    },
+    {
+      "seed": 17,
+      "effect": 0.1,
+      "net": 0.0872209505,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    },
+    {
+      "seed": 17,
+      "effect": 0.5,
+      "net": 0.4832209505,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    },
+    {
+      "seed": 91,
+      "effect": 0,
+      "net": -0.0118281845,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    },
+    {
+      "seed": 91,
+      "effect": 0.1,
+      "net": 0.0871718155,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    },
+    {
+      "seed": 91,
+      "effect": 0.5,
+      "net": 0.4831718155,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    },
+    {
+      "seed": 20261216,
+      "effect": 0,
+      "net": -0.012067267500000001,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    },
+    {
+      "seed": 20261216,
+      "effect": 0.1,
+      "net": 0.0869327325,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    },
+    {
+      "seed": 20261216,
+      "effect": 0.5,
+      "net": 0.4829327325,
+      "n": 20,
+      "status": "NO_EDGE_VALIDATED"
+    }
+  ],
+  "statistical_power": "NOT_MEASURED: terminal inference is not implemented"
+}

@@ -1,0 +1,3 @@
+# Actual paper snapshots, private trades and collector exports stay outside Git.
+private/
+paper-runs/

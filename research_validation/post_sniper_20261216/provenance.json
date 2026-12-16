@@ -1,0 +1,11 @@
+{
+  "schema_version": "wsmo-post-sniper/1",
+  "run_id": "post-sniper-20261216T135959Z",
+  "code_sha": "00bd578b967661a3367a556302de4ca33625dac3",
+  "base_sha": "4686709751db666562bf4e20186219b668761ecf",
+  "prepared_at": "2026-12-16T14:23:51.020403+00:00",
+  "registry_utility_sha256": "7cf1c70ef1f1ce14dda90be8c00329069432a8e5ce473652d0b33b06601c27a3",
+  "rpc_attempts": 0,
+  "rpc_credits": 0,
+  "reproduce": "python -B research_validation/post_sniper_20261216/code/ana_history.py"
+}
