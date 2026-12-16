@@ -1,0 +1,715 @@
+{
+  "available_at": "2026-12-16T14:13:00Z",
+  "code_sha": "92184df42881d91481b6d4a0b45c9d60696451e0",
+  "collection": {
+    "initial_registry_available_at": "2026-12-16T14:13:00Z",
+    "network_collection": false,
+    "rpc_attempts": 0,
+    "rpc_credits": 0,
+    "timing_note": "First registry knowledge; fixed on replay; not RPC collection time"
+  },
+  "coverage": "PARTIAL_ARCHIVE_ONLY",
+  "period": {
+    "end": "2026-11-01T06:57:28Z",
+    "start": "2026-04-19T23:11:31Z"
+  },
+  "reference_utc": "2026-12-16T13:55:23Z",
+  "run_id": "groups-20261216T135523Z",
+  "schema_version": "wsmo-groups/1",
+  "slots": {
+    "max": 463999295,
+    "min": 414353510
+  },
+  "source_manifest": "manifest.json",
+  "status": "RECENT_HISTORY_INCOMPLETE",
+  "successor_candidates": [
+    {
+      "address": "AQd3h5tkbdhTiWv7WmiCbm8uwjYi8vTBbMzEtAGtf1T5",
+      "alternatives": [
+        "service customer",
+        "payment recipient",
+        "same controller"
+      ],
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "independent_evidence_families": [
+        "reported_capital_flow"
+      ],
+      "missing": [
+        "recent history",
+        "independent control evidence",
+        "matched controls"
+      ],
+      "ownership_probability": null,
+      "signatures": [
+        "22CzqrVibxeTUuHP1H53LLBRzC6okpfKEfynscLQg9aewALQeFwezyyehKvE4e8Hu9dw6NayKDghgBYEchckVGC2"
+      ],
+      "source_edges": [
+        64
+      ],
+      "status": "UNRESOLVED_OLD_FLOW_LEAD"
+    },
+    {
+      "address": "3CdoiTcGfGJPzMJLEFkiCSK3xqjb2u7q7dUHwAsxtrjr",
+      "alternatives": [
+        "service customer",
+        "payment recipient",
+        "same controller"
+      ],
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "independent_evidence_families": [
+        "reported_capital_flow"
+      ],
+      "missing": [
+        "recent history",
+        "independent control evidence",
+        "matched controls"
+      ],
+      "ownership_probability": null,
+      "signatures": [
+        "21DSD6FREmrby7fHSbgcnPzMrigTHJn7mN67pbdkP8rFX847KM9it5TqhncPWVGcTj4Nc48JPfwM6WsPUVXtPyUg",
+        "25CFJhXst5JJxRt5HL88JfkPqLHKHCsJbz88uXNLTi3JNn3SsJNWBC3kvsbiNti5C2n4JBpiudmp95Fsot77oDFQ"
+      ],
+      "source_edges": [
+        90,
+        91
+      ],
+      "status": "UNRESOLVED_OLD_FLOW_LEAD"
+    },
+    {
+      "address": "CUHzepW8KDN9DPvVCfMx6U7QePzwS2ybvG9VRfNUyZRg",
+      "alternatives": [
+        "service customer",
+        "payment recipient",
+        "same controller"
+      ],
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "independent_evidence_families": [
+        "reported_capital_flow"
+      ],
+      "missing": [
+        "recent history",
+        "independent control evidence",
+        "matched controls"
+      ],
+      "ownership_probability": null,
+      "signatures": [
+        "27UmY3iCDUMnJLBQjFr9AwQgvYZ3ZQFN94Hok22qUk5BWisGyEeNk4CFc6bmSdiYTEQMgHyMWwA2S46e9UzjjR5m",
+        "2An6qGZci4rv45z5jbyL1upiv6NcjyyzzfYQVYMas41pG8nynXn6KTHyXjNnc6ncxTx9AQVukwcWrxrQCCqFLvR6",
+        "2E5XsXKbAcafWz2VB7mDTKVuY4jcvhENTA4Z1q2XNiwPVq4rUBHdLjg2R5KzVWMRxeuaq1yNoz27YuFf3xvFPHxW"
+      ],
+      "source_edges": [
+        86,
+        89,
+        93
+      ],
+      "status": "UNRESOLVED_OLD_FLOW_LEAD"
+    },
+    {
+      "address": "78cYfp9LY7GVvWbDxNL5hd4KrZV7ymnGbsiQHoNyqUqf",
+      "alternatives": [
+        "service customer",
+        "payment recipient",
+        "same controller"
+      ],
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "independent_evidence_families": [
+        "reported_capital_flow"
+      ],
+      "missing": [
+        "recent history",
+        "independent control evidence",
+        "matched controls"
+      ],
+      "ownership_probability": null,
+      "signatures": [
+        "2BmPr9tuY83aZznwe8abzN6AJoc6fSPBhAd4iu8nXfbEzGsQt4Pym5BRgATH4X7sJ66TY5gpj7BZqGtA1TdidH3W"
+      ],
+      "source_edges": [
+        85
+      ],
+      "status": "UNRESOLVED_OLD_FLOW_LEAD"
+    },
+    {
+      "address": "D1iQkE4kQamiQToRUyf5byVdx8tQs6wEQxtsujX6qVZX",
+      "alternatives": [
+        "service customer",
+        "payment recipient",
+        "same controller"
+      ],
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "independent_evidence_families": [
+        "reported_capital_flow"
+      ],
+      "missing": [
+        "recent history",
+        "independent control evidence",
+        "matched controls"
+      ],
+      "ownership_probability": null,
+      "signatures": [
+        "2b7hVAm5txnNPi5pv6uGQtnvrTc9BYkfmvA8kA9K3A6nLhUH47XAc3woedTtkRaCB8GkwADgwp3VpzkXQEWFhLwf",
+        "3B2Bug7BqBfJfMx5CWeqpGpPf4F1c3xmW4B1uSH6WwaPLNxpxBFuW9R7PtjP4zZ7YricWg5VMkY53mzJappCs7gx",
+        "3g87TjzuxjhXmRDVQsSNVezQLALDxuoXm11J644KRjAoxqTcE9Z6YS5MoCEZxVGVjaCuJ5Z1auKC1MBKdhpp1p5w"
+      ],
+      "source_edges": [
+        33,
+        51,
+        61
+      ],
+      "status": "UNRESOLVED_OLD_FLOW_LEAD"
+    },
+    {
+      "address": "6RKXDtfLnBeqDg2AWNoL2bHoU1vTQyjMMaJZM93AGWwq",
+      "alternatives": [
+        "service customer",
+        "payment recipient",
+        "same controller"
+      ],
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "independent_evidence_families": [
+        "reported_capital_flow"
+      ],
+      "missing": [
+        "recent history",
+        "independent control evidence",
+        "matched controls"
+      ],
+      "ownership_probability": null,
+      "signatures": [
+        "21PSgauKrLwDrpp3VUYawxGtfCckyDZoC3cso73G4mb1iK6Y5irgqHLnaVjBB1u9tiCvSNa5jATuDGchJsvdxJoz"
+      ],
+      "source_edges": [
+        3
+      ],
+      "status": "UNRESOLVED_OLD_FLOW_LEAD"
+    },
+    {
+      "address": "9o6dSoZjui8BCDH7NFAryq6QyVSffgGtGuEkH1tNPNQY",
+      "alternatives": [
+        "service customer",
+        "payment recipient",
+        "same controller"
+      ],
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "independent_evidence_families": [
+        "reported_capital_flow"
+      ],
+      "missing": [
+        "recent history",
+        "independent control evidence",
+        "matched controls"
+      ],
+      "ownership_probability": null,
+      "signatures": [
+        "5ASYLUNptYdiK3f1qvnHVL5AhEpJ8WNnF6rjcvvSRvK8xf3LoActFuqny25WuMogottbBWReApfD4JSooAhFxKyP"
+      ],
+      "source_edges": [
+        54
+      ],
+      "status": "UNRESOLVED_OLD_FLOW_LEAD"
+    },
+    {
+      "address": "FZEFKLaBSjQ4XaxuLnGWdzxpkujt4MxVjdi7z34NyLbA",
+      "alternatives": [
+        "service customer",
+        "payment recipient",
+        "same controller"
+      ],
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "independent_evidence_families": [
+        "reported_capital_flow"
+      ],
+      "missing": [
+        "recent history",
+        "independent control evidence",
+        "matched controls"
+      ],
+      "ownership_probability": null,
+      "signatures": [
+        "2CbkjPd3KGyEhWcsXvwWBQwWBzn5dyvNpQcNfDrHGVcoAKktSTMPYLHpohcSwER5vS2BxuK6Z5xchJ85daeYwS4R"
+      ],
+      "source_edges": [
+        13
+      ],
+      "status": "UNRESOLVED_OLD_FLOW_LEAD"
+    }
+  ],
+  "wallets": [
+    {
+      "address": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Deployer of ANSEM and of 839 launches",
+      "source": "investigations/ansem_network/WALLETS.csv#2",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "FkCcgvCoR6p6BRucCnU1t1DXP97Y3rJeMYBiU1o31nuv",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#3",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "F5XqYtdUWUT7bbuuKEjckDs8Hwk7j7mhdwGe3YKn5Xf7",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#4",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "AvYukzeAFzFo66i1GJHShcdBbb4jeSkZiEJnNMds54mo",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#5",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "4qcD8iSFLC5VDZphBtM7pSeevtHtD8Chi7Zmhcm9TvHm",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#6",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "DxnxpqcUsErqRFRbfVrKr988F9AxayryC5eKWPKgvjmR",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#7",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "E94dd6pnFhE7LNbC7oSbyWmCCQ9kNoEhSa6cKN6brSAm",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#8",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "9bxyzm6MFn3TWEedvYuMzSaZkkGWKSyTgWpRXCzMP3dm",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#9",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "6xMLLrtZAh8ToWjeZ9Nm4RKtEC3uY2Qqscihz4yHp1jK",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#10",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "AQd3h5tkbdhTiWv7WmiCbm8uwjYi8vTBbMzEtAGtf1T5",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#11",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "3CdoiTcGfGJPzMJLEFkiCSK3xqjb2u7q7dUHwAsxtrjr",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#12",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "CUHzepW8KDN9DPvVCfMx6U7QePzwS2ybvG9VRfNUyZRg",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#13",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "78cYfp9LY7GVvWbDxNL5hd4KrZV7ymnGbsiQHoNyqUqf",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#14",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "D1iQkE4kQamiQToRUyf5byVdx8tQs6wEQxtsujX6qVZX",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#15",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "6RKXDtfLnBeqDg2AWNoL2bHoU1vTQyjMMaJZM93AGWwq",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#16",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "9o6dSoZjui8BCDH7NFAryq6QyVSffgGtGuEkH1tNPNQY",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#17",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "FZEFKLaBSjQ4XaxuLnGWdzxpkujt4MxVjdi7z34NyLbA",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "ansem_deployer_network",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchanges SOL with the deployer's side",
+      "source": "investigations/ansem_network/WALLETS.csv#18",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "GV6UUmNxz2RpKxmNAPadYKb7uQpszwqQAu3qLJxVdC52",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "claimed_wallet_and_flow_recipients",
+      "purpose": "observe only; no trading action",
+      "reason": "Wallet Ansem links in his own post",
+      "source": "investigations/ansem_network/WALLETS.csv#19",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "7oU9nR9VEvFPwvp2PpXo2LQc6A92QRhcUTwhLWT7MsDM",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "claimed_wallet_and_flow_recipients",
+      "purpose": "observe only; no trading action",
+      "reason": "Receives 491 M ANSEM from GV6UUmNx",
+      "source": "investigations/ansem_network/WALLETS.csv#20",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "BrV2WXWw5wU9pca4Nu4FJLhLU5cAbrkmLfXQmYm3ZZJG",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "claimed_wallet_and_flow_recipients",
+      "purpose": "observe only; no trading action",
+      "reason": "Receives 5,148 SOL from GV6UUmNx, then moves SOL through a Meteora-owned account",
+      "source": "investigations/ansem_network/WALLETS.csv#21",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "H3t5AYjF4ukuZ1HL2WCQqtSucRWWSZSoaiwYoWeshKPJ",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "claimed_wallet_and_flow_recipients",
+      "purpose": "observe only; no trading action",
+      "reason": "One-use hop, 3,000 SOL",
+      "source": "investigations/ansem_network/WALLETS.csv#22",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "EvktFyjtaToEGWnKVSJnwJacDvFBddzrxtUmiN795k8D",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "claimed_wallet_and_flow_recipients",
+      "purpose": "observe only; no trading action",
+      "reason": "One-use hop, 2,200 SOL",
+      "source": "investigations/ansem_network/WALLETS.csv#23",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "2YPypQAQkFFtmwNgEcmnyqe2EJTThzoMTeUuMYmYcPiT",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "claimed_wallet_and_flow_recipients",
+      "purpose": "observe only; no trading action",
+      "reason": "One-use hop, 1,333 SOL",
+      "source": "investigations/ansem_network/WALLETS.csv#24",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "High-volume hot wallet, 15,861 SOL, not labelled",
+      "source": "investigations/ansem_network/WALLETS.csv#58",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "4NyK1AdJBNbgaJ9EsKz3J4rfeHsuYdjkTPg3JaNdLeFw",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "High-volume hot wallet, 17,873 SOL, not labelled",
+      "source": "investigations/ansem_network/WALLETS.csv#59",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "High-volume hot wallet, 1,192 SOL, not labelled",
+      "source": "investigations/ansem_network/WALLETS.csv#60",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "2snHHreXbpJ7UwZxPe37gnUNf7Wx7wv6UKDSR2JckKuS",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "Service by the plan's test in Nov 2024: 537 counterparties in 1,000 transactions. 283 in a sample of 29 Sep 2026",
+      "source": "investigations/ansem_network/WALLETS.csv#61",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "BY4StcU9Y2BpgH8quZzorg31EGE4L1rjomN8FNsCBEcx",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "Service by the historical plan's test; operator unknown",
+      "source": "investigations/ansem_network/WALLETS.csv#62",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "High-volume hot wallet, 17,690 SOL, not labelled",
+      "source": "investigations/ansem_network/WALLETS.csv#63",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "5F1seMKUqSNhv45f6FhB2cFmgJbk8U1avJw7M6TexUq1",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "High-volume hot wallet, 1,267 SOL, not labelled",
+      "source": "investigations/ansem_network/WALLETS.csv#64",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "ChangeNOW gateway, public attribution in forensics_v2",
+      "source": "investigations/ansem_network/WALLETS.csv#65",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "GMCJvYGf5Ex2ARiMquaBDqU6iKM8uiEQkB8jCnoNfHpC",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "Pool, owned by the GoonFi program",
+      "source": "investigations/ansem_network/WALLETS.csv#66",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "4rJggoVMajEUtipev1XhSMjESYk8Zibz6CDHPtUe1mem",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "Pool, owned by the GoonFi program",
+      "source": "investigations/ansem_network/WALLETS.csv#67",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "Pool, owned by the BisonFi program",
+      "source": "investigations/ansem_network/WALLETS.csv#68",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "uxtoRPdPjRekYmxs1uUqVRZWh38iqonc9KgPuZXPeSY",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "Fee account of the Uxento launch tool (name inferred from its metadata host)",
+      "source": "investigations/ansem_network/WALLETS.csv#69",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "Exchange hot wallet (sweep destination of the published deposit address)",
+      "source": "forensics_v2/service_attributions.json",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "infrastructure",
+      "purpose": "observe only; no trading action",
+      "reason": "Raydium AMM v4 authority",
+      "source": "forensics_v2/service_attributions.json",
+      "stop_owner_propagation": true
+    },
+    {
+      "address": "AwQqcqdQQ3zydrtWMVF1PPDaWMNK7Lmhm3sUyDNGnSSY",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "AMgwVTFSUHy4w3EXCaDHNWX9FgnoDBaMTiCDVPox5YdY",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "HMzrigYCMKtRhkobD1uAEXJNhsbEATFes95CGb9VVzuR",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "3bBaA1MpQZuQpHjWZBEig12JB1W1TTQikxYPjUgGG3kU",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "Csye9QE8LomP9RHzQAWLVh8XFdyNXvaopzrAuo3a1PoW",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "BXuznwXTXt4QbLtLTkQnKNaXwdJ4PDXHvDcXf9DMogxe",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "Ek9KG4V42vQeehnvLo49uJEmE3axUUGgKYsEdZ56K9ce",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "6QMshP9zwFXKbpLPh7w8EwadjA6vVasKAC7zu5HfMA22",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "BmkuX6DaZUp9UCeR3XqAD6NjSpiFySnBvXyLT9uo7ZEA",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "2M3cBCG4HieuEd7RvDeRzbomA1j7PrEcHvscJUnmQAQV",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "JCVPTRSHS6MLuy5vUDPwKZaNXTBvhAsoR954e8aZ4svR",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "73u1CWYfKVVnPHgDSzPG4WdQQLmjvy3NSueiJ29aUsuw",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "92w4K8uLg78KHWHxRovTDksLmou7MekcenY5PntPR34R",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "5ibajLyeBmJhDfyZJN9FQsJBi48h8QSYg7eHGGhFjog6",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    },
+    {
+      "address": "CDvfNWiamAR1B84GUgttvDCGtiQE5dvJ49toF4fzsV5g",
+      "available_at": "2026-12-16T14:13:00Z",
+      "group_id": "fleet_20241213",
+      "purpose": "observe only; no trading action",
+      "reason": "Historical coordinated trading cohort; not an ownership label",
+      "source": "forensics_v2/reports/nine_wallets/group15.json",
+      "stop_owner_propagation": false
+    }
+  ]
+}

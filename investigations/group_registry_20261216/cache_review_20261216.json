@@ -1,0 +1,19 @@
+{
+  "schema_version": "wsmo-groups-cache-review/1",
+  "run_id": "groups-20261216T135523Z",
+  "reviewed_at": "2026-12-16T15:18:30.692953+00:00",
+  "collector_code_sha": "a579ce0b7069950fb414690c18d531fa236ce318",
+  "snapshot_run_id": "m1-20261216T151708Z-bae832a0",
+  "snapshot_manifest_sha256": "0cee452cf8d63bef55b4888227bfd046fe180ea4f0e944f0a33ba236d777354c",
+  "source_manifest_sha256": "d175195a03562a9d5526728e06f55f0161e076f76f41ffe083cf376a1909fe64",
+  "matching_rule": "case-sensitive registry address in raw account keys or pre/post token owner fields; zero-net owner mentions retained",
+  "distinct_matching_signatures": 19,
+  "already_in_published_raw_sample": 0,
+  "in_requested_90_day_window": 0,
+  "matching_min_utc": "2024-10-15T20:16:12+00:00",
+  "matching_max_utc": "2026-04-23T19:06:04+00:00",
+  "coverage": "SELECTED_CACHE_ONLY; no complete wallet histories",
+  "status": "NO_RECENT_HISTORY_ADDED",
+  "private_raw_copied_to_git": false,
+  "network_attempts": 0
+}

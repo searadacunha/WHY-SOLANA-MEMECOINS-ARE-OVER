@@ -1,0 +1,229 @@
+{
+  "available_at": "2026-12-16T14:13:00Z",
+  "code_sha": "92184df42881d91481b6d4a0b45c9d60696451e0",
+  "collection": {
+    "initial_registry_available_at": "2026-12-16T14:13:00Z",
+    "network_collection": false,
+    "rpc_attempts": 0,
+    "rpc_credits": 0,
+    "timing_note": "First registry knowledge; fixed on replay; not RPC collection time"
+  },
+  "coverage": "PARTIAL_ARCHIVE_ONLY",
+  "denominator_service_addresses": 14,
+  "false_merge_rate": null,
+  "matched_recent_controls": null,
+  "merges_performed": [],
+  "ownership_probabilities": null,
+  "period": {
+    "end": "2026-11-01T06:57:28Z",
+    "start": "2026-04-19T23:11:31Z"
+  },
+  "reason": "No independent owner truth or period/size/activity matched recent sample",
+  "reference_utc": "2026-12-16T13:55:23Z",
+  "run_id": "groups-20261216T135523Z",
+  "schema_version": "wsmo-groups/1",
+  "service_crossings": [
+    {
+      "address": "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        24,
+        52,
+        101,
+        104,
+        118,
+        120
+      ],
+      "observation_sets_touched": [
+        "claimed_wallet_and_flow_recipients",
+        "gift_recipients",
+        "token_traders"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "4NyK1AdJBNbgaJ9EsKz3J4rfeHsuYdjkTPg3JaNdLeFw",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        25,
+        55,
+        80,
+        121
+      ],
+      "observation_sets_touched": [
+        "claimed_wallet_and_flow_recipients",
+        "gift_recipients",
+        "token_traders"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        23,
+        26,
+        43,
+        72,
+        106,
+        109,
+        119
+      ],
+      "observation_sets_touched": [
+        "claimed_wallet_and_flow_recipients",
+        "gift_recipients",
+        "token_traders"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "2snHHreXbpJ7UwZxPe37gnUNf7Wx7wv6UKDSR2JckKuS",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        45,
+        56,
+        73,
+        107,
+        117
+      ],
+      "observation_sets_touched": [
+        "ansem_deployer_network",
+        "claimed_wallet_and_flow_recipients",
+        "other_unresolved"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        27,
+        29,
+        79,
+        94,
+        105,
+        111
+      ],
+      "observation_sets_touched": [
+        "gift_recipients",
+        "token_traders"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "5F1seMKUqSNhv45f6FhB2cFmgJbk8U1avJw7M6TexUq1",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        81,
+        103
+      ],
+      "observation_sets_touched": [
+        "gift_recipients",
+        "token_traders"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        44,
+        97,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ],
+      "observation_sets_touched": [
+        "ansem_deployer_network",
+        "fleet_20241213",
+        "gift_recipients"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "GMCJvYGf5Ex2ARiMquaBDqU6iKM8uiEQkB8jCnoNfHpC",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        39,
+        57,
+        60
+      ],
+      "observation_sets_touched": [
+        "ansem_deployer_network",
+        "claimed_wallet_and_flow_recipients",
+        "token_traders"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "4rJggoVMajEUtipev1XhSMjESYk8Zibz6CDHPtUe1mem",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        11,
+        18,
+        22,
+        34,
+        42,
+        46,
+        48,
+        53,
+        100
+      ],
+      "observation_sets_touched": [
+        "ansem_deployer_network",
+        "claimed_wallet_and_flow_recipients",
+        "other_unresolved",
+        "token_traders"
+      ],
+      "owner_link": "PROHIBITED"
+    },
+    {
+      "address": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+      "available_at": "2026-12-16T14:13:00Z",
+      "edge_indices": [
+        8,
+        10,
+        20,
+        21,
+        30,
+        31,
+        32,
+        40,
+        41,
+        47,
+        50,
+        78,
+        96,
+        102,
+        112
+      ],
+      "observation_sets_touched": [
+        "ansem_deployer_network",
+        "claimed_wallet_and_flow_recipients",
+        "gift_recipients",
+        "other_unresolved",
+        "token_traders"
+      ],
+      "owner_link": "PROHIBITED"
+    }
+  ],
+  "slots": {
+    "max": 463999295,
+    "min": 414353510
+  },
+  "source_manifest": "manifest.json",
+  "splits_performed": [],
+  "status": "RECENT_HISTORY_INCOMPLETE"
+}

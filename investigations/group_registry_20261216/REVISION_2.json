@@ -1,0 +1,11 @@
+{
+  "run_id": "groups-20261216T135523Z",
+  "schema_version": "wsmo-groups/1",
+  "registry_version": 2,
+  "available_at": "2026-12-16T14:13:00Z",
+  "completed_probe_commit_prefix": "1922cf5",
+  "command": "python code/group_registry.py --out /private/tmp/wsmo-groups-v2-probe-20261216",
+  "exit_code": 0,
+  "reason": "Include both pre-state and post-state token-owner mentions even when net balance change is zero. No new sources or owner assignments. Original out/ retained locally, superseded by out_v2/.",
+  "handoff_status": "Prepared. Two tool delivery attempts to sessions 4 and 5 were rejected: MCP tool call requires approval, but approval policy is never. Neither delivery succeeded."
+}

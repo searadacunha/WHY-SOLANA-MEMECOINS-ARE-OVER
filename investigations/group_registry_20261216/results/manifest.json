@@ -1,0 +1,334 @@
+{
+  "archive_counts": [
+    {
+      "duplicates_from_earlier_sources": 0,
+      "duplicates_within_source": 0,
+      "empty": 0,
+      "invalid": 0,
+      "new_distinct_records": 31,
+      "path": "investigations/ansem_network/evidence/raw/key_txs.json.gz",
+      "records_read": 31,
+      "rpc": "NOT_APPLICABLE"
+    },
+    {
+      "duplicates_from_earlier_sources": 3,
+      "duplicates_within_source": 0,
+      "empty": 0,
+      "invalid": 0,
+      "new_distinct_records": 111,
+      "path": "investigations/ansem_network/evidence/raw/creation_slot_txs.json.gz",
+      "records_read": 114,
+      "rpc": "NOT_APPLICABLE"
+    },
+    {
+      "duplicates_from_earlier_sources": 0,
+      "duplicates_within_source": 0,
+      "empty": 0,
+      "invalid": 0,
+      "new_distinct_records": 2000,
+      "path": "investigations/ansem_network/evidence/raw/lead5_by4_txs.json.gz",
+      "records_read": 2000,
+      "rpc": "NOT_APPLICABLE"
+    }
+  ],
+  "available_at": "2026-12-16T14:13:00Z",
+  "code_sha": "92184df42881d91481b6d4a0b45c9d60696451e0",
+  "collection": {
+    "initial_registry_available_at": "2026-12-16T14:13:00Z",
+    "network_collection": false,
+    "rpc_attempts": 0,
+    "rpc_credits": 0,
+    "timing_note": "First registry knowledge; fixed on replay; not RPC collection time"
+  },
+  "configuration": {
+    "ansem_sha": "0fe9f55cbf742d5f7f5af027145471c628824332",
+    "available_at": "2026-12-16T14:13:00Z",
+    "main_sha": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+    "reference_utc": "2026-12-16T13:55:23Z",
+    "rpc_budget": 0,
+    "run_id": "groups-20261216T135523Z",
+    "schema_version": "wsmo-groups/1",
+    "windows_days": [
+      7,
+      30,
+      90
+    ]
+  },
+  "coverage": "PARTIAL_ARCHIVE_ONLY",
+  "period": {
+    "end": "2026-11-01T06:57:28Z",
+    "start": "2026-04-19T23:11:31Z"
+  },
+  "raw_failed_transactions": 110,
+  "raw_unique_transactions": 2142,
+  "reference_utc": "2026-12-16T13:55:23Z",
+  "reproduce": "python -m forensics_v2.investigations.group_registry --out NEW_EMPTY_DIRECTORY",
+  "run_id": "groups-20261216T135523Z",
+  "schema_version": "wsmo-groups/1",
+  "slots": {
+    "max": 463999295,
+    "min": 414353510
+  },
+  "source_manifest": "manifest.json",
+  "sources": [
+    {
+      "bytes": 19091,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/WALLETS.csv",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "9a691226131d0aac88ec5c4a611faf09f2ef97204358dde79fe2ff12c814146c"
+    },
+    {
+      "bytes": 65020,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/evidence/graph.json",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "a7074ade5ff02715243cea4604eb24cbee9ff4ce572b0ee7af584af84214c17c"
+    },
+    {
+      "bytes": 358017,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/TOKENS.csv",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "1fb422936516f5ee561c11fd698cbfc2659195b26d93dfd778b2b3d5c6e2545f"
+    },
+    {
+      "bytes": 4578,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/evidence/lead5_by4.json",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "7e0b40859e178c2008ff890617bd2ab0dc6d3b8de830cc1588d08e4c7d707f02"
+    },
+    {
+      "bytes": 4858,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/PLAN.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "5ca59d056ed2631b9739f5d80ebf1230e3561e77eaa966ea1e4c49607ef4e9ab"
+    },
+    {
+      "bytes": 4473,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/AMENDMENTS.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "260a1a85608f92dc8d529c99f78bd7d017ea9fc5472c4f93304526aeaf31150d"
+    },
+    {
+      "bytes": 670,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/STATE.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "89d2d69d7034f20b5de5578902665f25d1f295cd9456c1ddc74bb3deb1c6cfc2"
+    },
+    {
+      "bytes": 797,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/RUN_MANIFEST.json",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "4403a299dbd38c38a0909ee6f633b5a5f05baf4e5070107cdb5a4f7fb805cd20"
+    },
+    {
+      "bytes": 6424,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/LEAD5_BY4StcU9.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "16759b41a2e2feb8387ff317f244abc4b4e3364f2a63b1126b9100cb00520833"
+    },
+    {
+      "bytes": 24665,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/REPORT.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "bf5f7c6f4fe36510e5c1c4f059f67ff26508c797e687900d08e73f703f93edf1"
+    },
+    {
+      "bytes": 9459,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/EVIDENCE_LEDGER.csv",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "610c9e10b368d0098c6f27bcfabf4dbb92ebc357d78354945be5853d1c579efd"
+    },
+    {
+      "bytes": 1080,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "forensics_v2/reports/nine_wallets/group15.json",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "6f0b911e9159e39af71fc00ee4956d5eed8f801e8510db6d198b4a6f8ececcf4"
+    },
+    {
+      "bytes": 23336,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "forensics_v2/reports/nine_wallets/group15_detail.json",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "4415822b1d464c1add7649cf396beaf54b940dfe0c99f3eba4ac6b843526bf7d"
+    },
+    {
+      "bytes": 49817,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "forensics_v2/tests/fixtures/h2w6_public_txs.json",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "2bbf9e7a9e0cead777eee0cdaf692fb0b8d0ce8c9ebcce8134e3f40ce9039ade"
+    },
+    {
+      "bytes": 9451,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "forensics_v2/reports/fleet_structure/network_links.json",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "2223b22e36256346c23c9ecf91296143c1d8d5b9bcdde5c13b1a839f24407d80"
+    },
+    {
+      "bytes": 10402,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "forensics_v2/reports/fleet_structure/README.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "3202173fe66f9a50f6a382c45c0411210b23117b56a5e844a72efd81b8244f29"
+    },
+    {
+      "bytes": 738,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "forensics_v2/service_attributions.json",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "1a7986b9de0bcae8150f000a2c6c22cb6f217f32174d4cbea8d4f15663447212"
+    },
+    {
+      "bytes": 1452,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "LICENSE",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "42989dc197e5f0106d5f9d45ee9e4a0c619acd4fedfbc885faad1723585fc83e"
+    },
+    {
+      "bytes": 1631,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "LICENSE-CONTENT.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "9302b4d9366863034c939c1868d678fbd2368c3ff386f09189da058dc1541315"
+    },
+    {
+      "bytes": 22074,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "forensics_v2/decode.py",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "2bb47c879676e84895545c6aab65c952fff8785320d24a855e25f675d572ae65"
+    },
+    {
+      "bytes": 4538,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "forensics_v2/PROJECT_STATE.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+      "sha256": "dd03f663df5d42f38b695f728153a949d64ad29d1898a3d63755980ce8804102"
+    },
+    {
+      "bytes": 1452,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "LICENSE",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "42989dc197e5f0106d5f9d45ee9e4a0c619acd4fedfbc885faad1723585fc83e"
+    },
+    {
+      "bytes": 1631,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "LICENSE-CONTENT.md",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "9302b4d9366863034c939c1868d678fbd2368c3ff386f09189da058dc1541315"
+    },
+    {
+      "bytes": 53225,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/evidence/raw/key_txs.json.gz",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "79a86f3497be1dcfe930f41b73f251cdf0861cfef0abd1c3afd3d64bcd1512a3"
+    },
+    {
+      "bytes": 102066,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/evidence/raw/creation_slot_txs.json.gz",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "3a073529738fb40d9f6a5810af59aa6e064953e0f350ed1750b50bce828f2b61"
+    },
+    {
+      "bytes": 964429,
+      "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable",
+      "original_collection_utc": null,
+      "path": "investigations/ansem_network/evidence/raw/lead5_by4_txs.json.gz",
+      "registry_available_at": "2026-12-16T14:13:00Z",
+      "revision": "0fe9f55cbf742d5f7f5af027145471c628824332",
+      "sha256": "7befe42cface19ae4e2710aaafc772bcf1cffaa8394ac6bab05e58b1588818d6"
+    },
+    {
+      "bytes": 29151,
+      "path": "forensics_v2/investigations/group_registry.py",
+      "revision": "92184df42881d91481b6d4a0b45c9d60696451e0",
+      "sha256": "c4b857daae0a573d45d5fc9deafd1592184b89374f746ddcb75e37ffaf7a5d4c"
+    },
+    {
+      "bytes": 22074,
+      "path": "forensics_v2/decode.py",
+      "revision": "92184df42881d91481b6d4a0b45c9d60696451e0",
+      "sha256": "2bb47c879676e84895545c6aab65c952fff8785320d24a855e25f675d572ae65"
+    },
+    {
+      "bytes": 331,
+      "path": "investigations/group_registry_20261216/config.json",
+      "revision": "92184df42881d91481b6d4a0b45c9d60696451e0",
+      "sha256": "74cbc87590124c24eccc9f7c90964014ae0cc6c40bdb5c9252b85a805c180685"
+    },
+    {
+      "bytes": 3851,
+      "path": "investigations/group_registry_20261216/PLAN.md",
+      "revision": "92184df42881d91481b6d4a0b45c9d60696451e0",
+      "sha256": "d89ad2e2bedc063886ae7984efcae38c7796819c60133d574c079a5a3698be12"
+    }
+  ],
+  "status": "RECENT_HISTORY_INCOMPLETE"
+}

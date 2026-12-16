@@ -1,0 +1,13 @@
+{
+  "run_id": "groups-20261216T135523Z",
+  "schema_version": "wsmo-groups/1",
+  "reference_utc": "2026-12-16T13:55:23Z",
+  "first_complete_corrected_replay_observed_by_utc": "2026-12-16T14:10:56Z",
+  "probe_commit_prefix": "50f3c8b",
+  "command": "python code/group_registry.py --out /private/tmp/wsmo-groups-final-probe-20261216",
+  "exit_code": 0,
+  "files": 9,
+  "raw_unique_transactions": 2142,
+  "rpc_attempts": 0,
+  "note": "The subsequent final replay fixes available_at to this post-probe clock reading. Earlier temporary replays had provisional knowledge timestamps and are not signal inputs. Original per-transaction RPC collection time is unknown."
+}
