@@ -8,7 +8,7 @@ observés sont consignés séparément dans `COLLECTOR_NETWORK_VALIDATION_202612
 
 `LiveCollector` réutilise la file SQLite, les caches, les contrôles de pagination,
 le décodeur et les snapshots du collecteur existant. Un seul détenteur de
-`worker.lock` peut réserver ou émettre un RPC. Les autres processus soumettent des
+`collector.lock` peut réserver ou émettre un RPC. Les autres processus soumettent des
 requêtes ou lisent les snapshots. Aucun endpoint de transaction/signature financière.
 
 SAR conserve ses fonctions `rpc.call`, ses caches, ses budgets mission/étape/lane,
@@ -44,7 +44,10 @@ Les réservations interrompues ne sont pas remboursées automatiquement.
 un plan gratuit, une période valide, un compteur initial rapproché, les attestations
 de drainage/migration et deux plafonds globaux: au plus 2 500 tentatives et 2 500
 crédits réservés par jour UTC. Le plafond historique de 300 000 n'est pas réutilisé.
-Les clients FV2 version 1 refusent cette configuration; ils doivent utiliser la file.
+L’arriéré sans ticket SAR ni priorité est limité à 500 crédits réservés par jour,
+à l’intérieur du plafond global, pour laisser une place à la récurrence. Les tickets
+SAR puis les demandes récentes passent avant cet arriéré. Tous utilisent le même
+registre et le même compteur. Les clients FV2 version 1 refusent cette configuration; ils doivent utiliser la file.
 
 La tarification consultée le 16 décembre est: RPC standard/archival 1 crédit;
 `getTransactionsForAddress` signatures 10; full 10 par centaine retournée, minimum

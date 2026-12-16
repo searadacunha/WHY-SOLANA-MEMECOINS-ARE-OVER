@@ -372,6 +372,10 @@ class Collector:
         target.chmod(0o500)
         return target
 
+    def next_job(self):
+        return self.db.execute("SELECT * FROM requests WHERE status IN ('QUEUED','WAITING_CACHE','WAITING_NETWORK') "
+                               "AND next_at<=? ORDER BY rowid LIMIT 1", (time.time(),)).fetchone()
+
     def run(self, max_jobs, max_seconds, code):
         if not 1 <= max_jobs <= 1000 or not 0 < max_seconds <= 300:
             raise ValueError("cycle must be bounded to 1..1000 requests and at most 300 seconds")
@@ -386,9 +390,7 @@ class Collector:
                 for _ in range(max_jobs):
                     if time.monotonic() - start >= max_seconds:
                         break
-                    job = self.db.execute("SELECT * FROM requests WHERE status IN ('QUEUED','WAITING_CACHE','WAITING_NETWORK') "
-                                          "AND next_at<=? ORDER BY rowid LIMIT 1",
-                                          (time.time(),)).fetchone()
+                    job = self.next_job()
                     if job is None:
                         break
                     with self.db:

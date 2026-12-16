@@ -186,7 +186,7 @@ class LiveCollector(C.Collector):
 
     def submit(self, body, consumer, options=None, scope=None):
         options = options or {}
-        if set(options) - {"fresh", "window", "follow_pages", "fetch_transactions", "sar_ticket", "expires_at"}:
+        if set(options) - {"fresh", "window", "follow_pages", "fetch_transactions", "sar_ticket", "expires_at", "priority"}:
             raise ValueError("unknown queue options")
         if "window" in options:
             a, b = options["window"]
@@ -203,6 +203,23 @@ class LiveCollector(C.Collector):
         if parent:
             self.db.execute("INSERT OR IGNORE INTO job_options SELECT ?,options FROM job_options WHERE id=?", (identity, parent))
         return identity
+
+    def next_job(self):
+        background_full = self.background_used(C.utc()[:10]) >= 500
+        return self.db.execute("SELECT r.* FROM requests r LEFT JOIN job_options o ON o.id=r.id "
+            "WHERE r.status IN ('QUEUED','RUNNING','WAITING_CACHE','WAITING_NETWORK') AND r.next_at<=? "
+            "AND (?=0 OR json_extract(o.options,'$.sar_ticket') IS NOT NULL "
+            "OR json_extract(o.options,'$.fresh')=1 OR json_extract(o.options,'$.priority')=1) "
+            "ORDER BY CASE WHEN json_extract(o.options,'$.sar_ticket') IS NOT NULL THEN 0 "
+            "WHEN json_extract(o.options,'$.fresh')=1 OR json_extract(o.options,'$.priority')=1 THEN 1 "
+            "ELSE 2 END,r.rowid LIMIT 1", (time.time(), int(background_full))).fetchone()
+
+    def background_used(self, day):
+        return self.db.execute("SELECT coalesce(sum(a.reserved_credits),0) FROM attempts a "
+            "LEFT JOIN job_options o ON o.id=a.request_id WHERE a.day=? "
+            "AND coalesce(json_extract(o.options,'$.fresh'),0)=0 "
+            "AND coalesce(json_extract(o.options,'$.priority'),0)=0 "
+            "AND json_extract(o.options,'$.sar_ticket') IS NULL", (day,)).fetchone()[0]
 
     def authorization(self):
         try:
@@ -273,6 +290,11 @@ class LiveCollector(C.Collector):
             count += cfg.get("legacy_attempts_by_day", {}).get(day, 0)
             if count >= cfg["daily_attempt_cap"] or credits + cost > cfg["daily_credit_cap"]:
                 raise RetryLater("global UTC daily allowance exhausted")
+            options = self.options(job["id"])
+            if not any(options.get(k) for k in ("sar_ticket", "fresh", "priority")):
+                background = self.background_used(day)
+                if background + cost > 500:
+                    raise RetryLater("background queue credit share exhausted; SAR and recurrence retain priority")
             identity = uuid.uuid4().hex
             with self.db:
                 self.db.execute("INSERT INTO attempts(id,request_id,day,reserved_at,reserved_credits,"
@@ -463,7 +485,9 @@ class LiveCollector(C.Collector):
                     continue
                 body = {"method": "getTransaction", "params": [row["signature"],
                         {"encoding": "json", "commitment": "finalized", "maxSupportedTransactionVersion": 1}]}
-                self._enqueue(body, "observed-signature")
+                identity = self._enqueue(body, "observed-signature")
+                self.db.execute("INSERT OR IGNORE INTO job_options VALUES(?,?)",
+                                (identity, C.encoded({"priority": True}).decode()))
 
     def run(self, max_jobs, max_seconds, code, max_attempts=6):
         if type(max_attempts) is not int or not 1 <= max_attempts <= 100:

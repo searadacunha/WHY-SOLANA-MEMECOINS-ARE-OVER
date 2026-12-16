@@ -73,7 +73,7 @@ def trigger(collector, schedule, now=None):
     previous = state(collector, "schedule", {})
     if now < previous.get("next_at", 0):
         return False
-    end = int(now) - 60
+    end = int(now)
     start = max(previous.get("window_end", end - 900), end - 900)
     if start >= end:
         return False
@@ -136,9 +136,7 @@ def serve(config_path=C.CONFIG):
                         raise RetryLater("UTC daily allowance exhausted; next UTC day is checked automatically")
                     if live_config.get("schedule"):
                         trigger(collector, live_config["schedule"], now)
-                    due = collector.db.execute("SELECT 1 FROM requests WHERE status IN "
-                                               "('QUEUED','RUNNING','WAITING_NETWORK','WAITING_CACHE') "
-                                               "AND next_at<=? LIMIT 1", (now,)).fetchone()
+                    due = collector.next_job()
                     if due:
                         snapshot = collector.run(12, 30, code, max_attempts=6)
                         manifest = C.verify_snapshot(snapshot, collector.root)

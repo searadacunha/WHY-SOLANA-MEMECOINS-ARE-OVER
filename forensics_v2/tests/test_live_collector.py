@@ -300,6 +300,25 @@ def test_sar_unavailable_transaction_preserves_raw_none(tmp_path):
     obj.close()
 
 
+def test_fresh_priority_and_background_share_preserve_global_counter(tmp_path):
+    obj = make(tmp_path)
+    change(obj, daily_credit_cap=2500)
+    legacy = obj.submit(request(), "old-queue")
+    fresh = obj.submit(request(), "recurrence", {"fresh": True}, scope="fresh")
+    assert obj.next_job()["id"] == fresh
+    body = request("getTransactionsForAddress")
+    body["params"][-1]["limit"] = 1000
+    obj.deadline, obj.attempt_limit = time.monotonic() + 5, 10
+    with obj.writer():
+        for _ in range(5):
+            obj.reserve({"id": legacy}, body)
+        with pytest.raises(L.RetryLater, match="background"):
+            obj.reserve({"id": legacy}, body)
+        obj.reserve({"id": fresh}, request())
+    assert (tmp_path / "credits").read_text() == "542"
+    obj.close()
+
+
 def crash_transport(*args):
     os._exit(7)
 
