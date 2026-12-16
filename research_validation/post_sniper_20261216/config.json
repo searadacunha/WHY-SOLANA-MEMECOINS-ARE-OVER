@@ -1,0 +1,24 @@
+{
+  "schema_version": "wsmo-post-sniper/1",
+  "run_id": "post-sniper-20261216T135959Z",
+  "status": "NO_EDGE_VALIDATED",
+  "rules": ["fresh_funding", "dormant_return", "external_demand", "inventory_retained", "migration_liquidity", "dispersed_flow", "group_repeat", "late_buyer"],
+  "family_comparisons": 16,
+  "alpha": 0.05,
+  "minimum_useful_mean_net": 0.05,
+  "precision_half_width": 0.05,
+  "design_sd": 1.0,
+  "power": 0.8,
+  "paper": {
+    "initial_sol": 1.0,
+    "size_sol": 0.1,
+    "max_positions": 5,
+    "decision_delay_s": 5,
+    "entry_expiry_s": 30,
+    "quote_max_age_s": 2,
+    "hold_s": 900,
+    "exit_expiry_s": 30,
+    "slippage_bps": 100,
+    "max_network_tip_sol_per_leg": 0.001
+  }
+}
