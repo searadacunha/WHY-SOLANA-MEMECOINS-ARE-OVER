@@ -67,3 +67,6 @@ __pycache__/
 # --- dev tool caches (mypy, pytest) — never part of the dossier ---------------
 .mypy_cache/
 .pytest_cache/
+
+# Local navigation graph can include private paths from ignored work areas.
+/graphify-out/

@@ -1,0 +1,43 @@
+{
+  "collected_at": "2026-12-16T15:40:01.076004+00:00",
+  "files": [
+    {
+      "repository": "helius-labs/helius-sdk",
+      "commit": "14f2b37dfc47336517618cd9641698b968aea97a",
+      "path": "LICENSE",
+      "sha256": "7db7444502f29c75d0e984fce831e506c4bf15e6eb624b042f548d92534c1cda",
+      "url": "https://raw.githubusercontent.com/helius-labs/helius-sdk/14f2b37dfc47336517618cd9641698b968aea97a/LICENSE"
+    },
+    {
+      "repository": "helius-labs/helius-sdk",
+      "commit": "14f2b37dfc47336517618cd9641698b968aea97a",
+      "path": "package.json",
+      "sha256": "d262b05c078b015c78ac13f6bbfeedc575f7bf56f473a96af18e024df8c1238e",
+      "url": "https://raw.githubusercontent.com/helius-labs/helius-sdk/14f2b37dfc47336517618cd9641698b968aea97a/package.json"
+    },
+    {
+      "repository": "helius-labs/helius-sdk",
+      "commit": "14f2b37dfc47336517618cd9641698b968aea97a",
+      "path": "src/admin/getProjectUsage.ts",
+      "sha256": "824ff815f6c51677b9c08fc02cd97143ff1fc3003f5133e475efcd27edfa3497",
+      "url": "https://raw.githubusercontent.com/helius-labs/helius-sdk/14f2b37dfc47336517618cd9641698b968aea97a/src/admin/getProjectUsage.ts"
+    },
+    {
+      "repository": "helius-labs/helius-sdk",
+      "commit": "14f2b37dfc47336517618cd9641698b968aea97a",
+      "path": "src/admin/utils.ts",
+      "sha256": "13ab9823e570aa685797c7bd74d25011fac6d7cbb93bc7ab892aaf8dc2061098",
+      "url": "https://raw.githubusercontent.com/helius-labs/helius-sdk/14f2b37dfc47336517618cd9641698b968aea97a/src/admin/utils.ts"
+    },
+    {
+      "repository": "helius-labs/helius-sdk",
+      "commit": "14f2b37dfc47336517618cd9641698b968aea97a",
+      "path": "src/admin/tests/getProjectUsage.test.ts",
+      "sha256": "575a042370be4c2a4a19d2c50a5505bd5a3d7f47ab90aec2c87c915c006ac350",
+      "url": "https://raw.githubusercontent.com/helius-labs/helius-sdk/14f2b37dfc47336517618cd9641698b968aea97a/src/admin/tests/getProjectUsage.test.ts"
+    }
+  ],
+  "decision": "API reference comparison only; no upstream code copied, installed or executed; no dependency added.",
+  "pricing_reference": "https://www.helius.dev/docs/billing/credits",
+  "pricing_version": "helius-2026-12-16"
+}

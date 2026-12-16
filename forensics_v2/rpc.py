@@ -11,8 +11,10 @@ from __future__ import annotations
 import fcntl
 import gzip
 import json
+import os
 import shutil
 import sqlite3
+import tempfile
 import threading
 import time
 import urllib.error
@@ -30,6 +32,7 @@ PAGE = 1000
 EMPTY_CONFIRMATIONS = 2
 NULL_TX_RETRIES = 2
 _TRANSIENT_HTTP = (408, 500, 502, 503, 504)
+SHARED_BUDGET_CONFIG = Path.home() / ".config/forensics_v2/rpc-budget.json"
 
 
 class RpcError(RuntimeError):
@@ -42,6 +45,70 @@ class BudgetExhausted(RpcError):
 
 class TxNotFound(RpcError):
     """The node answered null: not an outage. The signature may be pruned or wrong."""
+
+
+def _transaction_row(tx: Any, expected: Optional[str] = None) -> dict[str, Any]:
+    """Validate identity before a body can enter a cache or stand in for another transaction."""
+    transaction = tx.get("transaction") if isinstance(tx, dict) else None
+    signatures = transaction.get("signatures") if isinstance(transaction, dict) else None
+    if not isinstance(signatures, list) or not signatures or not isinstance(signatures[0], str) or not signatures[0]:
+        raise RpcError("transaction without a primary signature")
+    if expected is not None and signatures[0] != expected:
+        raise RpcError("transaction signature does not match request")
+    slot = tx.get("slot")
+    if type(slot) is not int or slot < 0:
+        raise RpcError("transaction without a valid slot")
+    return {"signature": signatures[0], "slot": slot, "blockTime": tx.get("blockTime"),
+            "transactionIndex": tx.get("transactionIndex")}
+
+
+class _PageCheck:
+    """Validate one walk across page boundaries, including pages restored from disk."""
+
+    def __init__(self, *, full: bool, before: Optional[str] = None):
+        self.full = full
+        self.signatures: set[str] = {before} if before is not None else set()
+        self.tokens: set[str] = set()
+        self.slot: Optional[int] = None
+        self.index: Optional[int] = None
+
+    def accept(self, rows: list[dict[str, Any]], token: Optional[str] = None) -> None:
+        if not isinstance(rows, list):
+            raise RpcError("malformed history page")
+        for row in rows:
+            sig = row.get("signature") if isinstance(row, dict) else None
+            if not isinstance(sig, str) or not sig.strip():
+                raise RpcError("invalid signature in history")
+            if sig in self.signatures:
+                raise RpcError("duplicate signature in history")
+            self.signatures.add(sig)
+            slot, index = row.get("slot"), row.get("transactionIndex")
+            if type(slot) is not int or slot < 0:
+                raise RpcError("invalid slot in history")
+            if self.full:
+                if type(index) is not int or index < 0:
+                    raise RpcError("invalid transaction index in full history")
+                if self.slot is not None and (slot < self.slot or
+                                              (slot == self.slot and self.index is not None and index <= self.index)):
+                    raise RpcError("full history not strictly increasing by slot and transaction index")
+            elif self.slot is not None and slot > self.slot:
+                raise RpcError("signature history not descending by slot")
+            self.slot, self.index = slot, index
+        if token is not None:
+            if not isinstance(token, str) or not token.strip() or token in self.tokens:
+                raise RpcError("invalid or repeated pagination token")
+            self.tokens.add(token)
+
+
+def _append_checkpoint(path: Path, expected_size: int, record: dict[str, Any]) -> int:
+    """Append only to the same prefix we read, without holding a lock during RPC."""
+    data = (json.dumps(record) + "\n").encode()
+    with open(path, "ab") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        if os.fstat(f.fileno()).st_size != expected_size:
+            raise RpcError("checkpoint changed during query; resume from the saved pages")
+        f.write(data)
+    return expected_size + len(data)
 
 
 @dataclass
@@ -59,32 +126,84 @@ class SigWalk:
 
 
 class Budget:
-    """Credit ceiling shared across processes through a locked counter file."""
+    """A stable sibling lock protects atomic replacement of the shared counter."""
 
     def __init__(self, path: Path, ceiling: int, run_limit: Optional[int] = None):
         self.path, self.ceiling, self.run_limit = path, ceiling, run_limit
         self.run_spent = 0
+        self.authorization: Optional[dict[str, Any]] = None
         path.parent.mkdir(parents=True, exist_ok=True)
 
+    @classmethod
+    def shared(cls, run_limit: int) -> "Budget":
+        """Use only the host's reconciled counter; never initialize quota in a worktree."""
+        try:
+            cfg = json.loads(SHARED_BUDGET_CONFIG.read_text())
+        except (OSError, ValueError):
+            raise BudgetExhausted("shared RPC budget unavailable; use caches until migration is verified") from None
+        if (cfg.get("schema_version") != 1 or cfg.get("lock_protocol") != "sibling-v1"
+                or cfg.get("enabled") is not True or cfg.get("legacy_workers_drained") is not True
+                or cfg.get("runtime_migrated") is not True
+                or cfg.get("utc_day") != time.strftime("%Y-%m-%d", time.gmtime())):
+            raise BudgetExhausted("shared RPC rollout incomplete or expired; use the collector queue")
+        path = Path(cfg.get("counter_path", ""))
+        if not path.is_absolute() or path.is_symlink() or not path.is_file():
+            raise BudgetExhausted("shared counter must already exist at an absolute path")
+        for field in ("ceiling", "reconciled_total"):
+            if type(cfg.get(field)) is not int or cfg[field] < 0:
+                raise BudgetExhausted("invalid shared credit limits")
+        if type(run_limit) is not int or run_limit < 0:
+            raise ValueError("run credit limit must be a nonnegative integer")
+        budget = cls(path.resolve(), cfg["ceiling"], run_limit)
+        budget.authorization = cfg
+        return budget
+
     def charge(self, credits: int = 1) -> None:
-        with open(self.path, "a+") as f:
-            fcntl.flock(f, fcntl.LOCK_EX)
+        if type(credits) is not int or credits <= 0:
+            raise ValueError("RPC credits must be a positive integer")
+        with open(self.path.with_name(self.path.name + ".lock"), "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if self.authorization is not None:
+                try:
+                    current = json.loads(SHARED_BUDGET_CONFIG.read_text())
+                except (OSError, ValueError):
+                    raise BudgetExhausted("shared RPC authorization lost") from None
+                if current != self.authorization or current["utc_day"] != time.strftime("%Y-%m-%d", time.gmtime()):
+                    raise BudgetExhausted("shared RPC authorization changed or expired")
             # Each call opens its own descriptor: this lock also serializes the
             # run allowance for threads that share this Budget instance.
             if self.run_limit is not None and self.run_spent + credits > self.run_limit:
                 raise BudgetExhausted("this run's limit reached: %d of %d" % (self.run_spent, self.run_limit))
-            f.seek(0)
-            used = int(f.read() or 0)
+            used = self.used()
+            if self.authorization is not None and used < self.authorization["reconciled_total"]:
+                raise BudgetExhausted("shared counter rolled back; reconcile before resuming")
             if used + credits > self.ceiling:
                 raise BudgetExhausted("credit ceiling reached: %d of %d" % (used, self.ceiling))
-            f.seek(0)
-            f.truncate()
-            f.write(str(used + credits))
-            f.flush()  # Do not charge the run if the counter write fails.
+            # Never truncate the previous total. A failed write must not give
+            # the next process the whole allowance again.
+            fd, tmp = tempfile.mkstemp(dir=self.path.parent, prefix=self.path.name + ".")
+            try:
+                with open(fd, "w") as f:
+                    f.write(str(used + credits))
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(tmp, self.path)
+            finally:
+                Path(tmp).unlink(missing_ok=True)
             self.run_spent += credits
 
     def used(self) -> int:
-        return int(self.path.read_text() or 0) if self.path.exists() else 0
+        if self.authorization is not None and self.path.is_symlink():
+            raise BudgetExhausted("shared credit counter changed to a symbolic link")
+        try:
+            raw = self.path.read_bytes().strip()
+        except FileNotFoundError:
+            if self.authorization is not None:
+                raise BudgetExhausted("shared credit counter disappeared") from None
+            return 0
+        if not raw.isdigit():
+            raise BudgetExhausted("invalid credit counter; reconcile usage before resuming")
+        return int(raw)
 
 
 class RpcClient:
@@ -112,6 +231,8 @@ class RpcClient:
             f.write(line)
 
     def call(self, method: str, params: list[Any], subject: str = "", tries: int = 8, credits: int = 1) -> Any:
+        if self._open is urllib.request.urlopen and self.budget.authorization is None:
+            raise BudgetExhausted("live RPC requires the host's migrated shared budget; use caches or the collector queue")
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
         last = "no attempt"
         for attempt in range(tries):
@@ -200,6 +321,7 @@ class RpcClient:
         if p.exists():
             with gzip.open(p, "rt") as f:
                 tx = json.load(f)
+            _transaction_row(tx, sig)
             self._store_tx(sig, tx)  # next time from the database, not one small file on a slow disk
             return tx
         return None
@@ -207,6 +329,7 @@ class RpcClient:
     def tx(self, sig: str) -> dict[str, Any]:
         cached = self._tx_cached(sig)
         if cached is not None:
+            _transaction_row(cached, sig)
             self.cache_hits += 1
             return cached
         # Version 1 transactions exist since September 2026; a ceiling of 0 fails on them with -32015.
@@ -219,6 +342,7 @@ class RpcClient:
             r = self.call("getTransaction", params, sig)
         if r is None:
             raise TxNotFound(sig)
+        _transaction_row(r, sig)
         self._store_tx(sig, r)
         return r
 
@@ -256,10 +380,13 @@ class RpcClient:
         p = self.root / "rpc_raw" / "tx_parsed" / (sig + ".json.gz")
         if p.exists():
             with gzip.open(p, "rt") as f:
-                return json.load(f)
+                cached = json.load(f)
+            _transaction_row(cached, sig)
+            return cached
         r = self.call("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}], sig)
         if r is None:
             raise TxNotFound(sig)
+        _transaction_row(r, sig)
         p.parent.mkdir(parents=True, exist_ok=True)
         with gzip.open(p, "wt") as f:
             json.dump(r, f)
@@ -275,18 +402,26 @@ class RpcClient:
         classic way. The response carries transactionIndex, so chain order inside a slot is exact.
         Resumable: the pagination token is saved after each page.
         """
-        tag = "%s_%s_%s_%s.jsonl" % (addr, t_from or "start", t_to or "end", token_accounts)
+        tag = "%s_%s_%s_%s.jsonl" % (addr, "start" if t_from is None else t_from,
+                                      "end" if t_to is None else t_to, token_accounts)
         ck = self.root / "checkpoints" / "gtfa" / tag
         ck.parent.mkdir(parents=True, exist_ok=True)
         sigs: list[dict[str, Any]] = []
         fresh: dict[str, dict[str, Any]] = {}
         token, pages, ended = None, 0, False
+        check = _PageCheck(full=True)
+        offset = 0
         if ck.exists():
-            with open(ck) as f:
+            with open(ck, "rb") as f:
+                fcntl.flock(f, fcntl.LOCK_SH)
                 for line in f:
+                    if ended:
+                        raise RpcError("history checkpoint contains data after completion")
                     row = json.loads(line)
+                    check.accept(row["sigs"], row["next"])
                     sigs.extend(row["sigs"])
                     token, pages, ended = row["next"], pages + 1, row["next"] is None
+                offset = f.tell()
         filters: dict[str, Any] = {"tokenAccounts": token_accounts}
         window = {k: v for k, v in (("gte", t_from), ("lte", t_to)) if v is not None}
         if window:
@@ -304,10 +439,8 @@ class RpcClient:
             data = r.get("data") if isinstance(r, dict) else None
             if not isinstance(data, list) or "paginationToken" not in r:
                 raise RpcError("getTransactionsForAddress: malformed reply")
-            rows = []
-            for item in data:
-                rows.append({"signature": item["transaction"]["signatures"][0], "slot": item["slot"],
-                             "blockTime": item.get("blockTime"), "transactionIndex": item.get("transactionIndex")})
+            rows = [_transaction_row(item) for item in data]
+            check.accept(rows, r["paginationToken"])
             fresh.update((r["signature"], t) for r, t in zip(rows, data))
             # A transaction some read cache already holds is not stored twice.
             if self.store_bodies:
@@ -315,11 +448,18 @@ class RpcClient:
                                  if not any((c / (r["signature"] + ".json")).exists() for c in self.read_caches)])
             token, pages, ended = r["paginationToken"], pages + 1, r["paginationToken"] is None
             sigs.extend(rows)
-            with open(ck, "a") as f:
-                f.write(json.dumps({"sigs": rows, "next": token}) + "\n")
+            offset = _append_checkpoint(ck, offset, {"sigs": rows, "next": token})
         stop = ("genesis" if t_from is None else "window") if ended else "max_pages"
         walk = SigWalk(addr, list(reversed(sigs)), ended, stop, pages)
-        return [fresh.get(s["signature"]) or self.tx(s["signature"]) for s in sigs], walk
+        bodies = []
+        for s in sigs:
+            tx = fresh.get(s["signature"]) or self.tx(s["signature"])
+            if tx["slot"] != s["slot"]:
+                raise RpcError("transaction slot disagrees with history")
+            if tx.get("transactionIndex") is not None and tx["transactionIndex"] != s["transactionIndex"]:
+                raise RpcError("transaction index disagrees with history")
+            bodies.append(tx)
+        return bodies, walk
 
     # --------------------------------------------------------------- signatures
     def page(self, addr: str, before: Optional[str] = None, limit: int = PAGE) -> list[dict[str, Any]]:
@@ -334,24 +474,32 @@ class RpcClient:
     def walk(self, addr: str, stop_ts: Optional[int] = None, before: Optional[str] = None,
              max_pages: int = 50, checkpoint: bool = True) -> SigWalk:
         """Newest to oldest, resumable: a resume continues from the last signature already read."""
-        ck = self.root / "checkpoints" / "sigs" / ("%s_%s_%s.jsonl" % (addr, before or "HEAD", stop_ts or "all"))
+        tag = "%s_%s_%s.jsonl" % (addr, before or "HEAD", "all" if stop_ts is None else stop_ts)
+        ck = self.root / "checkpoints" / "sigs" / tag
         sigs: list[dict[str, Any]] = []
         pages, cur = 0, before
+        check = _PageCheck(full=False, before=before)
+        offset = 0
         if checkpoint and ck.exists():
-            with open(ck) as f:
+            with open(ck, "rb") as f:
+                fcntl.flock(f, fcntl.LOCK_SH)
                 for line in f:
                     row = json.loads(line)
                     if row.get("end"):
+                        if next(f, None) is not None:
+                            raise RpcError("signature checkpoint contains data after completion")
                         return SigWalk(addr, sigs, row["complete"], row["end"], pages)
+                    check.accept(row["page"])
                     sigs.extend(row["page"])
                     pages += 1
+                offset = f.tell()
             cur = sigs[-1]["signature"] if sigs else before
         ck.parent.mkdir(parents=True, exist_ok=True)
 
         def save(row: dict[str, Any]) -> None:
+            nonlocal offset
             if checkpoint:
-                with open(ck, "a") as f:
-                    f.write(json.dumps(row) + "\n")
+                offset = _append_checkpoint(ck, offset, row)
 
         while True:
             if pages >= max_pages:
@@ -369,6 +517,7 @@ class RpcClient:
                 if not page:
                     save({"end": "genesis", "complete": True})
                     return SigWalk(addr, sigs, True, "genesis", pages)
+            check.accept(page)
             sigs.extend(page)
             save({"page": page})
             cur = page[-1]["signature"]

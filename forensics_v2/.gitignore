@@ -6,3 +6,6 @@ private_trades/
 *.parquet
 __pycache__/
 reports/nine_wallets/evidence.json
+
+# Local operational journal; never publish private paths or run details.
+JOURNAL_AGENTS.md
