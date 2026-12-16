@@ -111,3 +111,11 @@ Registres: `COLLECTOR_PROVENANCE.json` et `COLLECTOR_NETWORK_PROVENANCE.json`.
 Les fichiers, tests, licences et scripts du SDK ont été lus au SHA exact. Node >=20,
 Solana Kit et le script prepare/build n'apportent rien à cette intégration Python:
 aucune installation, exécution de script amont ou copie de code amont.
+
+## Résistance à l'arrêt brutal du parent
+
+Depuis le correctif `52e8579`, le processus HTTP hérite du même descripteur de
+`collector.lock`. Si le worker meurt, ce verrou reste détenu jusqu'à la terminaison
+de l'enfant. Une alarme propre à l'enfant borne aussi cet état orphelin. Le lancement
+de deux workers ne peut ainsi chevaucher un ancien appel encore vivant. Le test
+local tue effectivement le parent; il ne dépend pas du nettoyage de launchd.

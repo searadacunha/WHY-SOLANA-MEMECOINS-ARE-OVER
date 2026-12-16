@@ -175,3 +175,23 @@ sont distinguées des 24 RPC et n'ajoutent aucun débit observé à ce rapproche
 Prochaine priorité effective: suivre la récurrence et le stockage, puis traiter
 l'arriéré dans sa part du budget global. Aucun quota supplémentaire n'est requis
 pour le fonctionnement borné actuellement déployé.
+
+## Arrêt brutal du parent — correctif complémentaire à 16:02 UTC
+
+Un test supplémentaire sur serveur HTTP local a reproduit une admission concurrente:
+le parent était tué pendant la réponse, mais l'enfant HTTP continuait et le second
+worker obtenait le verrou. Le test échouait donc avant correction. Le commit
+`52e8579ab69632e8828786264a38a4e4b67638bb` transmet le descripteur du verrou au
+processus HTTP et lui impose aussi une alarme indépendante. Après mort du parent,
+le verrou reste détenu jusqu'à la fin de l'enfant; son échéance reste effective.
+
+Après correction: **304 tests passés, 2 ignorés**, dont **56 tests collecteur**.
+Le nouveau test tue réellement le parent, constate le refus du second worker,
+puis sa possibilité de reprise après extinction de l'enfant. Ruff passe.
+SAR et le service ont été redéployés sur ce même commit à **16:02:34 UTC**, après
+pause/drainage et constat d'absence des anciens processus/verrous. Le compteur
+**139 846** et l'échéance **16:04:03 UTC** sont conservés. Le troisième déclenchement
+avait eu lieu à 15:59:03 avant ce redéploiement. Le LaunchAgent accorde désormais
+40 secondes à l'arrêt gracieux pour laisser finir une échéance réseau de 30 secondes.
+Les résultats antérieurs ci-dessus restent attribués à leurs SHA et heures exacts;
+les observations ultérieures sont consignées dans le checkpoint privé courant.
