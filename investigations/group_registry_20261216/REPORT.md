@@ -30,6 +30,9 @@ not silently assigned to counterparties. The raw sample spans
 These are endpoints of selected records, not continuous coverage. Exact original
 RPC collection times are missing; archived study dates do not fill that gap.
 [Manifest and per-source counts](results/manifest.json), [transaction rows](results/activity.json).
+The effective number of independent operators or observations is **unknown**:
+transactions, wallets and launches are dependent, and none of these row counts is
+an independent statistical sample size.
 
 The retrospective graph has **1,846 nodes and 3,151 edges**: 173 imported ANSEM
 summary edges, 45 imported fleet credit/sweep records, and 2,933 instruction
@@ -73,7 +76,7 @@ or profitability estimates. [All 255 wallet-window rows](results/activity.json).
 
 | Observation set | Addresses | Interpretation and next pattern to test |
 |---|---:|---|
-| ANSEM deployer network | 17 | 9 historically walked wallets plus 8 unwalked flow leads in the source table. Historical R3 financial links, no R4/R5 upgrade. Test repeated non-service funding and signed returns across launches only after complete dated histories. |
+| ANSEM deployer network | 17 | 9 historically walked wallets with reported R3 financial links, plus 8 unwalked flow leads without that upgrade. No R4/R5 upgrade. Test repeated non-service funding and signed returns across launches only after complete dated histories. |
 | Self-claimed wallet and flow recipients | 6 | One published wallet self-claim; five downstream recipients. Transfers do not extend that self-claim to the recipients. Separate gifts, fee receipts, trading and liquidity operations. |
 | December 13, 2024 fleet | 15 | Historical coordinated-trading cohort, distinct from the ANSEM deployer set. Reported common sweep destination `ERGbjcz9fs95YKvM6zXqvEaicK4VPPo2JwNV8beGKZM4`; recent use and successors unknown. Test repeated non-service capital return, not common ChangeNOW access. |
 | Gift recipients | 9 | Distribution recipients, no ownership group. |
@@ -121,6 +124,8 @@ inventories, with no new hypothesis tests or p-values.
 Current Jito documentation describes a five-minute inflight lookup and recent
 status checks; neither is an exhaustive history of third-party bundles.
 [Jito documentation, consulted December 16](https://docs.jito.wtf/lowlatencytxnsend/).
+The bounded source excerpt and consultation time are retained in
+[source_review_jito.json](source_review_jito.json); no Jito endpoint was called.
 
 The [causal graph](results/graph_causal.json) is empty **at the reference instant**
 because this registry was constructed later. Future consumers may filter the
@@ -136,8 +141,8 @@ python -m forensics_v2.investigations.group_registry --out NEW_EMPTY_DIRECTORY
 python -m pytest -q tests/test_group_registry.py
 ```
 
-Requires Python 3.12/3.13 for the tested environments and the pinned Git objects;
-the replay itself is standard-library-only. It refuses to overwrite an output
+Locally tested with Python 3.13.1; requires the pinned Git objects.
+The replay itself is standard-library-only. It refuses to overwrite an output
 directory or to assign uncommitted executable/configuration bytes to a Git SHA.
 No install script, third-party source copy, new dependency or paid service was
 used. Source licences at both exact commits are hashed in the manifest. The
@@ -153,3 +158,18 @@ resolve Ethena/Ensemble with one complete address and chain or source link each;
 verify the shared collector lease, queue and global historical budget; submit the
 prepared 52-address request under that existing budget; then rebuild a new version
 with genuinely recent covered intervals and independently supported successor links.
+
+## Deviations and data notes
+
+This inventory is exploratory and unfrozen; historical studies stay unchanged.
+The first replay exposed three equivalent empty-reward/index metadata differences;
+their limited normalization is documented in [implementation notes](IMPLEMENTATION_NOTES.md).
+Blind review led to required execution metadata, explicit residuals, raw SPL
+account endpoints and both pre/post owner mentions, including zero-net owners.
+The 45 reported fleet transfer rows were added for downstream path tracing after
+the first provisional replay. Availability was advanced after corrected replay;
+the two earlier local output directories are superseded. The new module was moved
+beside the existing forensic investigations to reuse their package without changing
+the historical dependency checker. No thresholds, labels or historical outputs were
+rewritten. No hypothesis tests were run outside a registry; no new hypothesis tests
+were run at all. Matched controls and power remain unavailable.

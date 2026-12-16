@@ -1,0 +1,10 @@
+{
+  "url": "https://docs.jito.wtf/lowlatencytxnsend/",
+  "consultation_started_utc": "2026-12-16T14:20:49Z",
+  "transport": "web.run documentation read; no RPC request",
+  "source": "Jito Labs documentation",
+  "section": "getInflightBundleStatuses",
+  "bounded_verbatim_excerpt": "Returns the status of submitted bundles within the last five minutes, allowing up to five bundle IDs per request.",
+  "scope": "Documentation excerpt only, not a full-page archive or bundle-membership response",
+  "related_section_summary": "getBundleStatuses describes recent-status lookup; a null answer does not supply an exhaustive historical negative."
+}

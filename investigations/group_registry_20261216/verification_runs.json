@@ -1,0 +1,65 @@
+{
+  "code_sha": "f1a4fcec91ff6034cc290d544e80836b18f1cda5",
+  "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "runs": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "--ignore=investigations/dark-maga",
+        "--ignore=investigations/dark-maga-archives",
+        "--ignore=investigations/dark-maga-history/objects"
+      ],
+      "started_utc": "2026-12-16T14:19:40.223040+00:00",
+      "finished_utc": "2026-12-16T14:19:48.083796+00:00",
+      "exit_code": 0,
+      "stdout": ".........................ss............................................. [ 30%]\n........................................................................ [ 60%]\n........................................................................ [ 90%]\n......................                                                   [100%]\n=========================== short test summary info ============================\nSKIPPED [1] forensics_v2/tests/test_integrity.py:47: private trades not on this machine\nSKIPPED [1] forensics_v2/tests/test_integrity.py:74: private ledger not on this machine\n236 passed, 2 skipped in 7.69s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_group_registry.py"
+      ],
+      "started_utc": "2026-12-16T14:19:48.083816+00:00",
+      "finished_utc": "2026-12-16T14:19:48.319162+00:00",
+      "exit_code": 0,
+      "stdout": ".................                                                        [100%]\n17 passed in 0.07s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "code/run_all.py",
+        "--deps"
+      ],
+      "started_utc": "2026-12-16T14:19:48.319178+00:00",
+      "finished_utc": "2026-12-16T14:19:48.503955+00:00",
+      "exit_code": 0,
+      "stdout": "  optional  matplotlib     f_act_iv_timeline.py, f_figures_resultats.py (figures only (code/f_*.py); no measurement uses it)\n  67 modules under code/, 0 undeclared third-party import (every measurement is stdlib-only)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        ".",
+        "--extend-exclude",
+        "investigations/dark-maga,investigations/dark-maga-archives,investigations/dark-maga-history/objects"
+      ],
+      "started_utc": "2026-12-16T14:19:48.503987+00:00",
+      "finished_utc": "2026-12-16T14:19:48.579011+00:00",
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    }
+  ]
+}

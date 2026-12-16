@@ -1,6 +1,8 @@
 # Executed verification
 
 Local verification on 16 December 2026, Python **3.13.1**:
+Actual command timestamps, exit codes and stdout are in
+[verification_runs.json](verification_runs.json).
 
 | Command/check | Observed result |
 |---|---|
@@ -8,6 +10,8 @@ Local verification on 16 December 2026, Python **3.13.1**:
 | `python -m pytest -q -rs --ignore=investigations/dark-maga --ignore=investigations/dark-maga-archives --ignore=investigations/dark-maga-history/objects` | **236 passed, 2 skipped**; skipped private trades and private ledger integrity tests, unavailable on this machine |
 | `python code/run_all.py --deps` | **PASS**, 67 modules under code; no undeclared third-party import there; optional figure dependency unchanged |
 | `ruff check . --extend-exclude investigations/dark-maga,investigations/dark-maga-archives,investigations/dark-maga-history/objects` | **PASS** |
+| `python forensics_v2/publication_guard.py --branch main --commit f1a4fcec91ff6034cc290d544e80836b18f1cda5` | **PASS**, 37 protected README files unchanged |
+| `python code/check_no_secrets.py` | **PUBLISHABLE** on the analysis tree; existing deliberately published identifiers remain allowlisted |
 | `python -m forensics_v2.investigations.group_registry --out NEW_EMPTY_DIRECTORY` | Three successful final-code replays: deliverable plus two fresh output directories; all **9/9 payload SHA-256** values identical |
 
 The two reproduction runs used the same checkout and pinned Git objects, not two
@@ -44,3 +48,7 @@ Two blind, read-only code reviews were performed under `etude-gelee`:
 These reviews are not a full frozen-study statistical audit. No confirmatory test,
 significance threshold or performance verdict was produced; power and matched
 controls are unavailable. Conclusions are separately reviewed against the outputs.
+Both independent claims reviews returned PASS on all ten descriptive-report
+criteria; see [AUDIT.md](AUDIT.md). A subsequent `--require-clean` publication check
+correctly refused while the new verification log was still uncommitted; that run
+is not a successful publication check.
