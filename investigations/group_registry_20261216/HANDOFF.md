@@ -48,3 +48,14 @@ Main inspection SHA `b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f`, branch
 `research/group-registry-20261216`. Reproduction starts with REPORT.md. No old study,
 README, RPC client, production service or private export was changed. Do not merge
 the unrelated RPC and signature PRs as part of this checkpoint.
+
+### Update at 15:17 UTC: requests deposited
+
+The shared **cache-only** queue became available after the checkpoint above.
+All 52 watchlist requests are now deposited and verified, with **52 WAITING_CACHE**,
+zero RPC attempts and zero new budget. The immutable earlier JSON retains its
+original status; use [the dated receipt](collector_submission_20261216.json) and
+[submission supplement](COLLECTOR_SUBMISSION.md) for the later state. Recent
+coverage and the published analytical results are unchanged. The collector ended
+its bounded cycle; persistent execution is not claimed. Direct session-message
+delivery remains blocked; these repository paths are the return interface.

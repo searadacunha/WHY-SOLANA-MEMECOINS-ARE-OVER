@@ -159,6 +159,11 @@ verify the shared collector lease, queue and global historical budget; submit th
 prepared 52-address request under that existing budget; then rebuild a new version
 with genuinely recent covered intervals and independently supported successor links.
 
+**15:17 UTC supplement:** the shared cache-only queue subsequently became
+available. All 52 requests were deposited and verified; all remain `WAITING_CACHE`.
+No recent history or RPC cost was added. The earlier analytical outputs stay
+unchanged. See [the dated submission receipt and checks](COLLECTOR_SUBMISSION.md).
+
 ## Deviations and data notes
 
 This inventory is exploratory and unfrozen; historical studies stay unchanged.

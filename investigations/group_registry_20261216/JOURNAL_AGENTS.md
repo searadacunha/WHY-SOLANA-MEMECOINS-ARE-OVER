@@ -7,3 +7,11 @@
 - Sources: `results/manifest.json`, `results/SHA256SUMS.json`, `REPORT.md`, `VERIFICATION.md`; source and executable SHAs in manifest.
 - Limits: selected public archives; original external state inaccessible; aliases unresolved; no recent complete history, matched controls, private-ledger replay, new signature validation or performance study. Two cross-session tool deliveries rejected, not sent.
 - Next: review PR; resolve aliases and verify the shared collector queue/ledger before submitting the prepared request. Create a new dated registry when recent snapshots arrive.
+
+## 2026-12-16 15:18 UTC | Codex (GPT-6) | Shared queue checkpoint
+
+- Actions: verified the clean pinned infrastructure collector, reused its existing global cache queue, submitted 52 bounded history requests, ran one bounded cycle, verified the immutable snapshot and subscriptions, inspected raw cache membership without exporting private inputs.
+- Results: 52/52 requests WAITING_CACHE; 0 RPC attempts/credits. Global snapshot contains 69 selected transactions; 19 touch registry addresses and all 19 predate the requested 90 days. No recent coverage or successor claim added. PR #34 is open as a draft; seven GitHub checks passed on prior head `986aec381442e91601b7611f640d96ff41095a1e`.
+- Sources: `collector_submission_20261216.json`, `cache_review_20261216.json`, `COLLECTOR_SUBMISSION.md`; collector commit `a579ce0b7069950fb414690c18d531fa236ce318`; private snapshot manifest hash in receipt.
+- Limits: new supplement is outside earlier claims audits. Legacy live-budget migration still unresolved. Collector stopped after bounded cycle. Direct session deliveries remain rejected. Earlier results and historical studies unchanged.
+- Next: collector owner reconciles legacy accounting/transport; reuse queued request IDs and rebuild a new registry after recent coverage arrives. Resolve Ethena/Ensemble separately.

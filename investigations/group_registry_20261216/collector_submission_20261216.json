@@ -1,0 +1,378 @@
+{
+  "schema_version": "wsmo-groups-queue/1",
+  "run_id": "groups-20261216T135523Z",
+  "code_sha": "92184df42881d91481b6d4a0b45c9d60696451e0",
+  "collector_code": {
+    "code_sha": "a579ce0b7069950fb414690c18d531fa236ce318",
+    "code_dirty": false,
+    "code_files": {
+      "forensics_v2/collector.py": "5123b0cb4936e7bcd44024d6e203e9803737cf512ad8d6c988c5f803e489d055",
+      "forensics_v2/rpc.py": "b4175703b6a9aaa3aae62eac9cf4d064df5f81b17ff95b2e7344b396836fe13e",
+      "forensics_v2/decode.py": "2bb47c879676e84895545c6aab65c952fff8785320d24a855e25f675d572ae65"
+    }
+  },
+  "submitted_at": "2026-12-16T15:17:08.547961+00:00",
+  "verified_at": "2026-12-16T15:17:08.660270+00:00",
+  "source_request_sha256": "0d43fea0e08febe04cc29cd3df60b4389b8bf31a532ffb495f3b4ea2abc55d40",
+  "config_sha256": "8d0350c9167b465eb14a2eb5b72675d41767a5e0320bb44379563a7cac4130af",
+  "request_period": {
+    "start_utc": "2026-09-17T13:55:23+00:00",
+    "end_exclusive_utc": "2026-12-16T13:55:23+00:00",
+    "slots": null
+  },
+  "consumer": "groups-20261216T135523Z",
+  "addresses": 52,
+  "request_status_counts": {
+    "WAITING_CACHE": 52
+  },
+  "requests": [
+    {
+      "address": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "request_id": "07116c2a7e9e8b4a74027b4bb430c88ad30613b0d9343fd7f075657deab87e5b",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "FkCcgvCoR6p6BRucCnU1t1DXP97Y3rJeMYBiU1o31nuv",
+      "request_id": "1f77be3f607a683acb6777c1783812f0ed14c9f2bf9953b6e84c5a022d575f1a",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "F5XqYtdUWUT7bbuuKEjckDs8Hwk7j7mhdwGe3YKn5Xf7",
+      "request_id": "f6c4cfcab1c30d0d2d009674f665c5fa6be8df10c3b7ad8970365a0b95b6cc72",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "AvYukzeAFzFo66i1GJHShcdBbb4jeSkZiEJnNMds54mo",
+      "request_id": "c430ebd3776f4bbcca7f71e2cdc56801d829038319f96e5742e7ae6aa9a1b12e",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "4qcD8iSFLC5VDZphBtM7pSeevtHtD8Chi7Zmhcm9TvHm",
+      "request_id": "63ce4ed330bd5111453e43e5b75177f6a28a519e70726739458cea75df855027",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "DxnxpqcUsErqRFRbfVrKr988F9AxayryC5eKWPKgvjmR",
+      "request_id": "3b37d85eb0b27daa2406d0d2910ea65d885ec8010a74c9233b491b312615759b",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "E94dd6pnFhE7LNbC7oSbyWmCCQ9kNoEhSa6cKN6brSAm",
+      "request_id": "7ec96cd1b25ef8ba8f16df975bc1c90a73899e4b0f963ce971e8175dae8fa998",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "9bxyzm6MFn3TWEedvYuMzSaZkkGWKSyTgWpRXCzMP3dm",
+      "request_id": "b92ec2157f960fc69d05ab44fa1f95abbd50af5fd32ffaeb9a1ae40ee4043866",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "6xMLLrtZAh8ToWjeZ9Nm4RKtEC3uY2Qqscihz4yHp1jK",
+      "request_id": "bfbdebf3d1a353ad7c807899c7b831838a97afe453b19ac1614c87fc3d89a6ae",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "AQd3h5tkbdhTiWv7WmiCbm8uwjYi8vTBbMzEtAGtf1T5",
+      "request_id": "b3ab5e1898dc3ab03792bcaa207f0169fff283485c5a1f2e7634ed455b77b309",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "3CdoiTcGfGJPzMJLEFkiCSK3xqjb2u7q7dUHwAsxtrjr",
+      "request_id": "cbbd81f1763b01805c4b62b1f39fb5a2368e081c9511ad7ff5f0213e54fd6931",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "CUHzepW8KDN9DPvVCfMx6U7QePzwS2ybvG9VRfNUyZRg",
+      "request_id": "7d6b7d85ea5fedb0ca7905bac16688e8a099b34957c33601fff344d99f59409f",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "78cYfp9LY7GVvWbDxNL5hd4KrZV7ymnGbsiQHoNyqUqf",
+      "request_id": "977a217b11d9b7194c8d217dfc79832a88f0450874fc35cac7a88af01bc46b04",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "D1iQkE4kQamiQToRUyf5byVdx8tQs6wEQxtsujX6qVZX",
+      "request_id": "13dfeaa4da3c51c772dd0a0529eb7d70cb448fcc832f4d7e31391a0fab0ebc74",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "6RKXDtfLnBeqDg2AWNoL2bHoU1vTQyjMMaJZM93AGWwq",
+      "request_id": "34cb665abb70b9257086dc8964d48cdcf13746483b49ca240410d8bb2aecf322",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "9o6dSoZjui8BCDH7NFAryq6QyVSffgGtGuEkH1tNPNQY",
+      "request_id": "da5f4afab0743f56770ea773786bfc2793202ebdeb8e097b336c101f736cd56d",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "FZEFKLaBSjQ4XaxuLnGWdzxpkujt4MxVjdi7z34NyLbA",
+      "request_id": "06f69335d6a46d236d82846de66afe5c7c9c96c5a6ef3d0e30cbf2fb407fd1e8",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "GV6UUmNxz2RpKxmNAPadYKb7uQpszwqQAu3qLJxVdC52",
+      "request_id": "bb79faf63f9ca75f93254597e9f769b91bbda79fa660b5b34ad082dea96ce531",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "7oU9nR9VEvFPwvp2PpXo2LQc6A92QRhcUTwhLWT7MsDM",
+      "request_id": "9d97a4b11ea416374e05778ae01960602009d655f3e39e5f98d6508b20153c5e",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "BrV2WXWw5wU9pca4Nu4FJLhLU5cAbrkmLfXQmYm3ZZJG",
+      "request_id": "5f36b6034524e237c014c6d37452f95b63b7edbecc7d395f40f9ac96354cb4a0",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "H3t5AYjF4ukuZ1HL2WCQqtSucRWWSZSoaiwYoWeshKPJ",
+      "request_id": "e7759de0acc180ebbbe207a9566ea25c5349489489e7238f4644a8cab27cf38d",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "EvktFyjtaToEGWnKVSJnwJacDvFBddzrxtUmiN795k8D",
+      "request_id": "1980e923994362a161a4be35e579274a1eb599663ecf89fbdcabc4022979b3ef",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "2YPypQAQkFFtmwNgEcmnyqe2EJTThzoMTeUuMYmYcPiT",
+      "request_id": "2aaee668324342950e5d3044461026667d8089cf6acd6d8d9158e634ec41067c",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE",
+      "request_id": "557af5fde0ba71f301376b6aac3c065c8edc1f2118f80bf37080c74ddf82aca3",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "4NyK1AdJBNbgaJ9EsKz3J4rfeHsuYdjkTPg3JaNdLeFw",
+      "request_id": "853be2656806a040ea5b3eef75402d4d5661afef5c91bbf9a9603b2effd0c83d",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS",
+      "request_id": "b9850d4caae71875cc09f8af6902f259ecb03df5f2af4d9ffb58f3fcbf29e1d0",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "2snHHreXbpJ7UwZxPe37gnUNf7Wx7wv6UKDSR2JckKuS",
+      "request_id": "0b33024761f343550fac7e819c0bbaceb9969ee9abaf81b25da7f321e671a38d",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "BY4StcU9Y2BpgH8quZzorg31EGE4L1rjomN8FNsCBEcx",
+      "request_id": "c01fbd583d65950c2d7c35463ad5dd2bb4446f9752849889516983d16a6b187d",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q",
+      "request_id": "d172d95c2e90b3ad4059cb3ed23295fda21183bc2156b33bc07c1911730101ec",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "5F1seMKUqSNhv45f6FhB2cFmgJbk8U1avJw7M6TexUq1",
+      "request_id": "34f7ba31c6e828340be5fc9704bc7937429ad09c45b50e5909fa75638f56513b",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t",
+      "request_id": "fd329f0a020198bd3f0cc339de200ea838c95b1282803b0c25e3d47ded90f7a3",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "GMCJvYGf5Ex2ARiMquaBDqU6iKM8uiEQkB8jCnoNfHpC",
+      "request_id": "9fbff58f163d748fbc3a71bd2b879e255088027a0fa11eb873c4f5ba914d06cd",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "4rJggoVMajEUtipev1XhSMjESYk8Zibz6CDHPtUe1mem",
+      "request_id": "d9f47fcb6f8c22176ab6bbbafd68dec3532e0bb563e6c8b24b40a7b5877cfed2",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+      "request_id": "75c28532afcf019ac9adbec0490fd0a9e84a6cfe4b42a413eff5640f98c8e608",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "uxtoRPdPjRekYmxs1uUqVRZWh38iqonc9KgPuZXPeSY",
+      "request_id": "4326777f7ec3df085cc531770c0910ffbd0089f2f535d9a7e009bad5e8f6d15b",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5",
+      "request_id": "9ed4277f3271f88063c5274b8a465fe43dffb6485dc6be26c861c92607f15860",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+      "request_id": "08f2f565075210607176df4751fe449768878349cde57127c657f4371e404657",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "AwQqcqdQQ3zydrtWMVF1PPDaWMNK7Lmhm3sUyDNGnSSY",
+      "request_id": "b38587952336182855c055d66338d65c2ff3bdc1e54ad829bf4bfdc2e5dba6ed",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "AMgwVTFSUHy4w3EXCaDHNWX9FgnoDBaMTiCDVPox5YdY",
+      "request_id": "080a6386073773183540627fe9cff08e2323945e86c2bb3d0a22ec7a42d6c27f",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "HMzrigYCMKtRhkobD1uAEXJNhsbEATFes95CGb9VVzuR",
+      "request_id": "50c8a19ccd948b30f66a38324bfa86c4d15bd8430fb3a9f92f4a7819b801db70",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "3bBaA1MpQZuQpHjWZBEig12JB1W1TTQikxYPjUgGG3kU",
+      "request_id": "2eae9e1a9fe5cd1e6c625b6e56211d893bd8d7273d01f6656b6dd49dcb8ec871",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "Csye9QE8LomP9RHzQAWLVh8XFdyNXvaopzrAuo3a1PoW",
+      "request_id": "040d0cc041a4a7510cabc7fcce00e34fe945bec917307895de4b2466de6faf2f",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "BXuznwXTXt4QbLtLTkQnKNaXwdJ4PDXHvDcXf9DMogxe",
+      "request_id": "6438b9d9b810c274e9d143becf6edbf9dd32f7cf9886d0258308d3926a0a3805",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "Ek9KG4V42vQeehnvLo49uJEmE3axUUGgKYsEdZ56K9ce",
+      "request_id": "93cca109c8ec76c78bc9c16b230525136c8cace684e90988939f6b4ec7ea1eb1",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "6QMshP9zwFXKbpLPh7w8EwadjA6vVasKAC7zu5HfMA22",
+      "request_id": "97df03d905219c30dc5c9b4e4b95db20b44f7d9ecb9f9fcc2aeb8dfe52933807",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "BmkuX6DaZUp9UCeR3XqAD6NjSpiFySnBvXyLT9uo7ZEA",
+      "request_id": "4f9d42119b7a93abd9ceb90057cc2a3e270106b4840fe9b0a2b9e660efbd1fe8",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "2M3cBCG4HieuEd7RvDeRzbomA1j7PrEcHvscJUnmQAQV",
+      "request_id": "cc9352ad75144d4f478fee330b710d6a27d5e6ae3f1e85f7d9177dedd0dd4ea9",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "JCVPTRSHS6MLuy5vUDPwKZaNXTBvhAsoR954e8aZ4svR",
+      "request_id": "8601a3de58e1d10003ff06a14adc41f5eea8a72ef7ea52b31dab29d8d0be3e19",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "73u1CWYfKVVnPHgDSzPG4WdQQLmjvy3NSueiJ29aUsuw",
+      "request_id": "ce7468e8399b2c864093393a811fd534faa5f5f04a492ea2b94b46ed65d7371d",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "92w4K8uLg78KHWHxRovTDksLmou7MekcenY5PntPR34R",
+      "request_id": "084676c7accbe804dc1f75dcc65949dbca23b5de7e32682f2c85102f6869c563",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "5ibajLyeBmJhDfyZJN9FQsJBi48h8QSYg7eHGGhFjog6",
+      "request_id": "6f5c3c8407c6605980850e85223d88b9a1f2500f378601538aec13e90eff70ee",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    },
+    {
+      "address": "CDvfNWiamAR1B84GUgttvDCGtiQE5dvJ49toF4fzsV5g",
+      "request_id": "8d26e3de1a021122b20aa4691b4c0ea26f94c6e88b8ef336ed017df350abd026",
+      "status": "WAITING_CACHE",
+      "cache_processing_attempts": 1
+    }
+  ],
+  "snapshot_run_id": "m1-20261216T151708Z-bae832a0",
+  "snapshot_manifest_sha256": "0cee452cf8d63bef55b4888227bfd046fe180ea4f0e944f0a33ba236d777354c",
+  "snapshot_source_manifest_sha256": "d175195a03562a9d5526728e06f55f0161e076f76f41ffe083cf376a1909fe64",
+  "snapshot_mode": "CACHE_ONLY",
+  "snapshot_status": "PARTIAL",
+  "snapshot_coverage": {
+    "basis": "cached_requests_only",
+    "block_time": [
+      1711106135,
+      1790599700
+    ],
+    "completed_requests": 68,
+    "contradictory_signatures": 0,
+    "distinct_signatures": 69,
+    "history_complete": false,
+    "missing_block_time": 0,
+    "normalized": 69,
+    "raw_only": 0,
+    "requests": 137,
+    "slots": [
+      255739673,
+      451323555
+    ],
+    "transactions": 69
+  },
+  "snapshot_collection": {
+    "imported_at": "2026-12-16T15:17:08.655758+00:00",
+    "original_collection_time": "unknown; see sources"
+  },
+  "budget_authorized": 0,
+  "network_attempts": 0,
+  "rpc_credits": 0,
+  "status": "SUBMITTED_CACHE_ONLY",
+  "persistent_execution": "STOPPED_AFTER_BOUNDED_CYCLE",
+  "reproduction": "COLLECTOR_SUBMISSION.md",
+  "script_sha256": "c278d13b9dbb7834076a5a7327ab97a6e81df783f47f931f617b5cfe07b6c6df"
+}

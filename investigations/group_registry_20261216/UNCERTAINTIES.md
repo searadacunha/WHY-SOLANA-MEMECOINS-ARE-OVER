@@ -16,6 +16,7 @@
 | U12 | Missing | Original exact RPC collection time for every raw record | Null in manifest, not replaced with file mtime or block time |
 | U13 | Observed | Session-message tool rejected both deliveries because approval is required but its policy is `never` | Handoff files exist; delivery not claimed |
 | U14 | Inference limit | Sampled native post-balance excludes token portfolio and subsequent transactions | Never a current balance; within-slot ambiguity yields null |
+| U15 | Dated update, 15:17 UTC | Cache-only queue and exclusive writer verified; 52 requests submitted, 52 WAITING_CACHE; live ledger migration still unresolved | Supersedes only U03's not-submitted state; no RPC authorization or recent coverage added. See COLLECTOR_SUBMISSION.md |
 
 No identity of a natural person is inferred from clustering. The published wallet
 self-claim is scoped to that wallet and retains its primary-post reference in the

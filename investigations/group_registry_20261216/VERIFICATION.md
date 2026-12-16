@@ -52,3 +52,14 @@ Both independent claims reviews returned PASS on all ten descriptive-report
 criteria; see [AUDIT.md](AUDIT.md). A subsequent `--require-clean` publication check
 correctly refused while the new verification log was still uncommitted; that run
 is not a successful publication check.
+
+## Queue supplement, after 15:17 UTC
+
+The dated queue supplement adds no analytical code or changes to the nine
+payloads. All nine payload SHA-256 values were checked unchanged, the receipt's
+input hash matched the archived request, and the 52 queued IDs/subscriptions and
+request windows were verified against the immutable shared snapshot. The registry
+tests were rerun: **17 passed in 0.05s**, no skips. `git diff --check` passed.
+See [COLLECTOR_SUBMISSION.md](COLLECTOR_SUBMISSION.md) for the executed bounded
+cache-only cycle, verification assertions and the separate failed import attempt.
+These supplemental checks were not included in the earlier independent audits.
