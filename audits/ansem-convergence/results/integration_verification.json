@@ -1,0 +1,143 @@
+{
+  "additional_checks": [
+    {
+      "command": "python3.12 -B code/run_all.py --deps",
+      "exit_code": 0,
+      "observed": "67 modules under code/, 0 undeclared third-party import"
+    },
+    {
+      "command": "ruff check . --extend-exclude investigations/dark-maga,investigations/dark-maga-archives,investigations/dark-maga-history/objects",
+      "exit_code": 0,
+      "observed": "All checks passed!"
+    }
+  ],
+  "code_inputs": {
+    "audits/ansem-convergence/inputs.json": "18014842718662ecd30daf543a229ed2f49941b5857c3ec000c881ffea6dd6de",
+    "audits/ansem-convergence/replay.py": "602fab222c977b4c6dd98282567b9745d0991804766c118d025a1370b1821518",
+    "audits/ansem-convergence/transactions.json.gz": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+    "audits/ansem-signatures/verify.py": "64ba7518987d811f6641e16b8fbaadd4529a35784ca6213a48a0f84845eea801",
+    "forensics_v2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "forensics_v2/decode.py": "2bb47c879676e84895545c6aab65c952fff8785320d24a855e25f675d572ae65"
+  },
+  "code_sha": "97201f29592da96dab5edcdecaf6c592a1c4ef81",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "audits/ansem-convergence/replay.py",
+    "replay",
+    "--fixture",
+    "audits/ansem-convergence/transactions.json.gz",
+    "--out",
+    "out"
+  ],
+  "history_complete": false,
+  "new_rpc_attempts": 0,
+  "original_input_hashes_unchanged": true,
+  "period_utc": [
+    "2026-06-16T00:08:39+00:00",
+    "2026-06-16T23:57:05+00:00"
+  ],
+  "run_id": "ansem-convergence-20261216",
+  "runs": [
+    {
+      "execution": {
+        "code_file_sha256": "602fab222c977b4c6dd98282567b9745d0991804766c118d025a1370b1821518",
+        "code_sha": "97201f29592da96dab5edcdecaf6c592a1c4ef81",
+        "decoder_sha256": "2bb47c879676e84895545c6aab65c952fff8785320d24a855e25f675d572ae65",
+        "executed_at_utc": "2026-12-16T15:12:46.945440+00:00",
+        "history_complete": false,
+        "period_utc": [
+          "2026-06-16T00:08:39+00:00",
+          "2026-06-16T23:57:05+00:00"
+        ],
+        "run_id": "ansem-convergence-20261216",
+        "schema_version": 1,
+        "slots": [
+          426740112,
+          426956329
+        ],
+        "source_manifest": {
+          "archive_read_utc": "2026-12-16T14:13:02.129282+00:00",
+          "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+          "original_collection_utc": null,
+          "sources_embedded_in_fixture": 241
+        },
+        "status": "PARTIAL_HISTORY_EXPLORATORY",
+        "verifier_sha256": "64ba7518987d811f6641e16b8fbaadd4529a35784ca6213a48a0f84845eea801"
+      },
+      "exit_code": 0,
+      "fresh_archive": true,
+      "isolated_home": true,
+      "pass": 1,
+      "sha256": {
+        "evidence_ledger.csv": "475b97e803d19aa3b0f755472fcc30013f185bd6836a5f30566dc252dc56fcee",
+        "graph.json": "3f6d3d27792edab5c5fff085c7fab72f8e14a6dca1482fe689b80b7f357de6ae",
+        "historical_cases.json": "6442b476670e51164b06a2c5bc5f5e2ade3d72a864c12dfbbd1080b0ec543415",
+        "ledger.csv": "791462b74ef1986afa2065db27b7b761ed27a8e2c8c04aa0cf2c459de2d3e862",
+        "ledger.jsonl": "d535383ad0ca3a5a52866ba8586f5ccfb7d70f8476c305a8c51c3c3ec93a7cd3",
+        "summary.json": "f8fbdb42c16cd62ef7e53265fa7deba07a205987556d86f2b5d9a11d79d36a44"
+      },
+      "stdout": "{\"transactions\": 1380, \"rpc_failed\": 0, \"transfer_instructions\": 6585, \"burst_lamports\": 79233316361, \"to_fk_lamports\": 103944783019}"
+    },
+    {
+      "execution": {
+        "code_file_sha256": "602fab222c977b4c6dd98282567b9745d0991804766c118d025a1370b1821518",
+        "code_sha": "97201f29592da96dab5edcdecaf6c592a1c4ef81",
+        "decoder_sha256": "2bb47c879676e84895545c6aab65c952fff8785320d24a855e25f675d572ae65",
+        "executed_at_utc": "2026-12-16T15:12:48.123372+00:00",
+        "history_complete": false,
+        "period_utc": [
+          "2026-06-16T00:08:39+00:00",
+          "2026-06-16T23:57:05+00:00"
+        ],
+        "run_id": "ansem-convergence-20261216",
+        "schema_version": 1,
+        "slots": [
+          426740112,
+          426956329
+        ],
+        "source_manifest": {
+          "archive_read_utc": "2026-12-16T14:13:02.129282+00:00",
+          "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+          "original_collection_utc": null,
+          "sources_embedded_in_fixture": 241
+        },
+        "status": "PARTIAL_HISTORY_EXPLORATORY",
+        "verifier_sha256": "64ba7518987d811f6641e16b8fbaadd4529a35784ca6213a48a0f84845eea801"
+      },
+      "exit_code": 0,
+      "fresh_archive": true,
+      "isolated_home": true,
+      "pass": 2,
+      "sha256": {
+        "evidence_ledger.csv": "475b97e803d19aa3b0f755472fcc30013f185bd6836a5f30566dc252dc56fcee",
+        "graph.json": "3f6d3d27792edab5c5fff085c7fab72f8e14a6dca1482fe689b80b7f357de6ae",
+        "historical_cases.json": "6442b476670e51164b06a2c5bc5f5e2ade3d72a864c12dfbbd1080b0ec543415",
+        "ledger.csv": "791462b74ef1986afa2065db27b7b761ed27a8e2c8c04aa0cf2c459de2d3e862",
+        "ledger.jsonl": "d535383ad0ca3a5a52866ba8586f5ccfb7d70f8476c305a8c51c3c3ec93a7cd3",
+        "summary.json": "f8fbdb42c16cd62ef7e53265fa7deba07a205987556d86f2b5d9a11d79d36a44"
+      },
+      "stdout": "{\"transactions\": 1380, \"rpc_failed\": 0, \"transfer_instructions\": 6585, \"burst_lamports\": 79233316361, \"to_fk_lamports\": 103944783019}"
+    }
+  ],
+  "schema_version": 1,
+  "slots": [
+    426740112,
+    426956329
+  ],
+  "source_manifest": {
+    "archive_read_utc": "2026-12-16T14:13:02.129282+00:00",
+    "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+    "original_collection_utc": null,
+    "sources_embedded_in_fixture": 241
+  },
+  "status": "REPRODUCED_AFTER_RELOCATION",
+  "tests": {
+    "command": "ANSEM_EVIDENCE_DIR=/path/to/pinned/ansem-network/investigations/ansem_network/evidence python3.12 -B -m pytest -q audits/ansem-convergence audits/ansem-signatures forensics_v2/tests/test_publication_guard.py tests/test_lib_verif.py tests/test_pumplib.py tests/test_rpc_client.py tests/test_frpc.py",
+    "exit_code": 0,
+    "observed_stdout_tail": "116 passed in 3.09s",
+    "passed": 116,
+    "skipped": 0
+  },
+  "verified_at_utc": "2026-12-16T15:12:48.462411+00:00"
+}

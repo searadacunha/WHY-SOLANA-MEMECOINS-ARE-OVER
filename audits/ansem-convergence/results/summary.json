@@ -1,0 +1,316 @@
+{
+  "burst_edges": [
+    "25A4WR8gjAXTxMYn5DcdM3SDtmyfKHr8RFLLAoEQ1i3uoBW74cXWcrjRu4ZtyCWzhy2SDoMiM9XSeDrf3USDT6Ye:2",
+    "2vLBjnKQVDE4EtfGe4AHZihfNxuZFvft13cX8zNUpo3wkZ1vydiu4u97YQR59ioouSxTBJuQXLQ3xjiW4v2DoNkA:2",
+    "3Qq1wxUTFWxq5djXmqzs4SLfvMkRSttPCKM84ynRB2LkaapJeFsK4PKymdzeD68PoQyVj21hWWexQ77EDHMMGnGq:2",
+    "3vZkSXGjSyXPM6Mu2BerANREmuzAYnD1FZbLMGNUZ83DZYrUip4KWA5KDSqDojz8stnebs999WVRwYWdrtEEbMjm:2",
+    "45rKp9k7k9fJw2XsYYsjqyNfwYv6oV33XUriwqnZvbWMfX3TsNKXhn3L6A5JJ4U6y8BNnBRk7We9JRzXfTDdXutz:2",
+    "4BYnnT34DUe8Kg97GVEtLTS1Ha3CERiLsKsifMGSLtRbAikjtMZZumdAtdFKkPNq7WqiAvfeLCJBuF3R6XL6UJrf:2",
+    "59hY2j84y6rsh1GiSnCnpyQxBXfTWuTWRngA6QH8ajg7Kkkt4wRygNg6CDwSwLUcrAKRupMhJc7PDp7zzLCDUFup:2",
+    "5CHDx7u7bvCiGNY9zjfxyRnwpe7B8vufnMDftaco4JCETdCd84C53Q9kZvuLEJdf5mrnRfqpH8XSHE418yk5FE7B:2",
+    "5RGXcPeq4aaxT3ecxfALtzBar26186S1jXbbfwS3Xhva5giaRuJRHZ7kMWnPxJvdkfQmvGwqemGrCgNoTF5JHipN:2",
+    "c8Bk7HKXLy3KBu1ZqDnE11n6reaBvy97MmktK2gvAK61FEXKAoHgKjTBxsKxK4QuB9DAyyH2eqpfnkdgjGiHB69:2"
+  ],
+  "burst_lamports": 79233316361,
+  "burst_senders": [
+    "23xmd6BXDNVc65ogLAf6j7EAx4R1Je5cEL8ju1dxtvKc",
+    "3AUdGcxHNhgRipbsT8ge8T899xBejRoiCvAhirDx9fvd",
+    "5aLNJiyqpLyBidUrAaZzf2fHWqHN9F7AvghaeLVetksp",
+    "73y3pskdVhF7U99icJXvEvLSEvhyzPZbotd6FfCnjVtn",
+    "7tJx8rxJx37S3S1egDDAbwpv68kDteCbXKWUm75B7q1i",
+    "94yrHzw2RizzReNWoKR5MrzygjpzyABBH92Lw1zxutz1",
+    "FkCcgvCoR6p6BRucCnU1t1DXP97Y3rJeMYBiU1o31nuv",
+    "GDW9y6sT4bXKMqmZFh7CUStjqwAexyfafzBkrRYVnTHf",
+    "HvEu15xLgndNraJZ5D62ByxQ9G3wTBrSKUQRgPtoDW2k",
+    "SxDasgLe2c97QU14P1oqa1JUoC4pST2tspC3Q7FyZzU"
+  ],
+  "burst_senders_to_fk": [
+    "3AUdGcxHNhgRipbsT8ge8T899xBejRoiCvAhirDx9fvd",
+    "5aLNJiyqpLyBidUrAaZzf2fHWqHN9F7AvghaeLVetksp",
+    "73y3pskdVhF7U99icJXvEvLSEvhyzPZbotd6FfCnjVtn",
+    "GDW9y6sT4bXKMqmZFh7CUStjqwAexyfafzBkrRYVnTHf",
+    "HvEu15xLgndNraJZ5D62ByxQ9G3wTBrSKUQRgPtoDW2k",
+    "SxDasgLe2c97QU14P1oqa1JUoC4pST2tspC3Q7FyZzU"
+  ],
+  "control_common": "not_established",
+  "deployer_to_fk": [
+    {
+      "amount_raw": 13968679299,
+      "asset": "SOL",
+      "authority": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "authority_status": "owner_signed",
+      "block_index": 845,
+      "block_time_utc": "2026-06-16T18:09:47+00:00",
+      "chain": "solana-mainnet-beta",
+      "decimals": 9,
+      "destination": "FkCcgvCoR6p6BRucCnU1t1DXP97Y3rJeMYBiU1o31nuv",
+      "destination_owner": null,
+      "edge_id": "Tb6jZNMxXQ4ZoVEGgdnQZn9A5G6fFjhJWGWWh3RoPa59tNz4wkx5H3cYyJyLow9FQWjYcKvTCqeDGiS6WqR49KT:2",
+      "fee_lamports": 9500,
+      "fee_payer": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "finality": "not_independently_verified",
+      "instruction_path": "2",
+      "instruction_program": "11111111111111111111111111111111",
+      "instruction_tag": 2,
+      "lamport_residual": {},
+      "provenance": {
+        "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+        "txid": "Tb6jZNMxXQ4ZoVEGgdnQZn9A5G6fFjhJWGWWh3RoPa59tNz4wkx5H3cYyJyLow9FQWjYcKvTCqeDGiS6WqR49KT"
+      },
+      "rpc_success": true,
+      "signature": "Tb6jZNMxXQ4ZoVEGgdnQZn9A5G6fFjhJWGWWh3RoPa59tNz4wkx5H3cYyJyLow9FQWjYcKvTCqeDGiS6WqR49KT",
+      "signed_message_sha256": "25de2dedf6ff6bb2eba1759bd62bc3c0f4b804aeab772a7702c574b0069eada0",
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "slot": 426903826,
+      "source": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "source_owner": null,
+      "source_post_lamports": 16398025982,
+      "source_pre_lamports": 30366714781,
+      "token_residual": {}
+    },
+    {
+      "amount_raw": 147876822828,
+      "asset": "SOL",
+      "authority": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "authority_status": "owner_signed",
+      "block_index": 256,
+      "block_time_utc": "2026-06-16T21:40:25+00:00",
+      "chain": "solana-mainnet-beta",
+      "decimals": 9,
+      "destination": "FkCcgvCoR6p6BRucCnU1t1DXP97Y3rJeMYBiU1o31nuv",
+      "destination_owner": null,
+      "edge_id": "2L5QEaXuF4PHMA6ToV9eKzEDw2qgjZ1DeAcVexeoxBtVadM4YsfZHX4YxZw5BpoCeEbom7BRMvJ3ZyjP5cEqzvN4:2",
+      "fee_lamports": 9500,
+      "fee_payer": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "finality": "not_independently_verified",
+      "instruction_path": "2",
+      "instruction_program": "11111111111111111111111111111111",
+      "instruction_tag": 2,
+      "lamport_residual": {},
+      "provenance": {
+        "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+        "txid": "2L5QEaXuF4PHMA6ToV9eKzEDw2qgjZ1DeAcVexeoxBtVadM4YsfZHX4YxZw5BpoCeEbom7BRMvJ3ZyjP5cEqzvN4"
+      },
+      "rpc_success": true,
+      "signature": "2L5QEaXuF4PHMA6ToV9eKzEDw2qgjZ1DeAcVexeoxBtVadM4YsfZHX4YxZw5BpoCeEbom7BRMvJ3ZyjP5cEqzvN4",
+      "signed_message_sha256": "7337e4e31df810aedaaffdcc7bf3918947e8dbdba0edb82d7a5be8ab1007d988",
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "slot": 426935666,
+      "source": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "source_owner": null,
+      "source_post_lamports": 18276901187,
+      "source_pre_lamports": 166153733515,
+      "token_residual": {}
+    }
+  ],
+  "history_complete": false,
+  "new_rpc_attempts": 0,
+  "period_utc": [
+    "2026-06-16T00:08:39+00:00",
+    "2026-06-16T23:57:05+00:00"
+  ],
+  "public_wallet_links": [
+    {
+      "amount_raw": 20000000000000,
+      "asset": "FWmq7BX392ycE2sHnJWb97cABGuUhNQyAxUvYhGYpump",
+      "authority": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "authority_status": "owner_signed",
+      "block_index": 565,
+      "block_time_utc": "2026-06-16T21:01:00+00:00",
+      "chain": "solana-mainnet-beta",
+      "decimals": 6,
+      "destination": "B93cRcRpMWQ6pKoSLCSW9a6YJPxQGkenDdZHK9WN7cxj",
+      "destination_owner": "GV6UUmNxz2RpKxmNAPadYKb7uQpszwqQAu3qLJxVdC52",
+      "edge_id": "kWZYJ8v2SfEt8Z9W3U9NdWRxGVYQ4v9PpUvFbP8YdCBRmYbYMSXGNxzKG3x1NSGe2iLyive9vqxjF2N43Wj4vQi:3",
+      "fee_lamports": 18598,
+      "fee_payer": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "finality": "not_independently_verified",
+      "instruction_path": "3",
+      "instruction_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "instruction_tag": 12,
+      "lamport_residual": {},
+      "provenance": {
+        "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+        "txid": "kWZYJ8v2SfEt8Z9W3U9NdWRxGVYQ4v9PpUvFbP8YdCBRmYbYMSXGNxzKG3x1NSGe2iLyive9vqxjF2N43Wj4vQi"
+      },
+      "rpc_success": true,
+      "signature": "kWZYJ8v2SfEt8Z9W3U9NdWRxGVYQ4v9PpUvFbP8YdCBRmYbYMSXGNxzKG3x1NSGe2iLyive9vqxjF2N43Wj4vQi",
+      "signed_message_sha256": "477e58659241d0e886dbc6093fdef9e7ba4f3aebacdf8ca8f34cb5398e3133c3",
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "slot": 426929742,
+      "source": "5P1Z9vhJFYyRv6DC6oRUDQ4q3kskSiQNwfmH9WKZhwec",
+      "source_owner": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "source_post_lamports": 2039280,
+      "source_pre_lamports": 2039280,
+      "token_residual": {}
+    },
+    {
+      "amount_raw": 650000000000000,
+      "asset": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+      "authority": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "authority_status": "owner_signed",
+      "block_index": 92,
+      "block_time_utc": "2026-06-16T21:06:25+00:00",
+      "chain": "solana-mainnet-beta",
+      "decimals": 6,
+      "destination": "2U9XFtekYTstzMYXmuyDCNdFxRYB91dMtSKxtUB5rVct",
+      "destination_owner": "GV6UUmNxz2RpKxmNAPadYKb7uQpszwqQAu3qLJxVdC52",
+      "edge_id": "5SGKQKgDfKYRv8XerDKWWEycXpz44JCdThmm4Rx6FzuaJujoGRhyYWf1dCVdakkHZPSeKTy3R9KgAR9TNfmEB3Db:3",
+      "fee_lamports": 325000,
+      "fee_payer": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "finality": "not_independently_verified",
+      "instruction_path": "3",
+      "instruction_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "instruction_tag": 12,
+      "lamport_residual": {},
+      "provenance": {
+        "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+        "txid": "5SGKQKgDfKYRv8XerDKWWEycXpz44JCdThmm4Rx6FzuaJujoGRhyYWf1dCVdakkHZPSeKTy3R9KgAR9TNfmEB3Db"
+      },
+      "rpc_success": true,
+      "signature": "5SGKQKgDfKYRv8XerDKWWEycXpz44JCdThmm4Rx6FzuaJujoGRhyYWf1dCVdakkHZPSeKTy3R9KgAR9TNfmEB3Db",
+      "signed_message_sha256": "782afd2fa78a985b75427e3cc0fb93a6c6d108026025f189b7f12316b69bab27",
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "slot": 426930558,
+      "source": "4T8fGRJtHQeDn4PhXAehEvFYrXho21h8RPYWsbkmpTLA",
+      "source_owner": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "source_post_lamports": 2074080,
+      "source_pre_lamports": 2074080,
+      "token_residual": {}
+    }
+  ],
+  "return_attribution_bounds": [
+    {
+      "basis": "partial_history_mixed_balance; not identifiable lamports",
+      "lower_raw": 0,
+      "payment_edge": "Tb6jZNMxXQ4ZoVEGgdnQZn9A5G6fFjhJWGWWh3RoPa59tNz4wkx5H3cYyJyLow9FQWjYcKvTCqeDGiS6WqR49KT:2",
+      "same_slot_order_unknown": false,
+      "upper_raw": 0
+    },
+    {
+      "basis": "partial_history_mixed_balance; not identifiable lamports",
+      "lower_raw": 0,
+      "payment_edge": "2L5QEaXuF4PHMA6ToV9eKzEDw2qgjZ1DeAcVexeoxBtVadM4YsfZHX4YxZw5BpoCeEbom7BRMvJ3ZyjP5cEqzvN4:2",
+      "same_slot_order_unknown": false,
+      "upper_raw": 147876822828
+    }
+  ],
+  "rpc_failed": 0,
+  "run_id": "ansem-convergence-20261216",
+  "schema_version": 1,
+  "slots": [
+    426740112,
+    426956329
+  ],
+  "source_manifest": {
+    "archive_read_utc": "2026-12-16T14:13:02.129282+00:00",
+    "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+    "original_collection_utc": null,
+    "sources_embedded_in_fixture": 241
+  },
+  "status": "PARTIAL_HISTORY_EXPLORATORY",
+  "target_token_sale_receipts": [
+    {
+      "amount_raw": 15300841025,
+      "asset": "SOL",
+      "basis": "gross WSOL from named pool in same outer group as one identified sell, then unwrapped",
+      "destination": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "net_owner_gain_lamports": 15145827615,
+      "receipt_edge": "24Boon1Cur8698to4prSFnA1gbaLN3dSCY6GTVLBGp5rtkApaw9LtD8MKWEvfSta5xZTNZUQ88erayGSSvTPspw7:3.3",
+      "signature": "24Boon1Cur8698to4prSFnA1gbaLN3dSCY6GTVLBGp5rtkApaw9LtD8MKWEvfSta5xZTNZUQ88erayGSSvTPspw7",
+      "slot": 426930586,
+      "token_debit_edge": "24Boon1Cur8698to4prSFnA1gbaLN3dSCY6GTVLBGp5rtkApaw9LtD8MKWEvfSta5xZTNZUQ88erayGSSvTPspw7:3.2"
+    },
+    {
+      "amount_raw": 11320142517,
+      "asset": "SOL",
+      "basis": "gross WSOL from named pool in same outer group as one identified sell, then unwrapped",
+      "destination": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "net_owner_gain_lamports": 11204936092,
+      "receipt_edge": "3YjYqNUZggMX3Qo1tpgQcEAkTCfvukrYbXc4xWEWHHPuTEdv3qsFdGpKFYTaEJ6ogDHH3h8gkmTbwNnZUhZXtG83:3.3",
+      "signature": "3YjYqNUZggMX3Qo1tpgQcEAkTCfvukrYbXc4xWEWHHPuTEdv3qsFdGpKFYTaEJ6ogDHH3h8gkmTbwNnZUhZXtG83",
+      "slot": 426930583,
+      "token_debit_edge": "3YjYqNUZggMX3Qo1tpgQcEAkTCfvukrYbXc4xWEWHHPuTEdv3qsFdGpKFYTaEJ6ogDHH3h8gkmTbwNnZUhZXtG83:3.2"
+    },
+    {
+      "amount_raw": 55942727582,
+      "asset": "SOL",
+      "basis": "gross WSOL from named pool in same outer group as one identified sell, then unwrapped",
+      "destination": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "net_owner_gain_lamports": 55381295307,
+      "receipt_edge": "4WAEncCHFYKWSqjZAFk8VNv3JbGRFVyFerUEQin4gurkBXKbi48H6DKfkYz63XjGc9nmecTiE7JPzcRXmeYCqfDh:3.3",
+      "signature": "4WAEncCHFYKWSqjZAFk8VNv3JbGRFVyFerUEQin4gurkBXKbi48H6DKfkYz63XjGc9nmecTiE7JPzcRXmeYCqfDh",
+      "slot": 426930568,
+      "token_debit_edge": "4WAEncCHFYKWSqjZAFk8VNv3JbGRFVyFerUEQin4gurkBXKbi48H6DKfkYz63XjGc9nmecTiE7JPzcRXmeYCqfDh:3.2"
+    },
+    {
+      "amount_raw": 14224058550,
+      "asset": "SOL",
+      "basis": "gross WSOL from named pool in same outer group as one identified sell, then unwrapped",
+      "destination": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "net_owner_gain_lamports": 14079812965,
+      "receipt_edge": "5TnP1hTm9Pj3yvRPMZHZEV7JX2qexBbN8bYSKhQ29o4hfxCbSZe21nga6Uuym4mxmvwMsSNn78rL6dnVka5Sk6fw:3.3",
+      "signature": "5TnP1hTm9Pj3yvRPMZHZEV7JX2qexBbN8bYSKhQ29o4hfxCbSZe21nga6Uuym4mxmvwMsSNn78rL6dnVka5Sk6fw",
+      "slot": 426930581,
+      "token_debit_edge": "5TnP1hTm9Pj3yvRPMZHZEV7JX2qexBbN8bYSKhQ29o4hfxCbSZe21nga6Uuym4mxmvwMsSNn78rL6dnVka5Sk6fw:3.2"
+    },
+    {
+      "amount_raw": 15800016126,
+      "asset": "SOL",
+      "basis": "gross WSOL from named pool in same outer group as one identified sell, then unwrapped",
+      "destination": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "net_owner_gain_lamports": 15640010965,
+      "receipt_edge": "AGcroY3bLUwx5uuk1HEzuBVyq3DEJZGn7sJ5UndHUxBEs6qF8QxhF73PdAC8xpNMdcZ9U15qGDnbdk1sS5svQxv:3.3",
+      "signature": "AGcroY3bLUwx5uuk1HEzuBVyq3DEJZGn7sJ5UndHUxBEs6qF8QxhF73PdAC8xpNMdcZ9U15qGDnbdk1sS5svQxv",
+      "slot": 426930575,
+      "token_debit_edge": "AGcroY3bLUwx5uuk1HEzuBVyq3DEJZGn7sJ5UndHUxBEs6qF8QxhF73PdAC8xpNMdcZ9U15qGDnbdk1sS5svQxv:3.2"
+    },
+    {
+      "amount_raw": 32887699769,
+      "asset": "SOL",
+      "basis": "gross WSOL from named pool in same outer group as one identified sell, then unwrapped",
+      "destination": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "net_owner_gain_lamports": 32556817772,
+      "receipt_edge": "NkepvzvkBnPCcCeP4EuXX343YvS7tstR33mVoMcigzyGNzSzZYvtAYmq3khD1jixAebeRqs7Q9hKSkoap5R3QYs:3.3",
+      "signature": "NkepvzvkBnPCcCeP4EuXX343YvS7tstR33mVoMcigzyGNzSzZYvtAYmq3khD1jixAebeRqs7Q9hKSkoap5R3QYs",
+      "slot": 426930569,
+      "token_debit_edge": "NkepvzvkBnPCcCeP4EuXX343YvS7tstR33mVoMcigzyGNzSzZYvtAYmq3khD1jixAebeRqs7Q9hKSkoap5R3QYs:3.2"
+    },
+    {
+      "amount_raw": 15554520129,
+      "asset": "SOL",
+      "basis": "gross WSOL from named pool in same outer group as one identified sell, then unwrapped",
+      "destination": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+      "net_owner_gain_lamports": 15396969928,
+      "receipt_edge": "qZqNofWAHStR5szKWHvnxw7R71pDw45o3MuEwMxqR26tiJB5FGdYZL2U6Z5ZbCabVWF3ABxf2xT5YJQbUAABBPX:3.3",
+      "signature": "qZqNofWAHStR5szKWHvnxw7R71pDw45o3MuEwMxqR26tiJB5FGdYZL2U6Z5ZbCabVWF3ABxf2xT5YJQbUAABBPX",
+      "slot": 426930590,
+      "token_debit_edge": "qZqNofWAHStR5szKWHvnxw7R71pDw45o3MuEwMxqR26tiJB5FGdYZL2U6Z5ZbCabVWF3ABxf2xT5YJQbUAABBPX:3.2"
+    }
+  ],
+  "to_fk_edges": [
+    "2i5A2GgEVKekvzHeuL41jumKZJ2v3vUzwzQAsTv66qjnJyswen4PXcZ8qeEiU8BxmwrJ5peTjjxZiSaVf12Bha54:2",
+    "3XWCWzeA5aUeTt2b5TVj9t53mpgd2tw2iewVznjLuojHpNmj2UCgs9HnfRZJNgPrB7H5mEYkdwQBXBXURu7eN6TW:2",
+    "mVfUqpmaNpjMrbyhhEAAEoq8F7utn6dKiD2mwF7zvpM3ejzdLZrqxYHs7RiSDoGst4TqTpFEr4W4ywqMcy3Fva9:2",
+    "4ENTsWbqBL8Auh3YWZc72qB24wkS2hBPAprQYgAD8vU4AkRHnxyxLnuTn7dKnZCxbxaekkqXpfYCV7qqMY1XB9az:2",
+    "4NkkkWY3ZjVNFyu8FC937RrBRx3MPtAcep6EmgF5KLRMX7CsY7ZZEmWUHJgps2Avo3daVFyFtWCPB3NZBFZVfL6G:2",
+    "57rMSTVLUEUT4U694yoywQkLJVcQQb2jRXK6XXsK8kbBqWG8bKafnYmkvuybGUyQ3KtbjAmYDdq8BsJo8i5fcrmG:2",
+    "2iQgWxuHQgJK7VMgDEsg9LJEgfEGyxy1u21cPxKq9BqGHu5nY7s2iTdTjdsQsL9J6SjvEzuo3MDFGmgq4S4jCQXF:2",
+    "4zQewSFJ2GaATEPUZJuiUbz5xVHa5NbCrFf7YTcxSqy8wMQvhw8EWnkJZbLnGpQS7qA3SvyTheQQoaheRVkg35XF:2",
+    "5zTTAuUfR9aQr3AYc3Egc1M477Z5nyeW5MoYg5JBMjhF6nut3aJK8CxBTC5yCrYZNPLkRuKNXx3qAaGXHmQT9jkU:2",
+    "4wyJzSfHSMaCEFUpGCryDARosR8NSE7SjYjDsjkXEGwEgnfY5u7wgrK7ett6Kza7FGxyZb36Q64uBVqTP5ZP6wUj:2",
+    "5fS5b3DVMs9UY86gxeQnwsefyBDa1iK8DBLYsaKh3KeihsxvNPHS4UPeGYAb2piNf7KUf3pqMc3yDhpGBBztcc2Z:2",
+    "5DhTZrt1qW7aWeCv4UBu8dECX5JBj7tStv4kN32rkCg3XqVBFEyXdGeqcqM4P9CRqEGkKaxCX2Ar5tDCCPk1tat4:2"
+  ],
+  "to_fk_lamports": 103944783019,
+  "transactions": 1380,
+  "transfer_instructions": 6585
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "run_id": "ansem-convergence-20261216",
+  "snapshot_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+  "snapshot_bytes": 2876265,
+  "seeds_sha256": "a8a975ba386408872c71fee643584d130c8c319dd25de8a4c43e6ebb34938411",
+  "ansem_commit": "0fe9f55cbf742d5f7f5af027145471c628824332",
+  "pr28_commit": "2469815b52c27fe6e97e6f9d14350b8add99d87f",
+  "collection_status": "ARCHIVE_REPLAY_ONLY",
+  "source_collection_utc": null,
+  "privacy": "Public on-chain RPC responses only; no personal exports or endpoint URLs",
+  "limitations": [
+    "Source cache lacks original collection timestamps; gzip zero time is unknown, not 1970.",
+    "Source requests include successful-only GTFA pages; no inference on failure frequency or complete history."
+  ]
+}

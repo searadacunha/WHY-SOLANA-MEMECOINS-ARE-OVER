@@ -1,0 +1,61 @@
+{
+  "code_sha": "a3daf8b40c122be254b5aa5b49bd0da321b89e5b",
+  "commands": [
+    {
+      "command": [
+        "python3.12",
+        "-B",
+        "audits/ansem-signatures/verify.py"
+      ],
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-16T14:28:48.198877+00:00",
+      "started_at_utc": "2026-12-16T14:28:47.221121+00:00",
+      "stderr": "",
+      "stdout_file": "pr28-signatures.json",
+      "stdout_sha256": "7669479c56beaf9b80483887cc857883b54fcf00c8b8c01391c248ebe218dc90"
+    },
+    {
+      "command": [
+        "python3.12",
+        "-B",
+        "research_validation/bridge_audit.py",
+        "--check",
+        "--ansem-root",
+        "/path/to/pinned/ansem-network"
+      ],
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-16T14:28:48.748227+00:00",
+      "started_at_utc": "2026-12-16T14:28:48.199524+00:00",
+      "stderr": "",
+      "stdout_file": "pr28-bridges.json",
+      "stdout_sha256": "cc21dc43371e52c9edbd4b3faf976a8c30a17342160fc7b0af969a94fc978ee2"
+    },
+    {
+      "command": [
+        "python3.12",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "audits/ansem-convergence",
+        "audits/ansem-signatures",
+        "forensics_v2/tests/test_publication_guard.py",
+        "tests/test_lib_verif.py",
+        "tests/test_pumplib.py",
+        "tests/test_rpc_client.py",
+        "tests/test_frpc.py"
+      ],
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-16T14:28:53.286263+00:00",
+      "started_at_utc": "2026-12-16T14:28:48.748765+00:00",
+      "stderr": "",
+      "stdout": "........................................................................ [ 62%]\n............................................                             [100%]\n116 passed in 4.13s\n"
+    }
+  ],
+  "cryptography": "51.0.1",
+  "new_rpc_attempts": 0,
+  "pytest": "9.2.0",
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "run_id": "ansem-convergence-20261216",
+  "schema_version": 1
+}

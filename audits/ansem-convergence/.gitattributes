@@ -1,0 +1,2 @@
+# Python's csv writer emits RFC 4180 CRLF record separators.
+results/evidence_ledger.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

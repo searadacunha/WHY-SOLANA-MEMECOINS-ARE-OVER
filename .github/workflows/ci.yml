@@ -28,7 +28,7 @@ jobs:
 
       # dev-only; no measurement imports them (--deps enforces it)
       - name: Install dev tools
-        run: python -m pip install --upgrade pip mypy pytest ruff
+        run: python -m pip install --upgrade pip mypy pytest ruff cryptography==51.0.1
 
       - name: Stdlib-only (no undeclared third-party import)
         run: python code/run_all.py --deps

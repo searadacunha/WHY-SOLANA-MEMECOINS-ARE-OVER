@@ -1,0 +1,25 @@
+{
+  "code_file_sha256": "d816be4f1cea4a7ff8aff0e179b067b586eb37d68f67217f15a3b8d196dc70e1",
+  "code_sha": "a3daf8b40c122be254b5aa5b49bd0da321b89e5b",
+  "decoder_sha256": "2bb47c879676e84895545c6aab65c952fff8785320d24a855e25f675d572ae65",
+  "executed_at_utc": "2026-12-16T14:25:33.532764+00:00",
+  "history_complete": false,
+  "period_utc": [
+    "2026-06-16T00:08:39+00:00",
+    "2026-06-16T23:57:05+00:00"
+  ],
+  "run_id": "ansem-convergence-20261216",
+  "schema_version": 1,
+  "slots": [
+    426740112,
+    426956329
+  ],
+  "source_manifest": {
+    "archive_read_utc": "2026-12-16T14:13:02.129282+00:00",
+    "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+    "original_collection_utc": null,
+    "sources_embedded_in_fixture": 241
+  },
+  "status": "PARTIAL_HISTORY_EXPLORATORY",
+  "verifier_sha256": "64ba7518987d811f6641e16b8fbaadd4529a35784ca6213a48a0f84845eea801"
+}
