@@ -1,0 +1,10 @@
+{
+  "schema_version": "wsmo-groups/1",
+  "run_id": "groups-20261216T135523Z",
+  "reference_utc": "2026-12-16T13:55:23Z",
+  "available_at": "2026-12-16T14:04:25Z",
+  "main_sha": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+  "ansem_sha": "0fe9f55cbf742d5f7f5af027145471c628824332",
+  "rpc_budget": 0,
+  "windows_days": [7, 30, 90]
+}
