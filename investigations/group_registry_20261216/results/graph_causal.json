@@ -1,0 +1,29 @@
+{
+  "available_at": "2026-12-16T14:13:00Z",
+  "code_sha": "92184df42881d91481b6d4a0b45c9d60696451e0",
+  "collection": {
+    "initial_registry_available_at": "2026-12-16T14:13:00Z",
+    "network_collection": false,
+    "rpc_attempts": 0,
+    "rpc_credits": 0,
+    "timing_note": "First registry knowledge; fixed on replay; not RPC collection time"
+  },
+  "coverage": "PARTIAL_ARCHIVE_ONLY",
+  "decision_at": "2026-12-16T13:55:23Z",
+  "edges": [],
+  "nodes": [],
+  "period": {
+    "end": "2026-11-01T06:57:28Z",
+    "start": "2026-04-19T23:11:31Z"
+  },
+  "reason": "This registry became known after the reference instant",
+  "reference_utc": "2026-12-16T13:55:23Z",
+  "run_id": "groups-20261216T135523Z",
+  "schema_version": "wsmo-groups/1",
+  "slots": {
+    "max": 463999295,
+    "min": 414353510
+  },
+  "source_manifest": "manifest.json",
+  "status": "RECENT_HISTORY_INCOMPLETE"
+}
