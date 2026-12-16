@@ -172,6 +172,12 @@ must pass after each append. Its latest result is in
 [witness_final.json](audit/witness_final.json). Persistent
 automatic integrity monitoring is not claimed.
 
+[Delivery verification](audit/DELIVERY_VERIFICATION.md) records the commands,
+failures and reproduction boundary. The first reproduction attempt matched one
+fresh copy but failed its overall original-tree check during concurrent report
+writing. A clean two-copy retry is blocked by the required disk floor pending
+space or explicit authorization; two successful reproductions are not claimed.
+
 ## Deviations and data notes
 
 - The referenced separate “audit of 16 December” could not yet be located in the
