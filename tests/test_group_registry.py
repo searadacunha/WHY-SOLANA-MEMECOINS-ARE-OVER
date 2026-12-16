@@ -48,7 +48,7 @@ def test_future_discovery_never_backdates_an_edge():
 
 def test_duplicate_archives_keep_sources_but_conflicts_fail():
     tx = transaction()
-    copy_with_index = {**tx, "transactionIndex": 4}
+    copy_with_index = {**tx, "transactionIndex": 4, "meta": {**tx["meta"], "rewards": None}}
     records = G.raw_transactions([("one", {"SIG": tx}), ("two", [copy_with_index])])
     assert len(records) == 1 and records["SIG"][1] == ["one", "two"]
     tampered = copy.deepcopy(tx)
@@ -70,6 +70,22 @@ def test_failed_transaction_does_not_create_payment_or_bundle():
     assert edge["amount_raw"] == 700 and edge["source_signed"]
     assert edge["owner_merge_allowed"] is False
     assert edge["bundle_status"] == "unknown" and edge["bundle_id"] is None
+
+
+def test_missing_error_status_is_not_success():
+    tx = transaction(True)
+    del tx["meta"]["err"]
+    with pytest.raises(ValueError, match="metadata"):
+        G.raw_transactions([("bad", [tx])])
+
+
+def test_token_owner_snapshot_does_not_replace_transfer_account():
+    from dataclasses import replace
+    decoded = G.decode(transaction())
+    decoded.transfers = [replace(decoded.transfers[0], kind="spl", src_owner=G.BY4)]
+    edge, = G.transfer_edges(decoded, {G.BY4: {}}, ["raw"], "2026-12-16")
+    assert edge["source"] == A and edge["source_owner_snapshot"] == G.BY4
+    assert not edge["external_signed_sol_transfer"]
 
 
 def test_shipped_outputs_have_consistent_manifests_and_stop_points():

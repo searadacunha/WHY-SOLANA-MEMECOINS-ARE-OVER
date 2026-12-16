@@ -72,7 +72,7 @@ def raw_transactions(archives):
     for source, data in archives:
         pairs = data.items() if isinstance(data, dict) else [(None, tx) for tx in data]
         for key, tx in pairs:
-            if not isinstance(tx, dict) or not isinstance(tx.get("meta"), dict):
+            if not isinstance(tx, dict) or not isinstance(tx.get("meta"), dict) or "err" not in tx["meta"]:
                 raise ValueError("missing transaction or metadata: " + source)
             signature = tx["transaction"]["signatures"][0]
             if key is not None and key != signature:
@@ -81,6 +81,9 @@ def raw_transactions(archives):
                 raise ValueError("missing event time or slot")
             # transactionIndex is RPC metadata, not part of the signed message.
             body = {k: v for k, v in tx.items() if k != "transactionIndex"}
+            body["meta"] = dict(tx["meta"])
+            if body["meta"].get("rewards") in (None, []):
+                body["meta"]["rewards"] = []
             if signature in transactions:
                 if transactions[signature][0] != body:
                     raise ValueError("conflicting copies of " + signature)
@@ -95,13 +98,16 @@ def transfer_edges(decoded, registry, sources, available_at):
     if not decoded.ok:
         return result
     for transfer in decoded.transfers:
-        src, dst = transfer.src_owner or transfer.src, transfer.dst_owner or transfer.dst
-        if not src or not dst or not transfer.amount or not ({src, dst} & registry.keys()):
+        src, dst = transfer.src, transfer.dst
+        mentions = {src, dst, transfer.src_owner, transfer.dst_owner}
+        if not src or not dst or not transfer.amount or not (mentions & registry.keys()):
             continue
         direct = (transfer.kind == "sol_transfer" and "." not in transfer.path
                   and src in decoded.signers and not decoded.venues)
         result.append({
             "source": src, "target": dst, "kind": transfer.kind,
+            "source_owner_snapshot": transfer.src_owner, "target_owner_snapshot": transfer.dst_owner,
+            "owner_mapping": "snapshot only; instruction-time ownership not established",
             "amount_raw": transfer.amount, "mint": transfer.mint,
             "event_start_utc": iso(decoded.block_time), "event_end_utc": iso(decoded.block_time),
             "slot": decoded.slot, "signature": decoded.signature, "instruction_path": transfer.path,
@@ -118,6 +124,9 @@ def activity_row(entity, transactions, launches, reference, days):
     rows = window_rows([r for r in transactions if key in r["involved"]], "utc", reference, days)
     created = window_rows([r for r in launches if r["creator"] == key], "utc", reference, days)
     times = sorted([r["utc"] for r in rows] + [r["utc"] for r in created])
+    balances = sorted([r for r in rows if key in r.get("native_post_balances", {})],
+                      key=lambda r: (r["utc"], r["slot"]))
+    latest = balances[-1] if balances else None
     return {
         "address": key, "group_id": entity["group_id"], "days": days,
         "window_start": iso(int((utc(reference) - timedelta(days=days)).timestamp())),
@@ -131,6 +140,9 @@ def activity_row(entity, transactions, launches, reference, days):
         "coverage": "selected records; no continuous interval certified",
         "wallet_creation": None, "last_buy": None, "last_sale": None,
         "current_balance": None, "receipts_total": None, "exits_total": None, "bridges": None,
+        "last_observed_native_balance_lamports": latest["native_post_balances"][key] if latest else None,
+        "balance_snapshot_utc": latest["utc"] if latest else None,
+        "balance_snapshot_signature": latest["signature"] if latest else None,
         "available_at": entity["available_at"],
     }
 
@@ -141,7 +153,7 @@ def build(config):
     def read(revision, path):
         blob = git("show", revision + ":" + path)
         manifest.append({"path": path, "revision": revision, "sha256": digest(blob), "bytes": len(blob),
-                         "read_utc": config["available_at"], "original_collection_utc": None,
+                         "registry_available_at": config["available_at"], "original_collection_utc": None,
                          "collection_note": "See source RUN_MANIFEST; exact per-record collection time unavailable"})
         return blob
 
@@ -196,6 +208,8 @@ def build(config):
                              "source": "forensics_v2/service_attributions.json", "available_at": available,
                              "valid_from": None, "valid_to": None, "validity": "historical attribution",
                              "stop_owner_propagation": True, "common_control": "NOT_ESTABLISHED"}
+        registry[key]["stop_owner_propagation"] = True
+        registry[key]["additional_service_source"] = row
     fleet_detail = {r["wallet"]: r for r in detail["wallets"]}
     for key in fleet["group"]:
         address(key)
@@ -235,10 +249,13 @@ def build(config):
         d = decode(tx)
         if not d.conserved:
             raise ValueError("lamport conservation failed: " + signature)
-        involved = sorted(set(d.keys) & registry.keys())
+        involved = sorted((set(d.keys) | set(d.owners)) & registry.keys())
         tx_rows.append({"signature": signature, "utc": iso(d.block_time), "slot": d.slot,
                         "ok": d.ok, "involved": involved, "signers": d.signers, "venues": d.venues,
                         "sources": sources, "available_at": available,
+                        "involvement_definition": "account key or pre/post token-owner mention; not necessarily an action",
+                        "native_post_balances": {k: tx["meta"]["postBalances"][i]
+                                                 for i, k in enumerate(d.keys) if k in registry},
                         "bundle_status": "unknown", "bundle_id": None})
         raw_edges.extend(transfer_edges(d, registry, sources, available))
     edges = []
@@ -293,7 +310,9 @@ def build(config):
                              "max": max(tx[0]["slot"] for tx in unique.values())},
                    "coverage": "PARTIAL_ARCHIVE_ONLY", "status": "RECENT_HISTORY_INCOMPLETE",
                    "collection": {"rpc_attempts": 0, "rpc_credits": 0, "network_collection": False,
-                                  "archive_read_utc": available}, "source_manifest": "manifest.json"})
+                                  "initial_registry_available_at": available,
+                                  "timing_note": "First registry knowledge, fixed on reproduction; not RPC collection time"},
+                   "source_manifest": "manifest.json"})
     aliases = [{"alias": name, "chain": None, "address": None, "status": "UNRESOLVED",
                 "minimum_clarification": "full address and chain, mint or primary-source link"}
                for name in ["Ethena", "Ensemble"]]
