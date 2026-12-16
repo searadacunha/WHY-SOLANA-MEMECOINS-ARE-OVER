@@ -6,6 +6,7 @@ empty histories. Live collection requires the separate budget migration in COLLE
 from __future__ import annotations
 
 import argparse
+import base64
 from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -163,15 +164,25 @@ class Collector:
 
     @contextmanager
     def writer(self):
+        if getattr(self, "_owns_writer", False):
+            yield
+            return
         with open(self.root / "collector.lock", "a") as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 raise RuntimeError("another collector owns the writer lock") from None
-            yield
+            self._owns_writer = True
+            try:
+                yield
+            finally:
+                self._owns_writer = False
+
+    def validate(self, body):
+        validate_request(body)
 
     def _enqueue(self, body, consumer, root_id=None, parent=None):
-        validate_request(body)
+        self.validate(body)
         if not isinstance(consumer, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", consumer):
             raise ValueError("invalid consumer name")
         digest = sha(encoded([body, root_id]))
@@ -185,7 +196,7 @@ class Collector:
         with self.db:
             return self._enqueue(body, consumer)
 
-    def _source(self, body):
+    def _source(self, body, job=None):
         name = cache_key(body["method"], body["params"]) + ".json.gz"
         for directory in self.caches:
             path = directory / name
@@ -250,7 +261,7 @@ class Collector:
 
     def process(self, job):
         body = json.loads(job["body"])
-        raw, result, source = self._source(body)
+        raw, result, source = self._source(body, job)
         txs, rows, next_body = self._read_page(job, body, result)
         now = utc()
         observations = []
@@ -258,8 +269,10 @@ class Collector:
             identity = rpc._transaction_row(tx)
             # transactionIndex belongs to the provider's page, not the transaction body.
             body_sha = sha(encoded({k: v for k, v in tx.items() if k != "transactionIndex"}))
-            record = {**identity, "body_sha256": body_sha, "first_seen_at": now, "available_at": now,
-                      "observation_mode": "historical_cache", "commitment_requested": body["params"][1]["commitment"],
+            available = source.get("collected_at") or now
+            record = {**identity, "body_sha256": body_sha, "first_seen_at": now, "available_at": available,
+                      "observation_mode": "network" if source.get("collected_at") else "historical_cache",
+                      "commitment_requested": body["params"][1]["commitment"],
                       "finalization_independently_verified": False}
             try:
                 record["normalized"] = normalize(tx)
@@ -287,9 +300,13 @@ class Collector:
             self.db.executemany("INSERT OR IGNORE INTO provenance VALUES(?,?,?)",
                                 [(job["id"], sig, digest) for sig, digest, _ in observations])
             self.db.execute("INSERT OR REPLACE INTO sources VALUES(?,?)", (job["id"], encoded(source).decode()))
+            self.after_page(job, rows)
             next_id = self._enqueue(next_body, "pagination", job["root_id"], job["id"]) if next_body else None
             self.db.execute("UPDATE requests SET status='DONE',error=NULL,updated_at=?,page=?,next_id=? WHERE id=?",
                             (now, encoded({"rows": rows, "cursor": cursor}).decode(), next_id, job["id"]))
+
+    def after_page(self, job, rows):
+        pass
 
     def heartbeat(self, status, run_id):
         data = encoded({"schema_version": SCHEMA_VERSION, "run_id": run_id, "utc": utc(), "status": status,
@@ -298,7 +315,7 @@ class Collector:
         tmp.write_bytes(data)
         os.replace(tmp, self.root / "heartbeat.json")
 
-    def snapshot(self, run_id, code):
+    def snapshot(self, run_id, code, extra_files=None, extra_manifest=None):
         # shortcut: metadata is materialized; stream it before increasing the bounded state quota.
         rows = [dict(r) for r in self.db.execute("SELECT * FROM requests ORDER BY id")]
         observations = [json.loads(r[0]) for r in self.db.execute("SELECT record FROM observations ORDER BY signature,body_sha")]
@@ -313,6 +330,7 @@ class Collector:
                  for name, values in (("observations.jsonl.gz", observations), ("requests.jsonl.gz", rows),
                                       ("sources.jsonl.gz", sources), ("provenance.jsonl.gz", provenance),
                                       ("consumers.jsonl.gz", consumers))}
+        files.update(extra_files or {})
         self.capacity(sum(map(len, files.values())) + 65536)
         snapshots = self.root / "snapshots"
         snapshots.mkdir(exist_ok=True)
@@ -339,6 +357,11 @@ class Collector:
                     "reproduction": "python -m forensics_v2.collector --config <same private config> "
                                     "run --max-jobs 25 --max-seconds 30; verify <snapshot>",
                     "files": {name: sha(data) for name, data in files.items()}}
+        manifest.update(extra_manifest or {})
+        if manifest["mode"] == "NETWORK":
+            manifest["coverage"]["basis"] = "bounded_network_and_cached_requests; see per-source collection times"
+            if conflicts:
+                manifest["status"] = "PARTIAL"
         (temp / "manifest.json").write_bytes(encoded(manifest) + b"\n")
         for file in temp.iterdir():
             with file.open("rb") as stream:
@@ -363,7 +386,7 @@ class Collector:
                 for _ in range(max_jobs):
                     if time.monotonic() - start >= max_seconds:
                         break
-                    job = self.db.execute("SELECT * FROM requests WHERE status IN ('QUEUED','WAITING_CACHE') "
+                    job = self.db.execute("SELECT * FROM requests WHERE status IN ('QUEUED','WAITING_CACHE','WAITING_NETWORK') "
                                           "AND next_at<=? ORDER BY rowid LIMIT 1",
                                           (time.time(),)).fetchone()
                     if job is None:
@@ -373,7 +396,7 @@ class Collector:
                     try:
                         self.process(job)
                     except (CacheMiss, ValueError, KeyError, TypeError, rpc.RpcError, EOFError, OSError) as exc:
-                        status = "WAITING_CACHE" if isinstance(exc, CacheMiss) else "ERROR"
+                        status = getattr(exc, "retry_status", "WAITING_CACHE") if isinstance(exc, CacheMiss) else "ERROR"
                         code_name = type(exc).__name__ + ": " + rpc.redact(str(exc))[:300]
                         next_at = time.time() + min(3600, 60 * 2 ** min(job["attempts"], 6))
                         with self.db:
@@ -392,11 +415,20 @@ class Collector:
 
 def code_identity():
     root = Path(__file__).resolve().parent.parent
+    deployment = root / "DEPLOYMENT.json"
+    if deployment.exists():
+        identity = json.loads(deployment.read_bytes())
+        for name, digest in identity["code_files"].items():
+            if Path(name).is_absolute() or ".." in Path(name).parts or sha((root / name).read_bytes()) != digest:
+                raise ValueError("deployed code differs from its manifest")
+        return identity
     commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     dirty = bool(subprocess.check_output(["git", "-C", str(root), "status", "--porcelain",
                                          "--untracked-files=normal"], text=True))
     files = {str(p.relative_to(root)): sha(p.read_bytes())
-             for p in (Path(__file__), root / "forensics_v2/rpc.py", root / "forensics_v2/decode.py")}
+             for p in (Path(__file__), root / "forensics_v2/rpc.py", root / "forensics_v2/decode.py",
+                       root / "forensics_v2/live.py", root / "forensics_v2/collector_service.py",
+                       root / "forensics_v2/sar_bridge.py")}
     return {"code_sha": commit, "code_dirty": dirty, "code_files": files}
 
 
@@ -411,6 +443,21 @@ def verify_snapshot(path, state_root):
             relative = Path(source["raw_object"])
             if relative.is_absolute() or ".." in relative.parts or sha((state_root / relative).read_bytes()) != source["sha256"]:
                 raise ValueError("raw source hash mismatch")
+    if "attempts.jsonl.gz" in manifest["files"]:
+        with gzip.open(path / "attempts.jsonl.gz", "rt") as stream:
+            for line in stream:
+                attempt = json.loads(line)
+                if attempt["raw_object"] is None:
+                    continue
+                relative = Path(attempt["raw_object"])
+                if relative.is_absolute() or ".." in relative.parts:
+                    raise ValueError("invalid attempt raw path")
+                raw = (state_root / relative).read_bytes()
+                if sha(raw) != attempt["raw_sha256"]:
+                    raise ValueError("attempt raw hash mismatch")
+                wrapper = json.loads(gzip.decompress(raw))
+                if sha(base64.b64decode(wrapper["wire_base64"], validate=True)) != wrapper["wire_sha256"]:
+                    raise ValueError("wire response hash mismatch")
     return manifest
 
 
@@ -428,14 +475,20 @@ def main(argv=None):
     verify = commands.add_parser("verify")
     verify.add_argument("snapshot", type=Path)
     args = parser.parse_args(argv)
-    collector = Collector(json.loads(args.config.read_bytes()))
+    config = json.loads(args.config.read_bytes())
+    if config.get("network_enabled"):
+        from .live import LiveCollector
+        collector = LiveCollector(config)
+    else:
+        collector = Collector(config)
     try:
         if args.command == "enqueue":
             print(collector.enqueue(json.loads(args.request.read_bytes()), args.consumer))
         elif args.command == "run":
             snapshot = collector.run(args.max_jobs, args.max_seconds, code_identity())
             manifest = verify_snapshot(snapshot, collector.root)
-            print(json.dumps({"snapshot": str(snapshot), "status": manifest["status"], "network_attempts": 0}))
+            print(json.dumps({"snapshot": str(snapshot), "status": manifest["status"],
+                              "network_attempts": manifest["network_attempts"]}))
             if manifest["status"] == "PARTIAL":
                 raise SystemExit(2)
         elif args.command == "verify":
@@ -443,7 +496,8 @@ def main(argv=None):
         else:
             rows = collector.db.execute("SELECT status,count(*) AS n FROM requests GROUP BY status")
             heartbeat = collector.root / "heartbeat.json"
-            print(json.dumps({"mode": "CACHE_ONLY", "requests": [dict(r) for r in rows],
+            print(json.dumps({"mode": "NETWORK" if config.get("network_enabled") else "CACHE_ONLY",
+                              "requests": [dict(r) for r in rows],
                               "heartbeat": json.loads(heartbeat.read_text()) if heartbeat.exists() else None}, indent=2))
     finally:
         collector.close()

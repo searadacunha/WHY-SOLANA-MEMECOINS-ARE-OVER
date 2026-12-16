@@ -165,3 +165,7 @@ low disk, quota exhaustion, snapshot tampering and concurrent reservations. The
 two private-ledger publication tests cannot run when their historical private
 inputs are absent; a skip is not a pass. Exact cycle measurements and executed
 checks belong in the dated validation report and private run manifest.
+
+## Extension réseau du 16 décembre 2026
+
+Le protocole réseau 2 et le raccordement SAR sont décrits dans [COLLECTOR_NETWORK.md](COLLECTOR_NETWORK.md). Le cycle cache historique ci-dessus reste distinct de la validation réseau.
