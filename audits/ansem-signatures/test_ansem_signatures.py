@@ -206,3 +206,19 @@ def test_cohort_screen_keeps_unknown_overlap_and_loaded_keys():
     assert out["overlap"][key] == {"role": "unclassified", "references": 1, "rpc_successes": 0, "signatures": 0}
     assert out["by_role"]["recipients"]["keys"] == 15
     assert out["without_best_mint_sol"] == "-23.903292565"
+
+
+def test_multi_hop_screen_keeps_partial_paths_and_overlapping_roles():
+    root = Path(__file__).resolve().parents[2] / "forensics_v2/reports/fleet_structure"
+    hub = json.loads((root / "hub_float.json").read_bytes())["hub"]
+    tx = unsigned(0)
+    tx["meta"]["loadedAddresses"] = {"readonly": [hub]}
+    screen = audit.cohort_screen({"one": tx})
+    assert screen["unclassified_overlap"] == [hub]
+    assert screen["by_role"]["creator_first_funders"]["overlap"] == [hub]
+    assert screen["by_role"]["second_hop_destinations"]["overlap"] == [hub]
+    assert screen["overlap"][hub]["references"] == 1
+    assert screen["path_screen"] == {
+        "sweeps": 30, "swept_lamports": 92_124_121_577, "first_sweep_utc": "2024-12-13 08:56:02",
+        "paths_incomplete": 2, "distinct_path_keys": 8, "hub_is_second_hop": True,
+        "creators_first_funded_by_hub": 2, "creators_also_first_funders": 2}

@@ -205,15 +205,41 @@ def cohort_screen(seen):
     group = read("group15_detail.json", "4415822b1d464c1add7649cf396beaf54b940dfe0c99f3eba4ac6b843526bf7d")
     rec = read("reconciliation.json", "7515b814fb132a266d02c3562deaede8ffa8b2b550f165e905f96c94179f95db")
     fleet = read("fleet_deployers.json", "3b4b3dbf1da3a23fc7ac399c41b3eaa62a6cf668667867bb54e9198cb61b743a")
+    paths = read("../fleet_structure/hypotheses.json",
+                 "9f72f5cf3779f5f05ff7195cd2e5c9c2bbfbfa5af0f651f679d80f59184e9e14")
+    hub = read("../fleet_structure/hub_float.json",
+               "5936986ed1e959b8e6990700f672dba74ffb457f1c056c7582c2da9f8faaeedf")
+    (sample,) = (g for g in paths["groups"] if g["group"] == "published_fleet")
+    # Keep path topology separate from fund tracing. The snapshots overlap.
+    seeds = {row["wallet"] for row in sample["paths"]}
+    first = {k for row in sample["paths"] for k, _, _ in row["out_top"]}
+    second = set()
+    for path in sample["paths"]:
+        require(set(path["second_hop"]) <= {v[0] for v in path["out_top"]}, "missing first hop")
+        second.update(k for links in path["second_hop"].values() for k, _, _ in links)
+    creators = {r["creator"] for r in fleet["tokens"]}
+    require(len(creators) == len(fleet["tokens"]), "duplicate creator in the archived group")
+    funders = Counter(r["creator_first_funder"] for r in fleet["tokens"] if r["creator_first_funder"])
+    recipients = {r["wallet"] for r in rec["wallets"]}
+    sweeps = group["sweeps"]
+    swept = sum(r["lamports"] for r in sweeps)
+    require(swept == group["summary"]["swept_to_common_sol"] * 10**9
+            and len({(r["sig"], r["instruction"]) for r in sweeps}) == len(sweeps)
+            and all(r["wallet"] in recipients for r in sweeps), "sweep mismatch")
     credits = {(c["wallet"], c["sig"], c["slot"], c["lamports"]) for c in group["credits"]}
     require(credits == {(r["wallet"], r["credit_signature"], r["slot"], r["lamports"]) for r in rec["wallets"]}
             and len(credits) == len(group["credits"]) == len(rec["wallets"]), "credit mismatch")
     pnl = [r["realised"] for r in group["tokens"]]
     require(sum(pnl) * 10**9 == sum(w["realised_lamports"] for w in group["wallets"]), "PnL mismatch")
     groups = {
-        "recipients": {r["wallet"] for r in rec["wallets"]},
+        "recipients": recipients,
         "funding_signers": {k for r in rec["wallets"] for k in r["signers"]},
-        "creators": {r["creator"] for r in fleet["tokens"]},
+        "creators": creators,
+        "creator_first_funders": set(funders),
+        "path_seeds": seeds,
+        "top_destinations": first,
+        "second_hop_destinations": second,
+        "hub_sample_peers": {k for side in ("top_sources", "top_destinations") for k, _ in hub[side]},
         "mints": {r["mint"] for r in group["tokens"]},
         "other_inflows": set(group["other_inflows_sol"]),
         "other_outflows": set(group["other_outflows_sol"]),
@@ -234,6 +260,13 @@ def cohort_screen(seen):
     hits = set().union(*groups.values()).intersection(present)
     return {
         "total_credited_lamports": sum(c[3] for c in credits),
+        "path_screen": {"sweeps": len(sweeps), "swept_lamports": swept,
+                        "first_sweep_utc": min(r["utc"] for r in sweeps),
+                        "distinct_path_keys": len(seeds | first | second),
+                        "paths_incomplete": sum(not r["complete"] for r in sample["paths"]),
+                        "hub_is_second_hop": hub["hub"] in second,
+                        "creators_first_funded_by_hub": funders[hub["hub"]],
+                        "creators_also_first_funders": len(creators & set(funders))},
         "reported_realised_sol": str(sum(pnl)),
         "without_best_mint_sol": str(sum(pnl) - max(pnl)),
         "by_role": {role: {"keys": len(keys), "overlap": sorted(keys & hits)} for role, keys in groups.items()},
