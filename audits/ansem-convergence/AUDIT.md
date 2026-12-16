@@ -70,3 +70,23 @@ the evidence and report. This check and the repository secret scan are separate
 from evidence validation; neither authenticates RPC finality or human identity.
 No remaining review finding justifies a common-controller attribution. Missing
 history, mint-extension state, finality and collector budget remain open.
+
+## CI integration review
+
+Initial remote CI at `cfafa0f` rejected the audit's location under `code/` because
+that directory is reserved for legacy stdlib-only measurements. At `97201f2`,
+the replay moved to `audits/ansem-convergence/replay.py`; only its root-depth
+calculation changed. The test import and two CI workflows were updated. The
+dependency checker itself and all original modules remain unchanged.
+
+Both independent claims reviewers rechecked the exact relocation diff and
+`results/integration_verification.json`, and maintained PASS on all ten criteria.
+They independently confirmed that undoing the root-depth change restores the
+original replay hash, and that both new fresh runs produce exactly the six
+original artifact hashes. The 116 tests again passed with zero skipped; the
+dependency check and repository-wide Ruff also passed locally.
+
+Current report SHA-256, independently checked by both reviewers:
+`ab4491027611059941b662b0f60292c991e7055be0c2aa3291583ac76e4d7c20`.
+Only the license/runtime wording, command and relocation note changed in the
+report. No figure, denominator, selection rule, bound or verdict changed.
