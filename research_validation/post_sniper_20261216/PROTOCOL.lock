@@ -35,7 +35,14 @@
   "../../post_detection_edge/derived/dataset_test.sealed.jsonl.gz": "639ab5a74bbfdb7fa64c506eaff2daf9c1e757ee184a1189f72162c6e4eb68b2",
   "../../post_detection_edge/derived/final_test_summary.json": "01f54939b759739efd15713a4d37b0739d4ffbeeb486d794f3794f82dde8f636",
   "../../post_detection_edge/tables/LOCK.json": "c957a0f04cfa3a595365d304c29baa2963460b668cdd2435292a7b8f84a707a8",
-  "controles/REPORT.md": "274a064034524ef331ed18db69808d83a0c21ca732deba1a136db389b277a4ea"
+  "controles/REPORT.md": "274a064034524ef331ed18db69808d83a0c21ca732deba1a136db389b277a4ea",
+  "code/paper_followup_v2.py": "2b11ad29a2c1b65e0e78675a2bc35f9ec77491f2a8be7b04803e9ea2054cba70",
+  "code/verify_witness.py": "ab1a5bdbbbde5e80d196a6f9eb9fef5c0f237773c483cb3a65723314f088d25a",
+  "test_followup_v2.py": "af85c8f555e49eec36b73e4007b3400acb7d271d2815745b106ee590de233db6",
+  "test_witness.py": "2ec4a46fdfb34c82b55937c2bde9fa50ad24f9ee1a247f5c3e2910a455b317b1",
+  "../../amendements/001-2026-12-16-followup-window.md": "ef89cc81c793c964a297519b8df35c980750c3daa88f552f626ca16de3549988",
+  "../../amendements/002-2026-12-16-external-witness.md": "936235b55a30e3dda813af412afa45dc7dd83dd58848147c880265ce3ce491a2",
+  "controles/ADDITIONS.md": "e5d2e91d07ba0b77895f8e5b84aa0bcee37347dd579dd979d9e76eebe1ec1723"
  },
  "controles_positifs": "controles/REPORT.md",
  "sans_controles_raison": null,
@@ -46,6 +53,26 @@
   "tag": null
  },
  "immuable": false,
- "ajouts": [],
- "regle": "These files no longer change. Any change of method = a NEW file in amendements/ (resultats_vus: oui|non). Only Benjamin unfreezes."
+ "ajouts": [
+  {
+   "t_utc": "2026-12-16 14:29:03",
+   "fichiers": [
+    "../../amendements/001-2026-12-16-followup-window.md",
+    "../../amendements/002-2026-12-16-external-witness.md",
+    "code/paper_followup_v2.py",
+    "code/verify_witness.py",
+    "controles/ADDITIONS.md",
+    "test_followup_v2.py",
+    "test_witness.py"
+   ],
+   "raison": "Mechanical sale-window correction and strict external-witness verification; frozen originals preserved; no research-method change",
+   "controles": "controles/ADDITIONS.md",
+   "sans_controles_raison": null,
+   "lock_sha_avant": "2a298e444a6e77e9689c2aaf97353a183178967dd910faf156290733240f0bf3"
+  }
+ ],
+ "regle": "These files no longer change. Any change of method = a NEW file in amendements/ (resultats_vus: oui|non). Only Benjamin unfreezes.",
+ "_historique_sha": [
+  "2a298e444a6e77e9689c2aaf97353a183178967dd910faf156290733240f0bf3"
+ ]
 }
