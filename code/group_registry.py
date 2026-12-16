@@ -70,6 +70,8 @@ def raw_transactions(archives):
     """Deduplicate archives but reject inconsistent transaction identity or content."""
     transactions = {}
     for source, data in archives:
+        if not isinstance(data, (dict, list)) or not data:
+            raise ValueError("empty or invalid required archive: " + source)
         pairs = data.items() if isinstance(data, dict) else [(None, tx) for tx in data]
         for key, tx in pairs:
             if not isinstance(tx, dict) or not isinstance(tx.get("meta"), dict) or "err" not in tx["meta"]:
@@ -79,6 +81,14 @@ def raw_transactions(archives):
                 raise ValueError("signature key disagrees with transaction")
             if tx.get("blockTime") is None or not isinstance(tx.get("slot"), int):
                 raise ValueError("missing event time or slot")
+            message = tx["transaction"]["message"]
+            if "numRequiredSignatures" not in message.get("header", {}):
+                raise ValueError("missing signer header")
+            instructions = message["instructions"] + [ix for group in tx["meta"].get("innerInstructions") or []
+                                                       for ix in group["instructions"]]
+            if any(not isinstance(ix.get("data"), str) or not isinstance(ix.get("accounts"), list)
+                   or not isinstance(ix.get("programIdIndex"), int) for ix in instructions):
+                raise ValueError("missing raw instruction fields")
             # transactionIndex is RPC metadata, not part of the signed message.
             body = {k: v for k, v in tx.items() if k != "transactionIndex"}
             body["meta"] = dict(tx["meta"])
@@ -127,6 +137,10 @@ def activity_row(entity, transactions, launches, reference, days):
     balances = sorted([r for r in rows if key in r.get("native_post_balances", {})],
                       key=lambda r: (r["utc"], r["slot"]))
     latest = balances[-1] if balances else None
+    ambiguous_balance = latest is not None and sum(r["slot"] == latest["slot"] for r in balances) > 1
+    if ambiguous_balance:
+        # shortcut: no within-slot order, require a verified transaction index before choosing a balance.
+        latest = None
     return {
         "address": key, "group_id": entity["group_id"], "days": days,
         "window_start": iso(int((utc(reference) - timedelta(days=days)).timestamp())),
@@ -143,6 +157,7 @@ def activity_row(entity, transactions, launches, reference, days):
         "last_observed_native_balance_lamports": latest["native_post_balances"][key] if latest else None,
         "balance_snapshot_utc": latest["utc"] if latest else None,
         "balance_snapshot_signature": latest["signature"] if latest else None,
+        "balance_snapshot_status": "AMBIGUOUS_WITHIN_SLOT" if ambiguous_balance else "SAMPLED" if latest else "UNKNOWN",
         "available_at": entity["available_at"],
     }
 
@@ -180,11 +195,14 @@ def build(config):
         ansem(path)
     fleet = json.loads(main("forensics_v2/reports/nine_wallets/group15.json"))
     detail = json.loads(main("forensics_v2/reports/nine_wallets/group15_detail.json"))
+    fleet_fixture = json.loads(main("forensics_v2/tests/fixtures/h2w6_public_txs.json"))
     main("forensics_v2/reports/fleet_structure/network_links.json")
     main("forensics_v2/reports/fleet_structure/README.md")
     services = json.loads(main("forensics_v2/service_attributions.json"))["entries"]
     for path in ["LICENSE", "LICENSE-CONTENT.md", "forensics_v2/decode.py", "forensics_v2/PROJECT_STATE.md"]:
         main(path)
+    for path in ["LICENSE", "LICENSE-CONTENT.md"]:
+        read(config["ansem_sha"], path)
     registry = {}
     for i, row in enumerate(wallets, 2):
         key = address(row["address"])
@@ -244,6 +262,16 @@ def build(config):
                  "evidence/raw/lead5_by4_txs.json.gz"]:
         archives.append((source(path), json.loads(gzip.decompress(ansem(path)))))
     unique = raw_transactions(archives)
+    source_counts = []
+    seen_signatures = set()
+    for path, data in archives:
+        rows = list(data.values()) if isinstance(data, dict) else data
+        sigs = {t["transaction"]["signatures"][0] for t in rows}
+        source_counts.append({"path": path, "records_read": len(rows), "empty": 0, "invalid": 0,
+                              "duplicates_within_source": len(rows) - len(sigs),
+                              "duplicates_from_earlier_sources": len(sigs & seen_signatures),
+                              "new_distinct_records": len(sigs - seen_signatures), "rpc": "NOT_APPLICABLE"})
+        seen_signatures.update(sigs)
     tx_rows, raw_edges = [], []
     for signature, (tx, sources) in sorted(unique.items()):
         d = decode(tx)
@@ -253,7 +281,10 @@ def build(config):
         tx_rows.append({"signature": signature, "utc": iso(d.block_time), "slot": d.slot,
                         "ok": d.ok, "involved": involved, "signers": d.signers, "venues": d.venues,
                         "sources": sources, "available_at": available,
-                        "involvement_definition": "account key or pre/post token-owner mention; not necessarily an action",
+                        "involvement_definition": "account key or token-owner snapshot; not necessarily an action",
+                        "inner_instructions_available": tx["meta"].get("innerInstructions") is not None,
+                        "lamport_residuals": d.residual, "token_residuals": d.token_residual,
+                        "movement_coverage": "PARTIAL_INSTRUCTION_DECODER; residuals are not counterparty flows",
                         "native_post_balances": {k: tx["meta"]["postBalances"][i]
                                                  for i, k in enumerate(d.keys) if k in registry},
                         "bundle_status": "unknown", "bundle_id": None})
@@ -267,6 +298,17 @@ def build(config):
                       "source_row": source("evidence/graph.json", "edges/" + str(i)),
                       "reported_summary": edge, "evidence": "IMPORTED_SUMMARY_NOT_REVERIFIED",
                       "owner_merge_allowed": False, "bundle_status": "unknown", "bundle_id": None})
+    for kind in ("credits", "sweeps"):
+        for i, row in enumerate(detail[kind]):
+            edges.append({"source": fleet_fixture["g2y"] if kind == "credits" else row["wallet"],
+                          "target": row["wallet"] if kind == "credits" else fleet_fixture["common_wallet"],
+                          "kind": "sol_transfer", "amount_raw": row["lamports"], "signature": row["sig"],
+                          "event_start_utc": iso(row["utc"]), "event_end_utc": iso(row["utc"]),
+                          "source_row": "forensics_v2/reports/nine_wallets/group15_detail.json#" + kind + "/" + str(i),
+                          "endpoint_source": "forensics_v2/tests/fixtures/h2w6_public_txs.json",
+                          "instruction_path": row["instruction"], "available_at": available,
+                          "evidence": "IMPORTED_FLEET_TRANSFER_NOT_REVERIFIED", "owner_merge_allowed": False,
+                          "bundle_status": "unknown", "bundle_id": None})
     edges.extend(raw_edges)
     activity = [activity_row(entity, tx_rows, launches, config["reference_utc"], days)
                 for entity in registry.values() for days in config["windows_days"]]
@@ -275,6 +317,7 @@ def build(config):
         members = [r["address"] for r in registry.values() if r["group_id"] == group]
         historical = [r for r in launches if r["creator"] in members]
         groups.append({"group_id": group, "version": config["run_id"], "members": members,
+                       "group_kind": "source-defined observation set, not an operator label",
                        "available_at": available, "membership_rule": "explicit source rows; no transitive closure",
                        "common_control": "NOT_ESTABLISHED", "successors_confirmed": [],
                        "reported_launches": len(historical),
@@ -311,7 +354,7 @@ def build(config):
                    "coverage": "PARTIAL_ARCHIVE_ONLY", "status": "RECENT_HISTORY_INCOMPLETE",
                    "collection": {"rpc_attempts": 0, "rpc_credits": 0, "network_collection": False,
                                   "initial_registry_available_at": available,
-                                  "timing_note": "First registry knowledge, fixed on reproduction; not RPC collection time"},
+                                  "timing_note": "First registry knowledge; fixed on replay; not RPC collection time"},
                    "source_manifest": "manifest.json"})
     aliases = [{"alias": name, "chain": None, "address": None, "status": "UNRESOLVED",
                 "minimum_clarification": "full address and chain, mint or primary-source link"}
@@ -320,7 +363,8 @@ def build(config):
                     "role": "token mint, not a person or operator", "status": "SOURCE_RESOLVED",
                     "source": source("REPORT.md")})
     nodes = {n["id"]: n for n in original_graph["nodes"]}
-    nodes.update({k: {"id": k, "group_id": r["group_id"], "role": r["role"]} for k, r in registry.items()})
+    nodes.update({k: {"id": k, "group_id": r["group_id"], "role": r["role"],
+                     "stop_owner_propagation": r["stop_owner_propagation"]} for k, r in registry.items()})
     for edge in edges:
         for key in (edge["source"], edge["target"]):
             nodes.setdefault(key, {"id": key, "role": "unclassified endpoint; never an owner label"})
@@ -332,8 +376,12 @@ def build(config):
     manifest += [{"path": p, "sha256": digest((ROOT / p).read_bytes()), "revision": common["code_sha"],
                   "bytes": (ROOT / p).stat().st_size} for p in
                  ["code/group_registry.py", "forensics_v2/decode.py", STUDY + "/config.json", STUDY + "/PLAN.md"]]
+    for item in manifest:
+        if item.get("revision") == common["code_sha"]:
+            if digest(git("show", common["code_sha"] + ":" + item["path"])) != item["sha256"]:
+                raise ValueError("uncommitted code/configuration: " + item["path"])
     return {
-        "manifest.json": {**common, "configuration": config, "sources": manifest,
+        "manifest.json": {**common, "configuration": config, "sources": manifest, "archive_counts": source_counts,
                           "raw_unique_transactions": len(unique), "raw_failed_transactions": sum(not r["ok"]
                                                                                                  for r in tx_rows),
                           "reproduce": "python code/group_registry.py --out NEW_EMPTY_DIRECTORY"},

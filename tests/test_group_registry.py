@@ -58,7 +58,7 @@ def test_duplicate_archives_keep_sources_but_conflicts_fail():
 
 
 @pytest.mark.parametrize("data", [{"WRONG": transaction()}, {"SIG": None},
-                                  [{**transaction(), "blockTime": None}], [{**transaction(), "meta": None}]])
+                                  [{**transaction(), "blockTime": None}], [{**transaction(), "meta": None}], [], {}])
 def test_malformed_records_are_not_silently_dropped(data):
     with pytest.raises(ValueError):
         G.raw_transactions([("bad", data)])
@@ -86,6 +86,13 @@ def test_token_owner_snapshot_does_not_replace_transfer_account():
     edge, = G.transfer_edges(decoded, {G.BY4: {}}, ["raw"], "2026-12-16")
     assert edge["source"] == A and edge["source_owner_snapshot"] == G.BY4
     assert not edge["external_signed_sol_transfer"]
+
+
+def test_missing_instruction_data_is_rejected():
+    tx = transaction()
+    del tx["transaction"]["message"]["instructions"][0]["data"]
+    with pytest.raises(ValueError, match="instruction"):
+        G.raw_transactions([("bad", [tx])])
 
 
 def test_shipped_outputs_have_consistent_manifests_and_stop_points():
