@@ -310,6 +310,21 @@ def build(config):
                           "evidence": "IMPORTED_FLEET_TRANSFER_NOT_REVERIFIED", "owner_merge_allowed": False,
                           "bundle_status": "unknown", "bundle_id": None})
     edges.extend(raw_edges)
+    service_crossings = []
+    for key, entity in registry.items():
+        if not entity["stop_owner_propagation"]:
+            continue
+        neighbors = set()
+        evidence_edges = []
+        for i, edge in enumerate(edges):
+            other = edge["target"] if edge["source"] == key else edge["source"] if edge["target"] == key else None
+            if other in registry and registry[other]["group_id"] != "infrastructure":
+                neighbors.add(registry[other]["group_id"])
+                evidence_edges.append(i)
+        if len(neighbors) > 1:
+            service_crossings.append({"address": key, "observation_sets_touched": sorted(neighbors),
+                                      "edge_indices": evidence_edges, "owner_link": "PROHIBITED",
+                                      "available_at": available})
     activity = [activity_row(entity, tx_rows, launches, config["reference_utc"], days)
                 for entity in registry.values() for days in config["windows_days"]]
     groups = []
@@ -387,6 +402,13 @@ def build(config):
                           "reproduce": "python code/group_registry.py --out NEW_EMPTY_DIRECTORY"},
         "registry.json": {**common, "aliases": aliases, "entities": list(registry.values()), "groups": groups},
         "watchlist.json": {**common, "wallets": watch, "successor_candidates": successors},
+        "clustering_limits.json": {**common, "service_crossings": service_crossings,
+                                   "denominator_service_addresses": sum(r["stop_owner_propagation"]
+                                                                        for r in registry.values()),
+                                   "false_merge_rate": None, "matched_recent_controls": None,
+                                   "reason": "No independent owner truth or period/size/activity matched recent sample",
+                                   "merges_performed": [], "splits_performed": [],
+                                   "ownership_probabilities": None},
         "graph_retrospective.json": {**common, "nodes": list(nodes.values()), "edges": edges,
                                      "scope": "all imported graph edges and all registry-touching raw transfers"},
         "graph_causal.json": {**common, "decision_at": config["reference_utc"], "nodes": [],
@@ -394,6 +416,17 @@ def build(config):
                               "reason": "This registry became known after the reference instant"},
         "activity.json": {**common, "wallet_windows": activity, "transactions": tx_rows,
                           "reported_launches": launches},
+        "handoff.json": {**common,
+                         "session_4": {"paths": "graph_retrospective.json", "registry": "registry.json",
+                                       "candidates": "watchlist.json#successor_candidates",
+                                       "rule": "Amounts on successive edges do not identify fungible proceeds"},
+                         "session_5": {"graph_at_reference": "graph_causal.json", "features": [
+                             {"name": name, "available_at": available, "status": status}
+                             for name, status in [("explicit_source_group_membership", "OBSERVATION_SET_NOT_OWNER"),
+                                                  ("infrastructure_stop_flag", "HISTORICAL_ROLE"),
+                                                  ("sampled_7_30_90_day_counts", "INCOMPLETE_HISTORY"),
+                                                  ("successor_common_control", "NOT_ESTABLISHED")]],
+                                       "rule": "Require available_at <= decision; no retroactive labels"}},
         "collector_request.json": {**common, "submission_status": "NOT_SUBMITTED_NO_VERIFIED_SHARED_QUEUE",
                                    "addresses": [r["address"] for r in watch], "windows_days": config["windows_days"],
                                    "priority": ["complete recent histories", "non-service outflows",
