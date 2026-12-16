@@ -1,0 +1,123 @@
+{
+  "code_sha": "a3daf8b40c122be254b5aa5b49bd0da321b89e5b",
+  "coverage": {
+    "history_complete": false,
+    "new_collect_utc": null,
+    "original_collection_utc": null
+  },
+  "global_budget_remaining": null,
+  "global_collector_verified": false,
+  "new_attempts_authorized": 0,
+  "new_rpc_attempts": 0,
+  "new_rpc_credits": 0,
+  "observed_period_utc": [
+    "2026-06-16T00:08:39+00:00",
+    "2026-06-16T23:57:05+00:00"
+  ],
+  "observed_slots": [
+    426740112,
+    426956329
+  ],
+  "prepared_at_utc": "2026-12-16T14:28:24.106268+00:00",
+  "queue": null,
+  "requests": [
+    {
+      "addresses": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+        "FkCcgvCoR6p6BRucCnU1t1DXP97Y3rJeMYBiU1o31nuv"
+      ],
+      "assets": "SOL, WSOL, all SPL and Token-2022",
+      "direction": "both",
+      "information_gain": "Narrow the 0..147876822828 lamport marginal return bound.",
+      "need": "Close intervening-history gaps around sales and return; exact balances, fees and block order. Stops require explicit incomplete status.",
+      "priority": 1,
+      "requested_period_utc": [
+        "2026-06-16T00:00:00Z",
+        "2026-06-17T00:00:00Z"
+      ]
+    },
+    {
+      "addresses": [
+        "49SecDmFPyFKphUKckC8oWDxKQWp5NN4QD8Wg6CT6Gy3"
+      ],
+      "direction": "both",
+      "information_gain": "Separate common provider/custodian from an economic beneficiary.",
+      "need": "Classify shared recipient of two signed 1 SOL payments; resolve onward destinations and dated service role, then extend gaps as budget permits.",
+      "priority": 2,
+      "requested_period_utc": [
+        "2026-06-25T00:00:00Z",
+        "2026-07-16T00:00:00Z"
+      ]
+    },
+    {
+      "addresses": [
+        "2j1B1TYMc5X2qp4igXoQtJwGurj8JFb29BWZRDcBPzpT",
+        "FkCcgvCoR6p6BRucCnU1t1DXP97Y3rJeMYBiU1o31nuv",
+        "F5XqYtdUWUT7bbuuKEjckDs8Hwk7j7mhdwGe3YKn5Xf7",
+        "AQd3h5tkbdhTiWv7WmiCbm8uwjYi8vTBbMzEtAGtf1T5"
+      ],
+      "direction": "both",
+      "historical_boundary": "Fk first funding reported 2025-01-09 17:14:10 UTC; partial family slices in pinned REPORT.md Limits.",
+      "need": "First verify funding receipt and coverage manifests; extend only missing slices, then map exits across assets. Stop customer tracing at ChangeNOW.",
+      "priority": 3,
+      "requested_period_utc": null
+    },
+    {
+      "addresses": [
+        "8wvqvPt1DDdjdghpMpp7ueQFUL5Js5zux4pPeRFXWteB"
+      ],
+      "need": "Fee-vault economic source, actual caller authority, beneficiaries and dated operator/service evidence; no caller=beneficiary assumption.",
+      "priority": 4,
+      "requested_period_utc": [
+        "2026-06-28T00:00:00Z",
+        "2026-06-30T00:00:00Z"
+      ]
+    },
+    {
+      "mint": "278DWFskyaXcFy73rgtd4z1ao5PhLCQXKCWvSUqRGmsg",
+      "need": "Historical mint extensions and token account delegate state at execution, not just current state.",
+      "priority": 5,
+      "requested_slots": [
+        429720592,
+        429720592
+      ],
+      "transaction": "kSURJqBpNNCYUb6r3EWzLRP4hBDkL4NCUk6zE1xJHuYn9MVEiVk7LJ3rqA7iJ1qyDQtW6xwi7VH1VQFRfSvMqCz"
+    },
+    {
+      "destination_chain": "base",
+      "destination_transaction": "0x5739527ab24651c8db2e909da9e576b9d85910ded64df844e042b1909b6fc063",
+      "need": "Missing raw source receipt; exact message, amounts, fees, success and beneficiary. Any new bridge candidate requires paired receipts, never time/amount alone.",
+      "order_id": "0xd7d6f9b4b6645aa063fb5578abda7eeb1b696c2ae93bac7d6e5dfc4b54b678b3",
+      "priority": 6,
+      "source_chain": "solana",
+      "source_transaction": "5isRg9GHDtXjqLnMPNtYJHAvKN3PM8eaqT1fy3mLYno7ppDV6P3X6Dcjk3VQL4JJWrfDuwJySSdYuyWCUBNtbkL9"
+    },
+    {
+      "aliases": [
+        "Ethena",
+        "Ensemble"
+      ],
+      "need": "Resolve separately by exact address and primary claim; no fuzzy alias inference.",
+      "priority": 7,
+      "status": "AWAITING_ADDRESS_OR_USER_CLARIFICATION"
+    }
+  ],
+  "rules": [
+    "Only the single global collector may process this request.",
+    "Charge every attempt against the existing shared budget, including retries and old workers.",
+    "Backoff on rate limits; checkpoint cursor, oldest/newest boundary and incomplete reasons.",
+    "No success-only history filter; retain failed bodies and pagination proof.",
+    "Preserve exact address case, finality, account roles, block order and integer quantities.",
+    "Use cached snapshots before any new request; enforce global disk floor.",
+    "No private customer attribution across an exchange or custodial ledger."
+  ],
+  "run_id": "ansem-convergence-20261216",
+  "schema_version": 1,
+  "source_manifest": {
+    "archive_read_utc": "2026-12-16T14:13:02.129282+00:00",
+    "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+    "original_collection_utc": null,
+    "sources_embedded_in_fixture": 241
+  },
+  "status": "PREPARED_NOT_SUBMITTED"
+}

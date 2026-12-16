@@ -1,0 +1,224 @@
+{
+  "captures": {
+    "creation_slot_txs": {
+      "rows": 114,
+      "rpc_failed": 109,
+      "signatures": 115,
+      "v0": 114
+    },
+    "key_txs": {
+      "legacy": 12,
+      "rows": 31,
+      "rpc_failed": 1,
+      "signatures": 34,
+      "v0": 19
+    },
+    "lead5_by4_txs": {
+      "legacy": 1975,
+      "rows": 2000,
+      "rpc_failed": 0,
+      "signatures": 3936,
+      "v0": 25
+    }
+  },
+  "creation_rpc": {
+    "block_size_reported": 1551,
+    "indexed_messages": [
+      {
+        "rpc_index": 279,
+        "signers": [
+          "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+          "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump"
+        ],
+        "txid": "4LteGjWEqA5RZ3EAgQMsw2pgNNnWs7ceKFebkkDSaah6uyYT91Vp8NQLNaRe2rytnSaDHCjoaMeiBnN1SgWQYc2u"
+      },
+      {
+        "rpc_index": 1383,
+        "signers": [
+          "9ryBR3SnxgGPhWsKvsfxuNHUCTt6tSpLe8wrKCShXLaq"
+        ],
+        "txid": "UGfH7ngiC1bq14Lwdw9Jp5PVCeDBksBJcenAPpoQCSZJhhmmxNF7YRFBjjL9NNzW4GbabZi7GG4RbFzga4bybjz"
+      },
+      {
+        "rpc_index": 1384,
+        "signers": [
+          "9ryBR3SnxgGPhWsKvsfxuNHUCTt6tSpLe8wrKCShXLaq"
+        ],
+        "txid": "Q8uA1zn27PzG7zhe53VPm5qkE7duD4MLdPpj5s8Ugf8FMNksqUDN5aAPTuZSV6MRmC4C57UxypxF6zaHzt1QT8K"
+      }
+    ],
+    "indexed_rows": 114,
+    "matching_indexes_in_key_file": [
+      279,
+      1383,
+      1384
+    ],
+    "mint_rows": 18,
+    "mint_successes": 5,
+    "slot": 426930467
+  },
+  "creator_signed_with_mint_and_recipient_static": [
+    {
+      "rpc_slot": 426930558,
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "txid": "5SGKQKgDfKYRv8XerDKWWEycXpz44JCdThmm4Rx6FzuaJujoGRhyYWf1dCVdakkHZPSeKTy3R9KgAR9TNfmEB3Db"
+    },
+    {
+      "rpc_slot": 426931247,
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "txid": "4QpDtDxTgr7vA7AvvKfVZoMZcK3cYDdcs61yvESWuodkcxQKyEfMAz48JNYgd3C1wD9thUMroiMjJstcGuYfxdAP"
+    },
+    {
+      "rpc_slot": 428199519,
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "txid": "SYRD8132rLvgbCiX74YRcYxeoG8oj1go55dGwnT7E16G7XMZ4Y3t53QsihSAcAiyCnaAiMoLs56UT5Z671yGvfR"
+    }
+  ],
+  "duplicate_rows": [
+    {
+      "different_fields": [
+        "meta.rewards",
+        "transactionIndex"
+      ],
+      "txid": "4LteGjWEqA5RZ3EAgQMsw2pgNNnWs7ceKFebkkDSaah6uyYT91Vp8NQLNaRe2rytnSaDHCjoaMeiBnN1SgWQYc2u"
+    },
+    {
+      "different_fields": [
+        "meta.rewards",
+        "transactionIndex"
+      ],
+      "txid": "UGfH7ngiC1bq14Lwdw9Jp5PVCeDBksBJcenAPpoQCSZJhhmmxNF7YRFBjjL9NNzW4GbabZi7GG4RbFzga4bybjz"
+    },
+    {
+      "different_fields": [
+        "meta.rewards",
+        "transactionIndex"
+      ],
+      "txid": "Q8uA1zn27PzG7zhe53VPm5qkE7duD4MLdPpj5s8Ugf8FMNksqUDN5aAPTuZSV6MRmC4C57UxypxF6zaHzt1QT8K"
+    }
+  ],
+  "fee_messages": [
+    {
+      "discriminator": "bd0d8863bba4ed23",
+      "rpc_failed": true,
+      "rpc_slot": 426930469,
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "txid": "3UCYaGue2RyAj3W58uRKnvpcySKBEuBfYtbBHzzCZrgsQvVa5ouUVVoPrP4quTjMfdAKx15odY3Sc8aDB5PcmUZg"
+    },
+    {
+      "discriminator": "6ffb31064e4e6a12",
+      "rpc_failed": false,
+      "rpc_slot": 426930784,
+      "signers": [
+        "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+      ],
+      "txid": "4ac9uBpNZZfraa5h2UPALPe5yPJKyrTnCpsabKDrS94e9691V5kH2dEWXoUFTx94mHD3GmRtTwwQtA9SsPdeaytV"
+    }
+  ],
+  "first_recipient_signature_in_sample_rpc_slot": 428281794,
+  "funding_cohort_2024": {
+    "by_role": {
+      "creator_first_funders": {
+        "keys": 8,
+        "overlap": []
+      },
+      "creators": {
+        "keys": 9,
+        "overlap": []
+      },
+      "funding_signers": {
+        "keys": 3,
+        "overlap": []
+      },
+      "hub_sample_peers": {
+        "keys": 10,
+        "overlap": []
+      },
+      "mints": {
+        "keys": 9,
+        "overlap": []
+      },
+      "other_inflows": {
+        "keys": 7,
+        "overlap": []
+      },
+      "other_outflows": {
+        "keys": 12,
+        "overlap": [
+          "CebN5WGQ4jvEPvsVU4EoHEpgzq1VV7AbicfhtW4xC9iM",
+          "NEXTbLoCkB51HpLBLojQfpyVAMorm3zzKg7w9NFdqid"
+        ]
+      },
+      "path_seeds": {
+        "keys": 2,
+        "overlap": []
+      },
+      "recipients": {
+        "keys": 15,
+        "overlap": []
+      },
+      "second_hop_destinations": {
+        "keys": 4,
+        "overlap": []
+      },
+      "top_destinations": {
+        "keys": 4,
+        "overlap": []
+      }
+    },
+    "overlap": {
+      "CebN5WGQ4jvEPvsVU4EoHEpgzq1VV7AbicfhtW4xC9iM": {
+        "references": 14,
+        "role": "Pump fee recipient",
+        "rpc_successes": 2,
+        "signatures": 0
+      },
+      "NEXTbLoCkB51HpLBLojQfpyVAMorm3zzKg7w9NFdqid": {
+        "references": 4,
+        "role": "NextBlock tip recipient",
+        "rpc_successes": 0,
+        "signatures": 0
+      }
+    },
+    "path_screen": {
+      "creators_also_first_funders": 2,
+      "creators_first_funded_by_hub": 2,
+      "distinct_path_keys": 8,
+      "first_sweep_utc": "2024-12-13 08:56:02",
+      "hub_is_second_hop": true,
+      "paths_incomplete": 2,
+      "sweeps": 30,
+      "swept_lamports": 92124121577
+    },
+    "reported_realised_sol": "49.814925742",
+    "total_credited_lamports": 44652234000,
+    "unclassified_overlap": [],
+    "without_best_mint_sol": "-23.903292565"
+  },
+  "gift": {
+    "base_units": 650000000000000,
+    "decimals": 6,
+    "destination_token_account": "2U9XFtekYTstzMYXmuyDCNdFxRYB91dMtSKxtUB5rVct",
+    "recipient": "GV6UUmNxz2RpKxmNAPadYKb7uQpszwqQAu3qLJxVdC52",
+    "rpc_index": 92,
+    "rpc_slot": 426930558,
+    "signers": [
+      "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe"
+    ]
+  },
+  "recipient_creator_cosigned": 0,
+  "recipient_signed": 5,
+  "source_commit": "0fe9f55cbf742d5f7f5af027145471c628824332",
+  "unique_messages": 2142,
+  "unique_signers": 139,
+  "unique_transactions": 2142,
+  "unique_verified_signatures": 4081
+}

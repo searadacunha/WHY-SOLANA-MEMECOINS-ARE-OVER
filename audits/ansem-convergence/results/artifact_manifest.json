@@ -1,0 +1,71 @@
+{
+  "code_inputs": {
+    "audits/ansem-convergence/PLAN.md": {
+      "git_blob": "561d9b84e5bd19899e3c1b950eb87be06e75f679",
+      "sha256": "a6bb90ebdefe0cd109d47bc83784e49b864687e5a721fb294e0f631f412e415c"
+    },
+    "audits/ansem-convergence/inputs.json": {
+      "git_blob": "94d43e1d18390aa21c4e5ed052f5faa404352c3a",
+      "sha256": "18014842718662ecd30daf543a229ed2f49941b5857c3ec000c881ffea6dd6de"
+    },
+    "audits/ansem-convergence/seeds.json": {
+      "git_blob": "fe309bad7e53cb3cb1e0d32f1f2ff5e542766864",
+      "sha256": "a8a975ba386408872c71fee643584d130c8c319dd25de8a4c43e6ebb34938411"
+    },
+    "audits/ansem-convergence/transactions.json.gz": {
+      "git_blob": "ba9529d300206f144e52f61ec450f37f1565a87e",
+      "sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e"
+    },
+    "audits/ansem-signatures/verify.py": {
+      "git_blob": "7b37a184572884eb467de788a77d76c2dc757879",
+      "sha256": "64ba7518987d811f6641e16b8fbaadd4529a35784ca6213a48a0f84845eea801"
+    },
+    "code/ansem_convergence.py": {
+      "git_blob": "6e0f008e46ced07f98ef5ac87c8a01c67781d084",
+      "sha256": "d816be4f1cea4a7ff8aff0e179b067b586eb37d68f67217f15a3b8d196dc70e1"
+    },
+    "forensics_v2/decode.py": {
+      "git_blob": "4756a5d93904340f2ef44890d61741a8a8660d71",
+      "sha256": "2bb47c879676e84895545c6aab65c952fff8785320d24a855e25f675d572ae65"
+    }
+  },
+  "code_sha": "a3daf8b40c122be254b5aa5b49bd0da321b89e5b",
+  "configuration": {
+    "bounds": "marginal, partial-history lower zero, upper min(eligible gross receipts,payment)",
+    "exact_integer_amounts": true,
+    "independent_finality_check": false,
+    "network_rpc_attempts": 0,
+    "original_collection_time_known": false,
+    "seed_membership": "posthoc ten documented burst senders plus deployer and claimed recipient",
+    "selection_day_utc": "2026-06-16",
+    "snapshot_selection": "all raw cached transactions mentioning a seed in the day; no imposed transaction cap"
+  },
+  "deterministic_outputs": {
+    "evidence_ledger.csv": "475b97e803d19aa3b0f755472fcc30013f185bd6836a5f30566dc252dc56fcee",
+    "graph.json": "3f6d3d27792edab5c5fff085c7fab72f8e14a6dca1482fe689b80b7f357de6ae",
+    "historical_cases.json": "6442b476670e51164b06a2c5bc5f5e2ade3d72a864c12dfbbd1080b0ec543415",
+    "ledger.csv": "791462b74ef1986afa2065db27b7b761ed27a8e2c8c04aa0cf2c459de2d3e862",
+    "ledger.jsonl": "d535383ad0ca3a5a52866ba8586f5ccfb7d70f8476c305a8c51c3c3ec93a7cd3",
+    "pr28-bridges.json": "cc21dc43371e52c9edbd4b3faf976a8c30a17342160fc7b0af969a94fc978ee2",
+    "pr28-signatures.json": "7669479c56beaf9b80483887cc857883b54fcf00c8b8c01391c248ebe218dc90",
+    "summary.json": "f8fbdb42c16cd62ef7e53265fa7deba07a205987556d86f2b5d9a11d79d36a44"
+  },
+  "period_utc": [
+    "2026-06-16T00:08:39+00:00",
+    "2026-06-16T23:57:05+00:00"
+  ],
+  "reproduction_command": "python3.12 -B code/ansem_convergence.py replay --fixture audits/ansem-convergence/transactions.json.gz --out /tmp/ansem-replay-new",
+  "run_id": "ansem-convergence-20261216",
+  "schema_version": 1,
+  "slots": [
+    426740112,
+    426956329
+  ],
+  "source_manifest": {
+    "archive_read_utc": "2026-12-16T14:13:02.129282+00:00",
+    "fixture_sha256": "d59a2cdf666bf8fa543efe9635f96f886373335818dd8ace1c44fe16c45d171e",
+    "original_collection_utc": null,
+    "sources_embedded_in_fixture": 241
+  },
+  "status": "PARTIAL_HISTORY_EXPLORATORY"
+}

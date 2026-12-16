@@ -1,0 +1,54 @@
+{
+  "code_sha": "a3daf8b40c122be254b5aa5b49bd0da321b89e5b",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "code/ansem_convergence.py",
+    "replay",
+    "--fixture",
+    "audits/ansem-convergence/transactions.json.gz",
+    "--out",
+    "out"
+  ],
+  "execution_json_excluded": "execution time differs; code SHA and module hashes are separately checked",
+  "original_input_hashes_unchanged": true,
+  "run_id": "ansem-convergence-20261216",
+  "runs": [
+    {
+      "code_sha": "a3daf8b40c122be254b5aa5b49bd0da321b89e5b",
+      "exit_code": 0,
+      "fresh_git_archive": true,
+      "home_isolated": true,
+      "network": false,
+      "pass": 1,
+      "sha256": {
+        "evidence_ledger.csv": "475b97e803d19aa3b0f755472fcc30013f185bd6836a5f30566dc252dc56fcee",
+        "graph.json": "3f6d3d27792edab5c5fff085c7fab72f8e14a6dca1482fe689b80b7f357de6ae",
+        "historical_cases.json": "6442b476670e51164b06a2c5bc5f5e2ade3d72a864c12dfbbd1080b0ec543415",
+        "ledger.csv": "791462b74ef1986afa2065db27b7b761ed27a8e2c8c04aa0cf2c459de2d3e862",
+        "ledger.jsonl": "d535383ad0ca3a5a52866ba8586f5ccfb7d70f8476c305a8c51c3c3ec93a7cd3",
+        "summary.json": "f8fbdb42c16cd62ef7e53265fa7deba07a205987556d86f2b5d9a11d79d36a44"
+      },
+      "stdout": "{\"transactions\": 1380, \"rpc_failed\": 0, \"transfer_instructions\": 6585, \"burst_lamports\": 79233316361, \"to_fk_lamports\": 103944783019}"
+    },
+    {
+      "code_sha": "a3daf8b40c122be254b5aa5b49bd0da321b89e5b",
+      "exit_code": 0,
+      "fresh_git_archive": true,
+      "home_isolated": true,
+      "network": false,
+      "pass": 2,
+      "sha256": {
+        "evidence_ledger.csv": "475b97e803d19aa3b0f755472fcc30013f185bd6836a5f30566dc252dc56fcee",
+        "graph.json": "3f6d3d27792edab5c5fff085c7fab72f8e14a6dca1482fe689b80b7f357de6ae",
+        "historical_cases.json": "6442b476670e51164b06a2c5bc5f5e2ade3d72a864c12dfbbd1080b0ec543415",
+        "ledger.csv": "791462b74ef1986afa2065db27b7b761ed27a8e2c8c04aa0cf2c459de2d3e862",
+        "ledger.jsonl": "d535383ad0ca3a5a52866ba8586f5ccfb7d70f8476c305a8c51c3c3ec93a7cd3",
+        "summary.json": "f8fbdb42c16cd62ef7e53265fa7deba07a205987556d86f2b5d9a11d79d36a44"
+      },
+      "stdout": "{\"transactions\": 1380, \"rpc_failed\": 0, \"transfer_instructions\": 6585, \"burst_lamports\": 79233316361, \"to_fk_lamports\": 103944783019}"
+    }
+  ],
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-16T14:26:17.810021+00:00"
+}
