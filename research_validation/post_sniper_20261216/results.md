@@ -147,6 +147,10 @@ is therefore **4,475,013**, including those upper bounds. This is not an exact
 count of distinct or independent tests. All are exploratory; no
 historical significance claim is made. The official threshold is obtained from
 `registre.py compter`, not from a nominal 16-test denominator.
+The total retains the two local regression replays conservatively charged above.
+[Automated CI replays of immutable expected references](audit/CI_REPLAYS.md)
+are separately tracked reproduction checks, excluded from this research count;
+they add no independent economic evidence or new variants.
 
 A future separately registered independent family of 16 tests, useful mean +5%,
 SD 1.0 and one-sided precision of five percentage points requires approximately

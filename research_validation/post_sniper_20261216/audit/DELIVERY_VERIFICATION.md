@@ -56,3 +56,13 @@ matching/inference pipeline or persistent service was demonstrated. The separate
 audit named by the task could not be located. These are open limits, not skipped
 tests counted as successes. Collection cost for this session: zero RPC attempts,
 zero RPC credits, no additional paid service.
+
+## Remote CI follow-up
+
+The first four generic CI jobs passed their regression and type-check stages
+then failed lint; their final publication stage was skipped. The exact frozen
+registry-file exception was added to `ruff.toml`, matching the documented local
+check. The whole-repository CI Ruff command passed locally after that change.
+See `CI_REPLAYS.md` for exact runs, job identifiers, source hashes and the
+distinction between fixed automated reproductions and analytical experiments.
+The latest remote outcome is recorded on PR #31; no future success is assumed.
