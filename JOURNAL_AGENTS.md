@@ -27,3 +27,10 @@
 - Sources : PR `https://github.com/searadacunha/WHY-SOLANA-MEMECOINS-ARE-OVER/pull/31`, `research_validation/post_sniper_20261216/audit/CI_REPLAYS.md`, `ruff.toml`, `audit/DELIVERY_VERIFICATION.md`.
 - Limites : VÉRIFIÉ 16/12. Reproduction complète encore bloquée disque ; dernier contrôle : 17,87 Go libres, 0,92 Go déjà réservés, besoin4Go et plancher13,50Go. Aucune dérogation autorisée ou utilisée. INCONNU à cette entrée : issue des prochains jobs CI sur la correction.
 - Suite : pousser cette correction, vérifier les nouveaux jobs. Aucune activation prospective ou fusion n'est prévue dans cette livraison.
+
+## 2026-12-16 15:02 UTC | Codex (GPT-6) | CORRECTION comptabilité CI et borne de livraison
+- Actions : VÉRIFIÉ 16/12. Retrait de l'exclusion CI proposée dans la note précédente, après objection d'un audit indépendant. Inscription officielle d'une borne de16jobs analytiques CI à1491671comparaisons chacun :8observés,4réservés au commit comptable final,4réservés à un éventuel dernier cycle. Les emplacements inutilisés ne sont pas déclarés exécutés. Aucun fichier gelé ni résultat économique changé.
+- Résultats : VÉRIFIÉ 16/12. Registre6lignes et témoin externe strict conformes ; borne totale28341749,0pnonrésolus ; gel39fichiers intact. Les7contrôles GitHub du HEAD90beeea ont tous passé. La borne couvrira au plus16jobs, relances comprises ; le point de clôture devra vérifier le nombre réellement exécuté.
+- Sources : `research_validation/post_sniper_20261216/audit/CI_ACCOUNTING.md` (empreinte inscrite dans registre ligne6), `audit/CI_REPLAYS.md`, `audit/registry_final.log`, `audit/witness_final.json`, PR #31.
+- Limites : VÉRIFIÉ 16/12. Ce total est une borne comptable comprenant une réserve, pas28341749tests accomplis ou indépendants. La reproduction complète locale reste bloquée disque. Aucun résultat économique indépendant supplémentaire.
+- Suite : un dernier commit/push documentaire, vérifier les4nouveauxjobs et rapporter leur statut ainsi que le nombreconsommé dans la description dePR, sans nouveaucommit autoréférentiel. Toute invocation au-delà de16 ou modification analytique exige un nouveau comptage.

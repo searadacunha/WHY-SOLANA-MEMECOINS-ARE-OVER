@@ -26,21 +26,21 @@ repair of the upstream utility's optional-witness behavior.
 
 ## Registry classification
 
-Automatic replays are reproduction checks outside the statistical ledger only
-when they use the same immutable analytic inputs, code, parameters, seeds and
-pre-existing expected references. The Python matrix checks compatibility; no
-economic variant is selected from its output. CI alone is not sufficient for
-this classification. Any analytic change, new expected reference, additional
-diagnostic or exploration of a divergence belongs in the statistical ledger.
-Failures remain recorded; expectations must not be changed to hide a divergence.
+The first version proposed excluding immutable-reference CI replays as
+reproduction. Independent claims review rejected that exception under this
+study's stricter frozen counting convention. The exception is withdrawn.
+`CI_ACCOUNTING.md` registers all analytical CI invocations within a conservative
+16-job envelope, explicitly distinguishing observed jobs and unused slots.
+The two local pytest replays already charged are retained without subtraction.
 
 The fixed `test_frozen_panel_replay` calls the same PR #27 replay and asserts
 previously published numerical results. These automatic executions add no new
-economic evidence or independent observations. They are tracked by GitHub run,
-job and commit identifiers, not by an additional ledger append on every push.
-The two local pytest replays already conservatively charged are retained without
-retroactive subtraction. Thus 4,475,013 is the conservative research-ledger total,
-not a count of all repeated automated verification invocations.
+economic evidence or independent observations, but they still consume the
+registered comparison envelope. Every retry executing analysis consumes a slot.
+More than 16 jobs, changed analytical code or changed expected references require
+new accounting. Failures remain recorded; expectations must not be changed to
+hide a divergence. The new conservative total is 28,341,749, including unused
+reserved slots, not a count of already performed or independent tests.
 
 SHA-256 identities, unchanged from the tested head:
 

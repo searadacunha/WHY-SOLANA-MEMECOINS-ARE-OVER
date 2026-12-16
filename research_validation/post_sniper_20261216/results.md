@@ -142,15 +142,20 @@ invocations**, including three deterministic searches, 16,710 legacy validation
 calls and repeated displays. Claims review found two additional real-data
 regression replays in the test suite, initially omitted from the ledger. The
 [additive accounting record](audit/REGRESSION_REPLAYS.md) conservatively charges
-each the full analysis count as an upper bound. The [official ledger total](audit/registry_final.log)
-is therefore **4,475,013**, including those upper bounds. This is not an exact
-count of distinct or independent tests. All are exploratory; no
+each the full analysis count as an upper bound. This first subtotal is 4,475,013.
+[CI accounting](audit/CI_ACCOUNTING.md) also charges a bounded family of up to
+16 repeated CI jobs, including unused slots for final delivery verification,
+at the same per-job upper bound. The [official ledger total](audit/registry_final.log)
+is therefore **28,341,749**. This includes unconsumed verification slots and is
+not a count of tests already performed, distinct tests or independent tests.
+All analytical results are exploratory; no
 historical significance claim is made. The official threshold is obtained from
 `registre.py compter`, not from a nominal 16-test denominator.
 The total retains the two local regression replays conservatively charged above.
-[Automated CI replays of immutable expected references](audit/CI_REPLAYS.md)
-are separately tracked reproduction checks, excluded from this research count;
-they add no independent economic evidence or new variants.
+CI repetitions add no independent economic evidence, but are still charged.
+The attempted CI exclusion was rejected on review and removed. Actual jobs
+must be checked against the 16-job envelope before delivery; excess executions
+or analytical changes require additional accounting.
 
 A future separately registered independent family of 16 tests, useful mean +5%,
 SD 1.0 and one-sided precision of five percentage points requires approximately

@@ -12,8 +12,8 @@ observed checks, including failures; it is not part of the frozen analysis.
 | Shared Ruff: `ruff check research_validation/post_sniper_20261216 --per-file-ignores '**/registre.py:BLE001'` | PASS. The exception is limited to the unchanged imported registry utility. |
 | `git diff --check` | PASS before delivery commit. |
 | Official `gel.py verifier` | 39 frozen files intact, one addition, ledger under known freezes. |
-| `python3 -B code/verify_witness.py`, from the study directory | PASS, exact external witness and five ledger rows. No repair or rewriting performed. |
-| Official `registre.py compter` | 4,475,013 conservative real-data comparisons; zero unresolved p. See `registry_final.log`. |
+| `python3 -B code/verify_witness.py`, from the study directory | PASS, exact external witness and six ledger rows after CI accounting. No repair or rewriting performed. |
+| Official `registre.py compter` | Initially 4,475,013; the additive CI envelope brings the conservative budget to 28,341,749, including unused slots. See `registry_final.log` and `CI_ACCOUNTING.md`. |
 | `python3 forensics_v2/publication_guard.py --branch main --commit HEAD` at `f0bba074119318af92f227f48a705f771f06839c` | PASS, all 37 protected README files unchanged. |
 | `python3 code/check_no_secrets.py --require-clean` at `f0bba074119318af92f227f48a705f771f06839c` | Exit 0, `VERDICT: PUBLISHABLE`. Full local log: `/tmp/post-sniper-secrets-final.log`; no private scanner input is published. |
 | Two independent claims audits | PASS on all ten criteria after the recorded corrections; see `FINAL_REVIEW.md`. |
@@ -65,4 +65,8 @@ registry-file exception was added to `ruff.toml`, matching the documented local
 check. The whole-repository CI Ruff command passed locally after that change.
 See `CI_REPLAYS.md` for exact runs, job identifiers, source hashes and the
 distinction between fixed automated reproductions and analytical experiments.
-The latest remote outcome is recorded on PR #31; no future success is assumed.
+The initial proposed exclusion of CI replays was rejected on review and removed;
+`CI_ACCOUNTING.md` now charges a conservative 16-job envelope. At head
+`90beeea1af391439fc3bb02b4cfcdeb8d7b81353`, all seven GitHub checks passed.
+The latest remote outcome and final consumed-slot count are recorded on PR #31;
+no future success is assumed.
