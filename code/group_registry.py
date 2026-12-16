@@ -129,6 +129,11 @@ def transfer_edges(decoded, registry, sources, available_at):
     return result
 
 
+def transaction_mentions(tx, decoded):
+    snapshots = (tx["meta"].get("preTokenBalances") or []) + (tx["meta"].get("postTokenBalances") or [])
+    return set(decoded.keys) | {row["owner"] for row in snapshots if row.get("owner")}
+
+
 def activity_row(entity, transactions, launches, reference, days):
     key = entity["address"]
     rows = window_rows([r for r in transactions if key in r["involved"]], "utc", reference, days)
@@ -277,7 +282,7 @@ def build(config):
         d = decode(tx)
         if not d.conserved:
             raise ValueError("lamport conservation failed: " + signature)
-        involved = sorted((set(d.keys) | set(d.owners)) & registry.keys())
+        involved = sorted(transaction_mentions(tx, d) & registry.keys())
         tx_rows.append({"signature": signature, "utc": iso(d.block_time), "slot": d.slot,
                         "ok": d.ok, "involved": involved, "signers": d.signers, "venues": d.venues,
                         "sources": sources, "available_at": available,
@@ -410,7 +415,8 @@ def build(config):
                                    "merges_performed": [], "splits_performed": [],
                                    "ownership_probabilities": None},
         "graph_retrospective.json": {**common, "nodes": list(nodes.values()), "edges": edges,
-                                     "scope": "all imported graph edges and all registry-touching raw transfers"},
+                                     "scope": "imported graph; decoded transfers selected by accounts/owner snapshots",
+                                     "owner_level_completeness": "UNKNOWN: ownership can change within a transaction"},
         "graph_causal.json": {**common, "decision_at": config["reference_utc"], "nodes": [],
                               "edges": causal_edges(edges, config["reference_utc"]),
                               "reason": "This registry became known after the reference instant"},

@@ -95,8 +95,17 @@ def test_missing_instruction_data_is_rejected():
         G.raw_transactions([("bad", [tx])])
 
 
+def test_zero_net_and_pre_owner_mentions_are_not_lost():
+    tx = transaction()
+    tx["meta"]["preTokenBalances"] = [{"owner": G.BY4}]
+    tx["meta"]["postTokenBalances"] = [{"owner": G.MINT}]
+    decoded = G.decode(transaction())
+    assert G.BY4 not in decoded.keys and G.BY4 not in decoded.owners
+    assert G.transaction_mentions(tx, decoded) == set(decoded.keys) | {G.BY4, G.MINT}
+
+
 def test_shipped_outputs_have_consistent_manifests_and_stop_points():
-    out = G.ROOT / G.STUDY / "out"
+    out = G.ROOT / G.STUDY / "out_v2"
     if not out.exists():
         pytest.skip("generated replay not present; run after evidence generation")
     hashes = json.loads((out / "SHA256SUMS.json").read_text())
