@@ -1,0 +1,50 @@
+{
+  "run_id": "post-sniper-20261216T135959Z",
+  "schema_version": "wsmo-post-sniper-handoff/1",
+  "code_sha": "00bd578b967661a3367a556302de4ca33625dac3",
+  "delivery_sha": "d43b6f015a52b9b65e4eaf343702c9040b01fba9",
+  "period": {
+    "train": [
+      "2026-08-21T17:35:43.637358+00:00",
+      "2026-08-29T18:04:24.809582+00:00"
+    ],
+    "val": [
+      "2026-08-30T11:11:18.581007+00:00",
+      "2026-09-14T23:04:18.100264+00:00"
+    ],
+    "test": [
+      "2026-09-15T10:46:05.973548+00:00",
+      "2026-09-29T10:47:58.029935+00:00"
+    ]
+  },
+  "slots": null,
+  "collection": {
+    "historical_snapshot_utc": "2026-09-29 11:23:00",
+    "inspection_utc": "2026-12-16T14:33:30.727549+00:00",
+    "rpc_attempts": 0,
+    "rpc_credits": 0
+  },
+  "source_manifest": {
+    "post_detection_edge/derived/dataset_dev.jsonl.gz": "36fe55618fa642cf0bd148e094f1c13aca41906ebea63ec81a1d12e660c98e7b",
+    "post_detection_edge/derived/dataset_test.sealed.jsonl.gz": "639ab5a74bbfdb7fa64c506eaff2daf9c1e757ee184a1189f72162c6e4eb68b2",
+    "post_detection_edge/data/series.txt.gz": "096cc2fc1760b2a380ae411460fc3362db843299d50029fff98a938823028284",
+    "post_detection_edge/data/sol_usd_hourly.json": "446af62e717426f74158f552991182da112e0c0ae746ed9ea3c0687c9cbcc7aa",
+    "post_detection_edge/data/SNAPSHOT.json": "e2f4d389998a32ebda893733ee7102dbe30ea8dec8a2411f1ec9954817f96b65",
+    "post_detection_edge/tables/LOCK.json": "c957a0f04cfa3a595365d304c29baa2963460b668cdd2435292a7b8f84a707a8"
+  },
+  "output_sha256": "b7d150ddb63fe5cd160d09dc205b8d4bbdd26135dce1e063475915bdeb7457eb",
+  "coverage": {
+    "universe": "historical detector-selected alerts only",
+    "historical_alerts": 1657,
+    "prospective_trades": 0,
+    "causal_group_inputs": "available only from 2026-12-16T14:10:56Z",
+    "contemporaneous_amount_specific_quotes": false,
+    "launch_census": false
+  },
+  "status": "NO_EDGE_VALIDATED",
+  "prospective_status": "BLOCKED_DATA_AND_ADAPTER",
+  "candidate_A": "candidate_A.json",
+  "candidate_A_sha256": "a7a3b16a2aa143a37f21219d14e7c671ce85b4a1d17b0c70dfa669b08d9c27b8",
+  "collector_request_status": "NOT_SUBMITTED_NO_SUPPORTED_VERIFIED_QUEUE",
+  "next_action": "Use the sole collector to archive complete future launches/trades, confirmed arrival times, dated groups and exact-amount entry/exit quotes; implement and audit the adapter and terminal analysis in a new version, then seal activation before test trades."
+}
