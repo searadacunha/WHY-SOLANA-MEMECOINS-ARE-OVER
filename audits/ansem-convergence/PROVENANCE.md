@@ -59,3 +59,14 @@ and studies are unchanged. The PR depends on #28; it is not authorization to
 merge either PR or start a collector. The collection request is prepared but
 not submitted, with zero authorized attempts until the shared collector and
 global budget are verified.
+
+## CI relocation note
+
+The original execution at `a3daf8b` remains reproducible from that commit. The
+current entry point is `audits/ansem-convergence/replay.py`, relocated after CI
+identified `code/` as the legacy stdlib-only measurement boundary. Its MIT SPDX
+identifier and copyright remain explicit. No existing decoder/verifier is
+changed. `results/integration_verification.json` records the relocated code SHA,
+tests and fresh byte-for-byte output comparisons. Original result manifests are
+preserved. Two CI workflows declare the already-used cryptography version and
+the audit workflow runs the replay against all six committed expected hashes.

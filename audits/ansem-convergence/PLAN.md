@@ -65,3 +65,13 @@ time (null if unavailable), configuration, reproduction command, costs and a
 prioritized collection request. No RPC client, counter, daemon or background
 worker is added. Until one shared collector and its global budget are verified,
 the new RPC budget is zero. No merge or deployment.
+
+## CI integration note, 16 December 2026
+
+The initial entry point under `code/` conflicts with that directory's existing
+stdlib-only measurement boundary. It is relocated to this audit's `replay.py`;
+its repository-root calculation and test import are adjusted. CI explicitly
+installs the pinned cryptography dependency and compares the six regenerated
+artifacts with the original hashes. The original execution records remain
+unchanged. This is a packaging correction, not a change to the selected cases,
+transfer rules, bounds or verdicts.

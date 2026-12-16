@@ -11,7 +11,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 SPEC = importlib.util.spec_from_file_location(
-    "convergence", Path(__file__).resolve().parents[2] / "code/ansem_convergence.py")
+    "convergence", Path(__file__).with_name("replay.py"))
 C = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(C)
 

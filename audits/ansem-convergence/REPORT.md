@@ -237,8 +237,9 @@ a shared global budget, so no worker was relaunched and no new quota was created
 ## Reproduce and continue
 
 Use Python 3.12 with the already available `cryptography==51.0.1` and
-`pytest==9.2.0`; no new required repository dependency. The new script under
-`code/` is MIT under the repository license. The two reused repository modules
+`pytest==9.2.0`; both were already installed locally. CI declares the same pinned
+cryptography version explicitly. The new `replay.py` carries its own MIT SPDX
+identifier and Benjamin Da Cunha copyright. The two reused repository modules
 are pinned by the execution manifest and were not copied or modified. The root
 license explicitly names `code/`; it does not explicitly settle the scope for
 `forensics_v2/` or `audits/`. Those existing files are used in place on behalf of
@@ -259,7 +260,7 @@ timestamps and hashes. The PR #28 [signature](results/pr28-signatures.json) and
 From the repository root, with the pinned ANSEM Git objects available:
 
 ```bash
-python3.12 -B code/ansem_convergence.py replay \
+python3.12 -B audits/ansem-convergence/replay.py replay \
   --fixture audits/ansem-convergence/transactions.json.gz --out /tmp/ansem-replay-new
 python3.12 -B audits/ansem-signatures/verify.py
 python3.12 -B research_validation/bridge_audit.py --check --ansem-root /path/to/ansem-network
@@ -274,6 +275,11 @@ hash is checked against [inputs.json](inputs.json). The selected inputs are not
 a statistical holdout and this add-on is not a new formally frozen study.
 The focused ledger is published; the full CSV/JSONL ledgers are regenerated
 locally and ignored by Git to avoid duplicating the entire compressed fixture.
+The original execution manifests retain code commit `a3daf8b` and its original
+`code/ansem_convergence.py` path. CI subsequently required moving the entry point
+to the audit directory because `code/` is reserved for the legacy stdlib-only
+measurements. The calculation is unchanged; the integration replay and its
+output comparison are recorded separately rather than rewriting the first run.
 
 The next step is **a single shared collector** recovering FkCcgvCo and deployer
 history across the 16 June returns, then the family exits and the unclassified

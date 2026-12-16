@@ -17,11 +17,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install pinned audit test runner
-        run: python -m pip install pytest==9.2.0
+        run: python -m pip install pytest==9.2.0 cryptography==51.0.1
       - name: Verify null dependence arithmetic and synthetic controls
         run: |
           python research_validation/null_cohort_contamination.py --draws 500 > /dev/null
@@ -30,3 +31,19 @@ jobs:
         run: |
           python audits/snipe-log-label-timing-20261119/recheck.py --self-test
           python audits/snipe-log-label-timing-20261119/recheck.py --check > /dev/null
+      - name: Replay ANSEM convergence and compare all deterministic artifacts
+        run: |
+          python -m pytest -q audits/ansem-convergence
+          python audits/ansem-convergence/replay.py replay \
+            --fixture audits/ansem-convergence/transactions.json.gz \
+            --out "$RUNNER_TEMP/ansem-convergence"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("audits/ansem-convergence/results")
+          expected = json.loads((root / "reproducibility.json").read_text())["runs"][0]["sha256"]
+          actual = Path(os.environ["RUNNER_TEMP"]) / "ansem-convergence"
+          for name, digest in expected.items():
+              assert hashlib.sha256((actual / name).read_bytes()).hexdigest() == digest, name
+          print("All six deterministic artifacts match")
+          PY
