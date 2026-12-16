@@ -1,0 +1,98 @@
+{
+  "ansem_overlap": {
+    "ansem_keys": 3722,
+    "ansem_signers": 139,
+    "ansem_unique_signatures": 2142,
+    "archive_rows": {
+      "creation_slot_txs": 114,
+      "key_txs": 31,
+      "lead5_by4_txs": 2000
+    },
+    "bridge_fixture_signers": 53,
+    "bridge_signers_in_ansem_keys": 0,
+    "common_signers": 0,
+    "sha256": {
+      "creation_slot_txs": "3a073529738fb40d9f6a5810af59aa6e064953e0f350ed1750b50bce828f2b61",
+      "key_txs": "79a86f3497be1dcfe930f41b73f251cdf0861cfef0abd1c3afd3d64bcd1512a3",
+      "lead5_by4_txs": "7befe42cface19ae4e2710aaafc772bcf1cffaa8394ac6bab05e58b1588818d6"
+    }
+  },
+  "coverage": {
+    "dst_evm_receipts": 45,
+    "dst_solana_receipts": 43,
+    "links": 88,
+    "src_evm_receipts": 78,
+    "src_solana_index_only": 1,
+    "src_solana_receipts": 9
+  },
+  "evm_events": 123,
+  "evm_receipts": 123,
+  "manifest_files": {
+    "cache": 231,
+    "sol": 8
+  },
+  "modified_amounts_rejected": 123,
+  "solana_destinations": {
+    "counts": {
+      "lamports": 42,
+      "usdc_raw": 1
+    },
+    "deliveries": 43,
+    "receivers": 1,
+    "seconds": {
+      "max": 16,
+      "median": 2,
+      "min": 0
+    },
+    "timing_candidates": {
+      "10": {
+        "false_pairs": 0,
+        "false_same_source_chain": 0,
+        "true_pairs": 40
+      },
+      "120": {
+        "false_pairs": 1,
+        "false_same_source_chain": 0,
+        "true_pairs": 43
+      },
+      "30": {
+        "false_pairs": 0,
+        "false_same_source_chain": 0,
+        "true_pairs": 43
+      },
+      "300": {
+        "false_pairs": 3,
+        "false_same_source_chain": 1,
+        "true_pairs": 43
+      },
+      "3600": {
+        "false_pairs": 14,
+        "false_same_source_chain": 9,
+        "true_pairs": 43
+      },
+      "60": {
+        "false_pairs": 1,
+        "false_same_source_chain": 0,
+        "true_pairs": 43
+      },
+      "600": {
+        "false_pairs": 4,
+        "false_same_source_chain": 2,
+        "true_pairs": 43
+      },
+      "86400": {
+        "false_pairs": 34,
+        "false_same_source_chain": 26,
+        "true_pairs": 43
+      }
+    },
+    "totals": {
+      "lamports": 1959953481803,
+      "usdc_raw": 48960807840
+    },
+    "wrong_exact_amount": 0,
+    "wrong_exact_order_id": 0,
+    "wrong_pairs": 1722
+  },
+  "solana_fixture_signatures": 217
+}
