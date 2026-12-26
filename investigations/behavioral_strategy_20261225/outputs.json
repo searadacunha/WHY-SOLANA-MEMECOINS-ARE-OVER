@@ -1,0 +1,46 @@
+{
+  "bootstrap.txt": {
+    "sha256": "097ec4ce3e714370cafc58cc7336c85374dfb0f5f90835055977eb6821365644",
+    "bytes": 325
+  },
+  "groups.csv": {
+    "sha256": "bd4199024bd7a047ae353a7a6e89deb7d1d04298a7bfc3822031bc83062b2f66",
+    "bytes": 2914
+  },
+  "launches.csv": {
+    "sha256": "c181efddf6834c2cee36d90bfd89d4611a505fa3f82c4e3778e21213d75303e1",
+    "bytes": 808231
+  },
+  "links.csv": {
+    "sha256": "0231ba3df803c35e87b965d500635871ce19650e52dab0167e11ef9d750a3503",
+    "bytes": 7728394
+  },
+  "lots.csv": {
+    "sha256": "1fc7dab9509f49c0283334ca8239117b9ff9608a31f7d20fb271cbba6fb620d8",
+    "bytes": 742357
+  },
+  "priority.csv": {
+    "sha256": "e7ed0f23c534f67107eac9a07b5fc6652e45a0485ceeb6014596da5abe5b54f7",
+    "bytes": 40280
+  },
+  "registry.csv": {
+    "sha256": "0df8844f24c7d5aa7e50968e398ba67e01c25ff7b6088409b61cd2af73a08301",
+    "bytes": 226
+  },
+  "sales.csv": {
+    "sha256": "8d4c8252ba7dae7e638bad323be6ddc45f891c9570e534c38359cdbe95555cb3",
+    "bytes": 1347244
+  },
+  "signal.csv": {
+    "sha256": "2ca17e8aa37e5b3d027d0ce7be49faa0f8feeb12e4ba909bf81e43c2491c3e56",
+    "bytes": 395946
+  },
+  "sweeps.csv": {
+    "sha256": "c9fc81098701df1c4400fb79262ca1b5449baf07ef948fed295f8078e70945c2",
+    "bytes": 337251
+  },
+  "tests.csv": {
+    "sha256": "c21ef308a4aacc8c69060358e9727c410c2b8ea09b743d0cfd63b18fb8c6255a",
+    "bytes": 82020
+  }
+}
