@@ -1,0 +1,14 @@
+{
+  "source_main": "b35c4dc20ca83ff0dd8faf2e8bd19fb2c784d59f",
+  "registry_commit": "782d08328665310ae143f33ef570261433accc0b",
+  "registry_sha256": "81acdd78f61d51673cfcc2d7c7eb3582bb11bbde4a76d7840d2432d56106503b",
+  "files": {
+    "economic_mechanics/derived/em_table.jsonl.gz": "e6b4fdd8db6dfc0be716769da77a3be156d3846aa64279e60a88e06d0436bfc9",
+    "economic_mechanics/derived/em_price.jsonl.gz": "0c48ccc0fcb1dde7751cbada2da5062f1216baeb946a106daa66786ab7078ccd",
+    "economic_mechanics/derived/EM_FREEZE.json": "07dfb4ab64aa3bc43fc5f3fedf874c5dce0b2f94637340cceff812a9a75bad63",
+    "exit_destination/derived/ed_table.json.gz": "c09b0e7780b8845c7d84db8e035eb9a26af019aa403f8bea9c16a3024011f2f6",
+    "exit_destination/derived/selection.json": "14a068b4597b8434b38094da7ec073f8547665e74542d56924058e6e8d9a135f",
+    "exit_destination/derived/ED_FREEZE.json": "d70f749a183c481ae8c731bc11ecb3f381f73bfd29c51dbc576a9f628a7b02c2",
+    "post_detection_edge/data/series.txt.gz": "096cc2fc1760b2a380ae411460fc3362db843299d50029fff98a938823028284"
+  }
+}
