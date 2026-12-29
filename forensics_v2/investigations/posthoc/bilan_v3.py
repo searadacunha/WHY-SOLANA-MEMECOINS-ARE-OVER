@@ -74,7 +74,7 @@ def main() -> int:
                 trips[key]["open_n"] += 1
                 trips[key]["open_bought"] += int(t["sol_in_lamports_bought_with"])
                 trips[key]["open_sold"] += int(t["sol_got_back_lamports"])
-    conv = conversion(usdc_rows, next(w for w in level if w.startswith("63KN4NbK")))
+    conv = conversion(usdc_rows, min(usdc_rows, key=lambda r: r["native"])["w"])  # the wallet of the largest SOL spent on USDC
     res = {
         "flows": {k: dict(v) for k, v in flows.items()},
         "trips": {k: dict(v) for k, v in trips.items()},

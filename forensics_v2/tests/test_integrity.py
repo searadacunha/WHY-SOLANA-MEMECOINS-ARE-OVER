@@ -83,3 +83,19 @@ def test_no_private_wallet_in_tracked_files():
             text = p.read_text(errors="ignore")
             leaked = [w for w in private if w in text]
             assert not leaked, "%s names %d private wallets" % (p, len(leaked))
+
+
+def test_no_private_wallet_prefix_in_this_package():
+    """A shortened address identifies a wallet too. Levels come from the private list, so this test publishes none of them."""
+    wallets = Path(__file__).resolve().parents[1] / "private_trades" / "WALLETS_V2.csv"
+    if not wallets.exists():
+        pytest.skip("private wallet list not on this machine")
+    import csv
+
+    with open(wallets) as f:
+        private = {r["wallet"][:8] for r in csv.DictReader(f) if r["level"] in ("CERTAIN", "PROBABLE", "NOT_ESTABLISHED")}
+    for p in _tracked():
+        if p.is_file() and "forensics_v2" in p.parts:
+            text = p.read_text(errors="ignore")
+            leaked = [w for w in private if w in text]
+            assert not leaked, "%s names %d private wallet prefixes" % (p, len(leaked))
